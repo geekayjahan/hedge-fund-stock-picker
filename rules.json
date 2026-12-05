@@ -1,0 +1,797 @@
+{
+  "version": "1.0",
+  "source": "hedge-fund-stock-picker-logic.md",
+  "extracted": "2026-12-05",
+  "status": "draft for GK review before the first run",
+  "notes": [
+    "Ids: 1b-VAL = Value stocks block, 1b-VF = Valuation Framework, 1b-PTR = Proven Track Record, 1b-LIQ = Liquidity, 1b-HYPE = Exclude Recent Hype, 2-SENT = social-sentiment exclusion, 2-AH = Anti-Hype Filters, 3-STP = Exclude Short-Term Phenomena.",
+    "A bullet with two separately checkable conditions joined by \"with\" or \"and\" is split, one id per comparison (VAL-BUYBACK/CAPPOLICY, GRO-RETENTION/VISIBILITY/TOPCLIENT, BIO-RUNWAY/FUNDRAISE).",
+    "Allow bullets fold into the rule above them; prompt 3 ALLOW block folds into 3-STP-COSTCUT, the rule it qualifies.",
+    "Instruction clauses (verify, validate, cross-check, track, calculate, Price relative to...) are folds, not rules.",
+    "Rules needing a price (market cap, P/E, P/B, PEG, ADV) list data_needed \"price page\"; their EDGAR inputs are cited too.",
+    "Defaults for GK: GRO-R40 \"multiple years\" = 3-year window; PTR-MARGIN \"economic cycles\" = 5-year window on operating margin; BIO-APPROVALS \"multiple\" = 2 or more.",
+    "2-SENT-OPTIONS and 2-AH-OPTIONS overlap in meaning; both kept because each is a bullet in a named block."
+  ],
+  "rules": [
+    {
+      "id": "1b-VAL-MCAP",
+      "step": 1,
+      "block": "VALUE STOCKS",
+      "category": "Value",
+      "text": "Market cap $1-50B",
+      "plain": "Company is worth between $1 billion and $50 billion on the market.",
+      "kind": "threshold",
+      "data_needed": "price page"
+    },
+    {
+      "id": "1b-VAL-ROIC",
+      "step": 1,
+      "block": "VALUE STOCKS",
+      "category": "Value",
+      "text": "ROIC >12% (3-year average) OR path to >15% ROIC within 24 months with clear margin expansion roadmap for pre-profitability companies",
+      "plain": "Returns over 12% on invested capital, averaged over three years, or a credible path to 15% within two years.",
+      "kind": "threshold",
+      "data_needed": "EDGAR",
+      "or_branches": [
+        {
+          "text": "ROIC >12% (3-year average)",
+          "data_needed": "EDGAR",
+          "kind": "threshold"
+        },
+        {
+          "text": "path to >15% ROIC within 24 months with clear margin expansion roadmap for pre-profitability companies",
+          "data_needed": "web search",
+          "kind": "judgement"
+        }
+      ],
+      "folds": [
+        "verify consistency across multiple 10-K filings"
+      ]
+    },
+    {
+      "id": "1b-VAL-REVG",
+      "step": 1,
+      "block": "VALUE STOCKS",
+      "category": "Value",
+      "text": "Revenue growth >10% YoY (sustained over 5+ years)",
+      "plain": "Revenue grew more than 10% in each of the last five fiscal years.",
+      "kind": "threshold",
+      "data_needed": "EDGAR",
+      "window_years": 5,
+      "folds": [
+        "cross-check historical 10-K data for consistency",
+        "Allow companies with >50% stock price increase in last 12 months if fundamentals support continued growth"
+      ]
+    },
+    {
+      "id": "1b-VAL-PE",
+      "step": 1,
+      "block": "VALUE STOCKS",
+      "category": "Value",
+      "text": "P/E <20",
+      "plain": "Share price is under 20 times trailing twelve-month diluted earnings per share.",
+      "kind": "threshold",
+      "data_needed": "price page",
+      "folds": [
+        "(current vs. 5-year average)"
+      ]
+    },
+    {
+      "id": "1b-VAL-PB",
+      "step": 1,
+      "block": "VALUE STOCKS",
+      "category": "Value",
+      "text": "P/B <3 (current vs. 5-year average)",
+      "plain": "Share price is under three times book value per share.",
+      "kind": "threshold",
+      "data_needed": "price page"
+    },
+    {
+      "id": "1b-VAL-NDEBITDA",
+      "step": 1,
+      "block": "VALUE STOCKS",
+      "category": "Value",
+      "text": "Net debt/EBITDA <2.5x with improving trend over 3+ years",
+      "plain": "Net debt is under 2.5 times EBITDA each year, and lower now than three years ago.",
+      "kind": "threshold",
+      "data_needed": "EDGAR",
+      "window_years": 3,
+      "trend_word": "improving",
+      "folds": [
+        "validate against latest 10-Q balance sheet"
+      ]
+    },
+    {
+      "id": "1b-VAL-BUYBACK",
+      "step": 1,
+      "block": "VALUE STOCKS",
+      "category": "Value",
+      "text": "If buybacks are used, look for a cumulative repurchase of ≥ 5 % of shares over any rolling 3-year window",
+      "plain": "If the company buys back stock, it retired at least 5% of shares in some three-year window.",
+      "kind": "threshold",
+      "data_needed": "EDGAR",
+      "folds": [
+        "allow pauses when cash is redirected to high-ROI projects or balance-sheet repair",
+        "Validate via historical 10-K/10-Q and proxy statements."
+      ]
+    },
+    {
+      "id": "1b-VAL-CAPPOLICY",
+      "step": 1,
+      "block": "VALUE STOCKS",
+      "category": "Value",
+      "text": "a clearly stated capital-allocation policy",
+      "plain": "If the company buys back stock, it states a clear policy for how it spends capital.",
+      "kind": "judgement",
+      "data_needed": "web search"
+    },
+    {
+      "id": "1b-GRO-MCAP",
+      "step": 1,
+      "block": "GROWTH STOCKS",
+      "category": "Growth",
+      "text": "Market cap $500M-20B",
+      "plain": "Company is worth between $500 million and $20 billion on the market.",
+      "kind": "threshold",
+      "data_needed": "price page"
+    },
+    {
+      "id": "1b-GRO-REVG",
+      "step": 1,
+      "block": "GROWTH STOCKS",
+      "category": "Growth",
+      "text": "Revenue growth >25% YoY (consistent for 3+ years, not just recent surge)",
+      "plain": "Revenue grew more than 25% in each of the last three fiscal years.",
+      "kind": "threshold",
+      "data_needed": "EDGAR",
+      "window_years": 3,
+      "folds": [
+        "validate through historical 10-K data",
+        "Allow companies with >200% stock appreciation in last 2 years (new product launch, major partnership, regulatory approval) with sustainable competitive advantage"
+      ]
+    },
+    {
+      "id": "1b-GRO-GM",
+      "step": 1,
+      "block": "GROWTH STOCKS",
+      "category": "Growth",
+      "text": "Gross margins >40% and stable/expanding over 3+ years",
+      "plain": "Gross margin above 40% each year for three years, and not lower now than three years ago.",
+      "kind": "threshold",
+      "data_needed": "EDGAR",
+      "window_years": 3,
+      "trend_word": "stable/expanding",
+      "folds": [
+        "track through quarterly filings"
+      ]
+    },
+    {
+      "id": "1b-GRO-R40",
+      "step": 1,
+      "block": "GROWTH STOCKS",
+      "category": "Growth",
+      "text": "Rule of 40 score >40 maintained across multiple years",
+      "plain": "Revenue growth plus free-cash-flow margin exceeds 40 in each of the last three years.",
+      "kind": "threshold",
+      "data_needed": "EDGAR",
+      "window_years": 3,
+      "trend_word": "maintained"
+    },
+    {
+      "id": "1b-GRO-RETENTION",
+      "step": 1,
+      "block": "GROWTH STOCKS",
+      "category": "Growth",
+      "text": "Customer retention >80%",
+      "plain": "More than 80% of customers stay, as disclosed in the 10-K.",
+      "kind": "threshold",
+      "data_needed": "EDGAR",
+      "folds": [
+        "check historical 10-K customer disclosures"
+      ]
+    },
+    {
+      "id": "1b-GRO-VISIBILITY",
+      "step": 1,
+      "block": "GROWTH STOCKS",
+      "category": "Growth",
+      "text": "multi-year contract visibility",
+      "plain": "Revenue is backed by contracts that run several years.",
+      "kind": "judgement",
+      "data_needed": "EDGAR"
+    },
+    {
+      "id": "1b-GRO-TOPCLIENT",
+      "step": 1,
+      "block": "GROWTH STOCKS",
+      "category": "Growth",
+      "text": "<20% from top client",
+      "plain": "No single customer brings in 20% or more of revenue.",
+      "kind": "threshold",
+      "data_needed": "EDGAR"
+    },
+    {
+      "id": "1b-GRO-TAM",
+      "step": 1,
+      "block": "GROWTH STOCKS",
+      "category": "Growth",
+      "text": "Expanding addressable market with demonstrated market share gains over time",
+      "plain": "Its market is growing and the company has been winning share.",
+      "kind": "judgement",
+      "data_needed": "web search",
+      "folds": [
+        "verify through management commentary in filings"
+      ]
+    },
+    {
+      "id": "1b-BIO-TRACK",
+      "step": 1,
+      "block": "BIOTECH/PHARMA",
+      "category": "Biotech/Pharma",
+      "text": "Established companies with 3+ year track record (not recent startups)",
+      "plain": "Company has filed with the SEC for at least three years.",
+      "kind": "threshold",
+      "data_needed": "EDGAR"
+    },
+    {
+      "id": "1b-BIO-APPROVALS",
+      "step": 1,
+      "block": "BIOTECH/PHARMA",
+      "category": "Biotech/Pharma",
+      "text": "Multiple successful drug approvals in company history",
+      "plain": "Company has won at least two drug approvals.",
+      "kind": "threshold",
+      "data_needed": "web search"
+    },
+    {
+      "id": "1b-BIO-TRIALS",
+      "step": 1,
+      "block": "BIOTECH/PHARMA",
+      "category": "Biotech/Pharma",
+      "text": "Phase 2/3 trials with positive interim data",
+      "plain": "It has Phase 2 or 3 trials with positive interim results.",
+      "kind": "judgement",
+      "data_needed": "web search",
+      "folds": [
+        "verify through 8-K filings and clinical trial databases"
+      ]
+    },
+    {
+      "id": "1b-BIO-RUNWAY",
+      "step": 1,
+      "block": "BIOTECH/PHARMA",
+      "category": "Biotech/Pharma",
+      "text": "Cash runway >24 months",
+      "plain": "Cash covers more than 24 months of current cash burn.",
+      "kind": "threshold",
+      "data_needed": "EDGAR",
+      "folds": [
+        "calculate from latest 10-Q cash flow statements"
+      ]
+    },
+    {
+      "id": "1b-BIO-FUNDRAISE",
+      "step": 1,
+      "block": "BIOTECH/PHARMA",
+      "category": "Biotech/Pharma",
+      "text": "history of successful fundraising",
+      "plain": "Company has raised money successfully before.",
+      "kind": "judgement",
+      "data_needed": "web search"
+    },
+    {
+      "id": "1b-BIO-MGMT",
+      "step": 1,
+      "block": "BIOTECH/PHARMA",
+      "category": "Biotech/Pharma",
+      "text": "Experienced management team with 10+ year industry tenure (previous FDA approvals)",
+      "plain": "Leaders have over ten years in the industry and prior FDA approvals.",
+      "kind": "threshold",
+      "data_needed": "web search",
+      "folds": [
+        "verify through proxy statements and bios"
+      ]
+    },
+    {
+      "id": "1b-BIO-PIPELINE",
+      "step": 1,
+      "block": "BIOTECH/PHARMA",
+      "category": "Biotech/Pharma",
+      "text": "Diversified pipeline (not dependent on single drug)",
+      "plain": "The business does not depend on a single drug.",
+      "kind": "judgement",
+      "data_needed": "EDGAR",
+      "folds": [
+        "validate through 10-K market size disclosures"
+      ]
+    },
+    {
+      "id": "1b-BIO-RND",
+      "step": 1,
+      "block": "BIOTECH/PHARMA",
+      "category": "Biotech/Pharma",
+      "text": "Consistent R&D investment over 3+ years with measurable outcomes",
+      "plain": "R&D spending held steady for three years and produced results.",
+      "kind": "judgement",
+      "data_needed": "EDGAR",
+      "window_years": 3,
+      "folds": [
+        "confirm through patent filings and 10-K descriptions"
+      ]
+    },
+    {
+      "id": "1b-BIO-PARTNER",
+      "step": 1,
+      "block": "BIOTECH/PHARMA",
+      "category": "Biotech/Pharma",
+      "text": "Partnership track record with major pharma companies",
+      "plain": "It has partnered with large pharmaceutical companies.",
+      "kind": "judgement",
+      "data_needed": "web search"
+    },
+    {
+      "id": "1b-BIO-AIDD",
+      "step": 1,
+      "block": "BIOTECH/PHARMA",
+      "category": "Biotech/Pharma",
+      "text": "AI-assisted drug discovery platforms with proven results",
+      "plain": "It uses AI-assisted drug discovery that has produced results.",
+      "kind": "judgement",
+      "data_needed": "web search",
+      "folds": [
+        "confirm through patent filings and 10-K descriptions"
+      ]
+    },
+    {
+      "id": "1b-BIO-FOCUS",
+      "step": 1,
+      "block": "BIOTECH/PHARMA",
+      "category": "Biotech/Pharma",
+      "text": "CRISPR, gene editing, or longevity focus with established track record",
+      "plain": "Focuses on CRISPR, gene editing or longevity, with a track record.",
+      "kind": "judgement",
+      "data_needed": "web search",
+      "or_branches": [
+        {
+          "text": "CRISPR",
+          "data_needed": "web search",
+          "kind": "judgement"
+        },
+        {
+          "text": "gene editing",
+          "data_needed": "web search",
+          "kind": "judgement"
+        },
+        {
+          "text": "longevity focus",
+          "data_needed": "web search",
+          "kind": "judgement"
+        }
+      ]
+    },
+    {
+      "id": "1b-BIO-DESIGNATION",
+      "step": 1,
+      "block": "BIOTECH/PHARMA",
+      "category": "Biotech/Pharma",
+      "text": "Breakthrough therapy designation or fast track status",
+      "plain": "A drug holds FDA breakthrough therapy or fast track status.",
+      "kind": "judgement",
+      "data_needed": "web search",
+      "or_branches": [
+        {
+          "text": "Breakthrough therapy designation",
+          "data_needed": "web search",
+          "kind": "judgement"
+        },
+        {
+          "text": "fast track status",
+          "data_needed": "web search",
+          "kind": "judgement"
+        }
+      ],
+      "folds": [
+        "verify through FDA databases and 8-K filings"
+      ]
+    },
+    {
+      "id": "1b-AI-TRACK",
+      "step": 1,
+      "block": "AI-ENHANCED SECTORS",
+      "category": "AI-enhanced",
+      "text": "Companies leveraging AI for competitive advantage with 2+ year track record",
+      "plain": "Its 10-Ks have described AI as an edge for at least two years.",
+      "kind": "threshold",
+      "data_needed": "EDGAR",
+      "folds": [
+        "verify through 10-K business descriptions"
+      ]
+    },
+    {
+      "id": "1b-AI-VERTICAL",
+      "step": 1,
+      "block": "AI-ENHANCED SECTORS",
+      "category": "AI-enhanced",
+      "text": "Healthcare AI, fintech AI, autonomous systems with proven revenue streams",
+      "plain": "Healthcare AI, fintech AI or autonomous systems that already earn revenue.",
+      "kind": "judgement",
+      "data_needed": "web search",
+      "or_branches": [
+        {
+          "text": "Healthcare AI",
+          "data_needed": "web search",
+          "kind": "judgement"
+        },
+        {
+          "text": "fintech AI",
+          "data_needed": "web search",
+          "kind": "judgement"
+        },
+        {
+          "text": "autonomous systems",
+          "data_needed": "web search",
+          "kind": "judgement"
+        }
+      ]
+    },
+    {
+      "id": "1b-AI-REVSHARE",
+      "step": 1,
+      "block": "AI-ENHANCED SECTORS",
+      "category": "AI-enhanced",
+      "text": "Revenue from AI products >20% of total with 2+ year growth trend",
+      "plain": "AI products bring in over 20% of revenue, and that has grown for two years.",
+      "kind": "threshold",
+      "data_needed": "EDGAR",
+      "window_years": 2,
+      "trend_word": "growth trend",
+      "folds": [
+        "validate through segment reporting in 10-K"
+      ]
+    },
+    {
+      "id": "1b-AI-PATENT",
+      "step": 1,
+      "block": "AI-ENHANCED SECTORS",
+      "category": "AI-enhanced",
+      "text": "Patent portfolio in AI/ML with established protection",
+      "plain": "It holds granted AI or machine-learning patents.",
+      "kind": "judgement",
+      "data_needed": "web search",
+      "folds": [
+        "cross-check through patent databases and 10-K IP disclosures"
+      ]
+    },
+    {
+      "id": "1b-AI-PIVOT",
+      "step": 1,
+      "block": "AI-ENHANCED SECTORS",
+      "category": "AI-enhanced",
+      "text": "Exclude recent AI pivots or companies jumping on AI bandwagon in last 2 years",
+      "plain": "Cut if it only turned to AI in the last two years.",
+      "kind": "judgement",
+      "data_needed": "web search"
+    },
+    {
+      "id": "1b-PTR-HISTORY",
+      "step": 1,
+      "block": "PROVEN TRACK RECORD REQUIREMENTS",
+      "category": "shared",
+      "text": "Minimum 18 months of public company data OR 2+ years of private operating history with audited financials",
+      "plain": "At least 18 months as a public filer, or two years of audited private history.",
+      "kind": "threshold",
+      "data_needed": "EDGAR",
+      "or_branches": [
+        {
+          "text": "Minimum 18 months of public company data",
+          "data_needed": "EDGAR",
+          "kind": "threshold"
+        },
+        {
+          "text": "2+ years of private operating history with audited financials",
+          "data_needed": "EDGAR",
+          "kind": "threshold"
+        }
+      ]
+    },
+    {
+      "id": "1b-PTR-MARGIN",
+      "step": 1,
+      "block": "PROVEN TRACK RECORD REQUIREMENTS",
+      "category": "shared",
+      "text": "Steady margin improvement or maintenance over economic cycles",
+      "plain": "Operating margin now is no worse than five years ago.",
+      "kind": "threshold",
+      "data_needed": "EDGAR",
+      "window_years": 5,
+      "trend_word": "maintenance",
+      "or_branches": [
+        {
+          "text": "Steady margin improvement",
+          "data_needed": "EDGAR",
+          "kind": "threshold"
+        },
+        {
+          "text": "maintenance over economic cycles",
+          "data_needed": "EDGAR",
+          "kind": "threshold"
+        }
+      ]
+    },
+    {
+      "id": "1b-PTR-RESILIENCE",
+      "step": 1,
+      "block": "PROVEN TRACK RECORD REQUIREMENTS",
+      "category": "shared",
+      "text": "Demonstrated resilience during market stress (2022 rate hikes, COVID, etc.) OR founded post-2020 with recession-resistant business model",
+      "plain": "Held up through COVID or the 2022 rate hikes, or founded after 2020 with a recession-proof model.",
+      "kind": "judgement",
+      "data_needed": "web search",
+      "or_branches": [
+        {
+          "text": "Demonstrated resilience during market stress (2022 rate hikes, COVID, etc.)",
+          "data_needed": "web search",
+          "kind": "judgement"
+        },
+        {
+          "text": "founded post-2020 with recession-resistant business model",
+          "data_needed": "web search",
+          "kind": "judgement"
+        }
+      ],
+      "folds": [
+        "Assess the companies' strategic moves when weighing the sruvive & thrive aspect."
+      ]
+    },
+    {
+      "id": "1b-PTR-PIVOT",
+      "step": 1,
+      "block": "PROVEN TRACK RECORD REQUIREMENTS",
+      "category": "shared",
+      "text": "Exclude failed pivots or companies constantly changing direction",
+      "plain": "Cut if a past pivot failed or strategy keeps changing; disciplined pivots are allowed.",
+      "kind": "judgement",
+      "data_needed": "web search",
+      "folds": [
+        "Allow strategic pivots that:",
+        "a. Leverage existing core competencies/technology",
+        "b.Show measurable revenue growth from new direction (>12 months) OR clear path to monetization with pilot customers/contracts",
+        "c. Expand rather than abandon previous capabilities",
+        "d. Have clear strategic rationale tied to secular trends",
+        "e. Demonstrate management execution capability through the transition"
+      ]
+    },
+    {
+      "id": "1b-VF-PEG",
+      "step": 1,
+      "block": "VALUATION FRAMEWORK",
+      "category": "shared",
+      "text": "PEG ratio <2.0 for growth stocks, <1.0 for value stocks OR justified by >50% TAM expansion potential for transformational technology companies",
+      "plain": "P/E divided by EPS growth is under 2 (growth) or 1 (value), or the market can grow 50%+.",
+      "kind": "threshold",
+      "data_needed": "price page",
+      "thresholds_by_category": {
+        "Growth": 2,
+        "AI-enhanced": 2,
+        "Value": 1,
+        "Biotech/Pharma": "not_checked"
+      },
+      "or_branches": [
+        {
+          "text": "PEG ratio <2.0 for growth stocks, <1.0 for value stocks",
+          "data_needed": "price page",
+          "kind": "threshold"
+        },
+        {
+          "text": "justified by >50% TAM expansion potential for transformational technology companies",
+          "data_needed": "web search",
+          "kind": "threshold"
+        }
+      ]
+    },
+    {
+      "id": "1b-VF-EVREV",
+      "step": 1,
+      "block": "VALUATION FRAMEWORK",
+      "category": "shared",
+      "text": "EV/Revenue multiple reasonable for sector and growth rate",
+      "plain": "Enterprise value to revenue is not out of line with its sector and growth.",
+      "kind": "judgement",
+      "data_needed": "web search",
+      "folds": [
+        "Price relative to 52-week range and historical averages"
+      ]
+    },
+    {
+      "id": "1b-LIQ-ADV",
+      "step": 1,
+      "block": "LIQUIDITY REQUIREMENTS",
+      "category": "shared",
+      "text": "Average daily volume >$10M for institutional investability",
+      "plain": "More than $10 million of stock trades on an average day over three months.",
+      "kind": "threshold",
+      "data_needed": "price page"
+    },
+    {
+      "id": "1b-LIQ-MCAP",
+      "step": 1,
+      "block": "LIQUIDITY REQUIREMENTS",
+      "category": "shared",
+      "text": "Market cap >$300M for adequate liquidity OR >$200M if breakthrough technology with institutional backing",
+      "plain": "Worth over $300 million, or over $200 million with breakthrough tech and institutional backers.",
+      "kind": "threshold",
+      "data_needed": "price page",
+      "or_branches": [
+        {
+          "text": "Market cap >$300M for adequate liquidity",
+          "data_needed": "price page",
+          "kind": "threshold"
+        },
+        {
+          "text": ">$200M if breakthrough technology with institutional backing",
+          "data_needed": "price page",
+          "kind": "threshold"
+        }
+      ]
+    },
+    {
+      "id": "1b-LIQ-FLOAT",
+      "step": 1,
+      "block": "LIQUIDITY REQUIREMENTS",
+      "category": "shared",
+      "text": "Float >50% of shares outstanding",
+      "plain": "More than half of all shares are freely tradable.",
+      "kind": "threshold",
+      "data_needed": "EDGAR"
+    },
+    {
+      "id": "1b-HYPE-IPO",
+      "step": 1,
+      "block": "EXCLUDE RECENT HYPE CATEGORIES",
+      "category": "shared",
+      "text": "Recent IPOs or SPACs (<12 months public)",
+      "plain": "Cut if it listed or closed a SPAC merger under 12 months before the run date.",
+      "kind": "threshold",
+      "data_needed": "EDGAR"
+    },
+    {
+      "id": "1b-HYPE-AIPIVOT",
+      "step": 1,
+      "block": "EXCLUDE RECENT HYPE CATEGORIES",
+      "category": "shared",
+      "text": "Companies pivoting to AI/blockchain in last 2 years without proven results",
+      "plain": "Cut if it turned to AI or blockchain in the last two years without results.",
+      "kind": "judgement",
+      "data_needed": "web search"
+    },
+    {
+      "id": "1b-HYPE-MEME",
+      "step": 1,
+      "block": "EXCLUDE RECENT HYPE CATEGORIES",
+      "category": "shared",
+      "text": "Meme stocks or Reddit darlings with recent volatility",
+      "plain": "Cut if it is a meme or Reddit-favourite stock with recent wild price swings.",
+      "kind": "judgement",
+      "data_needed": "web search"
+    },
+    {
+      "id": "2-SENT-MENTIONS",
+      "step": 2,
+      "block": "SOCIAL SENTIMENT TRACKING WITH SEC CROSS-CHECK (ANTI-HYPE FOCUS)",
+      "category": "shared",
+      "text": "exclude if >100 mentions in last month",
+      "plain": "Cut if mentioned more than 100 times on the named subreddits last month.",
+      "kind": "threshold",
+      "data_needed": "web search"
+    },
+    {
+      "id": "2-SENT-OPTIONS",
+      "step": 2,
+      "block": "SOCIAL SENTIMENT TRACKING WITH SEC CROSS-CHECK (ANTI-HYPE FOCUS)",
+      "category": "shared",
+      "text": "Unusual options activity correlation with upcoming earnings/catalyst dates - exclude speculation-driven activity",
+      "plain": "Cut if unusual options trading looks speculative rather than tied to earnings or catalysts.",
+      "kind": "judgement",
+      "data_needed": "web search"
+    },
+    {
+      "id": "2-AH-RETAIL",
+      "step": 2,
+      "block": "ANTI-HYPE FILTERS",
+      "category": "shared",
+      "text": "Filter out companies with >50% of volume from retail investors",
+      "plain": "Cut if retail investors make up over half of trading volume.",
+      "kind": "threshold",
+      "data_needed": "web search"
+    },
+    {
+      "id": "2-AH-OPTIONS",
+      "step": 2,
+      "block": "ANTI-HYPE FILTERS",
+      "category": "shared",
+      "text": "Avoid stocks with unusual options activity suggesting speculation",
+      "plain": "Cut if options trading suggests speculation.",
+      "kind": "judgement",
+      "data_needed": "web search"
+    },
+    {
+      "id": "2-AH-DOWNGRADES",
+      "step": 2,
+      "block": "ANTI-HYPE FILTERS",
+      "category": "shared",
+      "text": "Remove stocks with >5 analyst downgrades in last 6 months",
+      "plain": "Cut if analysts downgraded it more than five times in six months.",
+      "kind": "threshold",
+      "data_needed": "web search"
+    },
+    {
+      "id": "3-STP-MARGIN",
+      "step": 3,
+      "block": "EXCLUDE SHORT-TERM PHENOMENA",
+      "category": "shared",
+      "text": "Recent margin expansion without sustainable drivers",
+      "plain": "Cut if margins rose recently with no lasting reason.",
+      "kind": "judgement",
+      "data_needed": "web search"
+    },
+    {
+      "id": "3-STP-COSTCUT",
+      "step": 3,
+      "block": "EXCLUDE SHORT-TERM PHENOMENA",
+      "category": "shared",
+      "text": "Reactive cost-cutting indicating operational distress (e.g Mass layoffs, R&D cuts, deferred capex, emergency expense reductions)",
+      "plain": "Cut for distress cost-cutting like mass layoffs; planned efficiency moves are allowed.",
+      "kind": "judgement",
+      "data_needed": "web search",
+      "folds": [
+        "ALLOW (Strategic Efficiency Measures - green flags):",
+        "Manufacturing/operations relocation for permanent cost advantages",
+        "Technology automation and digitization reducing structural costs",
+        "Supply chain optimization and vertical integration",
+        "Organizational restructuring for long-term operational efficiency",
+        "Facility consolidation and modernization programs",
+        "Strategic outsourcing or insourcing decisions"
+      ]
+    },
+    {
+      "id": "3-STP-ONETIME",
+      "step": 3,
+      "block": "EXCLUDE SHORT-TERM PHENOMENA",
+      "category": "shared",
+      "text": "One-time gains masking underlying business deterioration",
+      "plain": "Cut if one-off gains hide a weakening business.",
+      "kind": "judgement",
+      "data_needed": "EDGAR"
+    },
+    {
+      "id": "3-STP-DISLOCATION",
+      "step": 3,
+      "block": "EXCLUDE SHORT-TERM PHENOMENA",
+      "category": "shared",
+      "text": "Temporary market dislocations benefiting the company",
+      "plain": "Cut if results lean on a temporary market disruption.",
+      "kind": "judgement",
+      "data_needed": "web search"
+    },
+    {
+      "id": "3-STP-MGMT",
+      "step": 3,
+      "block": "EXCLUDE SHORT-TERM PHENOMENA",
+      "category": "shared",
+      "text": "Recent management changes with unproven track records",
+      "plain": "Cut if new leaders have no proven record.",
+      "kind": "judgement",
+      "data_needed": "web search"
+    },
+    {
+      "id": "3-STP-CYCLICAL",
+      "step": 3,
+      "block": "EXCLUDE SHORT-TERM PHENOMENA",
+      "category": "shared",
+      "text": "Cyclical peaks masquerading as sustainable growth",
+      "plain": "Cut if growth is really a cyclical peak.",
+      "kind": "judgement",
+      "data_needed": "web search"
+    }
+  ]
+}

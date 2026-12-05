@@ -1,0 +1,18 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #F7F5F0;
+  --color-ink: #1A1A1A;
+  --color-muted: #6B6B66;
+  --color-rule: #D9D6CE;
+  --color-surface: #FFFFFF;
+  --color-accent: #C2410C;
+  --color-accent-ink: #FFFFFF;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0s !important;
+    transition-duration: 0s !important;
+  }
+}

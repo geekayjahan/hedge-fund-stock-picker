@@ -1,0 +1,31 @@
+{
+  "product": "Hedge Fund Stock Picker v2",
+  "room": "Guided",
+  "problem": "Hiring managers and peers who visit GK's portfolio cannot see how GK thinks about picking stocks; the old app showed filters and charts, not the reasoning.",
+  "who_its_for": "Hiring managers and peers reading a portfolio, not retail investors looking for a trade.",
+  "outcome": "In under 2 minutes a visitor sees the universe narrowed to 10-15 picks, why each stock survived or was cut, and cited evidence for each pick, and can explain the method back.",
+  "out_of_scope": [
+    "visitor-started live runs or visitor API keys",
+    "trade signals, price targets, buy/sell, portfolio tracking, alerts",
+    "accounts and login",
+    "scheduled refresh",
+    "paid data plans",
+    "changes to the method's rules",
+    "the demo video (separate step)"
+  ],
+  "key_constraints": [
+    "method rules come verbatim from hedge-fund-stock-picker-logic.md",
+    "rules are pass/fail comparisons from named blocks of prompts 1.b, 2 and 3, stored in rules.json; not-checked and data-missing rules neither pass nor cut",
+    "runs are started by GK by hand and saved as runs/YYYY-MM-DD.json; stopped runs are not committed",
+    "every figure and claim cited with a source link and an as-of date",
+    "free data only: SEC EDGAR for fundamentals, Claude web search for prices and narrative; no Finnhub until its display terms are confirmed",
+    "universe limited to US-listed 10-K filers",
+    "static site on Vercel, no API calls at view time",
+    "'Not investment advice' on every page",
+    "secrets only in .env",
+    "prices are run-date closes from two public pages agreeing within 0.5%; statement figures from SEC filings only; runs older than 30 days are labelled"
+  ],
+  "open_questions": [
+    "Finnhub free display rights (T9); default no Finnhub"
+  ]
+}
