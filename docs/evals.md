@@ -35,3 +35,15 @@ Checks S3 runs against the built site and the latest run file. Each is pass or f
 | E29 | Data reliability: latest filing | For 3 sampled picks, the figures use the latest 10-K or 10-Q in EDGAR submissions filed before the run date. | spec §3 Data reliability |
 | E30 | Data reliability: stale run | With the system date set 31 days after the run date and the site rebuilt, every page shows "Data as of DATE, N days old"; at 30 days or fewer it does not. | spec §3 Data reliability |
 | E31 | Not live | Every page that shows a price states that prices are closes from the run date, not live prices. | spec §3 Price |
+| SEC1 | Security: secrets | No secret in the branch diff or its history: keys, tokens, private keys, .env content. | supervise baseline |
+| SEC2 | Security: dependencies | No new high or critical dependency vulnerability compared with main (npm audit on main and head). | supervise baseline |
+| SEC3 | Security: surface | No env var name, outbound host or third-party script that the spec does not name. | supervise baseline |
+| SEC4 | Security: leaks | No personal data, internal address or key in rendered pages, logs or error messages. | supervise baseline |
+| SEC5 | Security: input | Not relevant: static site, no visitor input reaches a server or prompt (GK, 5 Dec 2026). | supervise baseline |
+| SEC6 | Security: review | /security-review on the final diff reports no high finding. | supervise baseline |
+| SEC7 | Security: headers | The preview sends HSTS, a Content-Security-Policy, X-Frame-Options (or CSP frame-ancestors) and Permissions-Policy. | supervise baseline |
+| SEC8 | Security: access | Not relevant: no endpoints and no login (GK, 5 Dec 2026). | supervise baseline |
+| SEC9 | Security: abuse | Not relevant: no forms and no APIs (GK, 5 Dec 2026). | supervise baseline |
+| SEC10 | Security: supply chain | Lockfile committed; no new package runs an install script without a reason in the spec; GitHub Actions pinned to a sha. | supervise baseline |
+| WR1 | Writing: banned patterns | No new or changed visible text contains: an em dash; "not X, but Y" or "not X, not Y, but Z"; "lands"; "hit harder"; "in the room"; "that's exactly"; "in a world where"; a sentence starting with "That" or "And"; a sentence of 2 or 3 words outside a heading. | supervise baseline |
+| WR2 | Writing: human voice | Text reads as written by a person: ASD-STE100, GK's voice rules, each point made once, complete coherent sentences, speaks to its audience. | supervise baseline |
