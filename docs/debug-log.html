@@ -99,6 +99,19 @@ code{font:13px ui-monospace,monospace;background:var(--card);padding:0 3px}
 </dl>
 </article>
 
+<article id="WR2">
+<h2>WR2 · writing: human voice <span class="st">closed</span></h2>
+<dl>
+<dt>Expected</dt><dd>Visitor-facing text reads as written by a person: complete sentences in plain words that speak to a visitor.</dd>
+<dt>Seen</dt><dd>Reasons named a script ("validate-run.mjs requires", on every pick page's trading-value figure, e.g. /pick/ADMA/), field names ("thresholds_by_category gives not_checked", /step/1/LLY/), run-only terms ("allow fold", "two-page price times EDGAR shares", /step/1/ALAB/), raw form names ("first 424B4 filed", /step/1/MDLN/) and fragments with no verb ("cash 429.4M USD over FY2025 operating cash burn 24.8M USD").</dd>
+<dt>Layer</dt><dd>Prompt. The run command gave no wording rules, so its subagents wrote reasons for a developer, and the helpers' short reasons went to the page unchanged.</dd>
+<dt>The one change</dt><dd>Plain wording at the source: <code>.claude/commands/run-picks.md</code> gains ground rule 12 (one complete sentence per reason, no script, file or field names, no run-only terms, form names explained, helper reasons rewritten as sentences, no em dash, no sentence starting "That" or "And", none of two or three words). The existing text in <code>runs/2026-12-05.json</code> was rewritten to that rule with meaning, figures and citations unchanged: 471 rendered reason and note strings (cut reasons, rule-state reasons, figure reasons on pick pages) and the 35 "days since" units of 1b-HYPE-IPO. For example "first public offering document 424B4 filed 2024-03-21, 989 days before the run date" now reads "The first IPO prospectus was filed on 2024-03-21, 989 days before the run date." The exact phrases the spec requires, "no evidence of failure found" and "AI share not disclosed", stay.</dd>
+<dt>Rule outcome changed</dt><dd>None. No verdict, figure or source changed.</dd>
+<dt>Re-run</dt><dd><code>validate-run.mjs</code> passes (every cut reason is one sentence). A scan of all 323 distinct rendered strings finds no em dash, script or field name, run-only term, sentence starting "That" or "And", or sentence of two or three words; the built pages contain none of "424B4", "allow fold", "two-page", "validate-run" or "thresholds_by_category". <code>checks/quick.mjs</code>: 43 pass, 0 fail, 9 skipped; WR1 passes; nothing flipped. WR2 itself is a judge check and stays for the S3 re-run.</dd>
+<dt>Cost</dt><dd>Plain edits: run command (1 rule), run file (506 strings).</dd>
+</dl>
+</article>
+
 <!-- next receipt -->
 </main>
 </body>
