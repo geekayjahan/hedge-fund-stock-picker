@@ -86,6 +86,19 @@ code{font:13px ui-monospace,monospace;background:var(--card);padding:0 3px}
 </dl>
 </article>
 
+<article id="WR1">
+<h2>WR1 · writing: banned patterns <span class="st">closed</span></h2>
+<dl>
+<dt>Expected</dt><dd>No visible sentence of 2 or 3 words outside a heading.</dd>
+<dt>Seen</dt><dd>The footer on every page opened with "Run date 2026-12-05.", a three-word sentence.</dd>
+<dt>Layer</dt><dd>Screen. The footer text in <code>app/layout.tsx</code>.</dd>
+<dt>The one change</dt><dd>The footer now opens with a full sentence: "This page shows the run of 5 December 2026." The date is a <code>time</code> element carrying 2026-12-05.</dd>
+<dt>Rule outcome changed</dt><dd>None.</dd>
+<dt>Re-run</dt><dd>The built method page footer reads "This page shows the run of 5 December 2026. Statement figures come from SEC filings, …". <code>checks/quick.mjs</code>: 43 pass, 0 fail, 9 skipped; E1 and WR1 pass; nothing flipped.</dd>
+<dt>Cost</dt><dd>Plain code edit: <code>app/layout.tsx</code> (1 line replaced by 5).</dd>
+</dl>
+</article>
+
 <!-- next receipt -->
 </main>
 </body>

@@ -52,7 +52,11 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         {children}
         <footer className="wrap site-foot">
           <p>
-            Run date <span className="mono">{run.run_date}</span>. Statement figures come from SEC filings, and each price is
+            This page shows the run of{' '}
+            <time dateTime={run.run_date}>
+              {new Date(`${run.run_date}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}
+            </time>
+            . Statement figures come from SEC filings, and each price is
             checked against two public quote pages. Each figure links to its source.
           </p>
         </footer>

@@ -33,3 +33,4 @@
 2026-12-06T01:22:34  S4  E11 fixed  RATIONALE: The spec now says exclusion rules are cited first when a stock fails several, and the validator enforces it, so MDLN's cut names 1b-HYPE-IPO and its page lists all four failed rules.
 2026-12-06T01:26:09  S4  E26 fixed  RATIONALE: Each year-ago price in a reason now says it is a reference price with its date and 52-week figures show an as-of date, so no page presents an older or range figure as the run-date close.
 2026-12-06T01:29:06  S4  SEC3 fixed  RATIONALE: The clock shift for the stale-label rebuild now travels as a command-line argument on the preload's URL, so the repo reads no environment variable beyond SEC_USER_AGENT and E30 still passes.
+2026-12-06T01:31:48  S4  WR1 fixed  RATIONALE: The footer now opens with the full sentence 'This page shows the run of 5 December 2026.', so no page carries the three-word 'Run date' sentence.
