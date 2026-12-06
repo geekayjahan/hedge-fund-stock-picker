@@ -77,7 +77,7 @@
     "in": "rules.json, logic.md copy",
     "out": "Method page: the four steps as a staged timeline, then every rule with its id, verbatim text and plain gloss",
     "done_when": "Every rules.json id appears on the page; each text matches logic.md verbatim; each gloss <=20 words; the timeline is static under reduced motion",
-    "status": "todo"
+    "status": "done"
   },
   {
     "name": "F11 static, mobile and secrets verification",
