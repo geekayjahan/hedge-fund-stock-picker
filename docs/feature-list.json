@@ -45,7 +45,7 @@
     "in": "runs/*.json, rules.json; \u00a72 Look",
     "out": "Build-time loader that reads only the newest run file and rules.json; root layout with one serif + one monospace font, one accent colour, a 'Not investment advice' notice on every page, a prefers-reduced-motion switch every hero piece reads, and no runtime fetches",
     "done_when": "With two run files present only the newest renders and no link points at the older one; the notice appears in every exported HTML page; the exported site contains no URL fetch to sec.gov, finnhub.io or anthropic.com at load",
-    "status": "todo"
+    "status": "done"
   },
   {
     "name": "F7 landing page with funnel and split-flap picks board",

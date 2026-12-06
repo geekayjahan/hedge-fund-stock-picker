@@ -1,3 +1,10 @@
+import { getLatestRun } from '@/lib/data';
+
 export default function Home() {
-  return <main className="p-8">Hedge Fund Stock Picker: placeholder until the first run lands.</main>;
+  const run = getLatestRun();
+  return (
+    <main className="wrap">
+      <p data-testid="run-date">Run date <span className="mono">{run.run_date}</span></p>
+    </main>
+  );
 }

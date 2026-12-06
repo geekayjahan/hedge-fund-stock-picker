@@ -1,0 +1,23 @@
+// One source link with its as-of date. Every figure and claim on the site renders through this.
+import { citeOf, host, KIND_LABEL } from '@/lib/cite';
+import type { Citation, Figure } from '@/lib/types';
+
+export function SourceLinks({ of, compact = false }: { of: Figure | Citation | null | undefined; compact?: boolean }) {
+  const c = citeOf(of);
+  if (!c.urls.length && !c.asOf) return null;
+  return (
+    <span className="src">
+      {c.urls.map((u, i) => (
+        <a key={u + i} href={u} target="_blank" rel="noopener noreferrer" className="src-link">
+          {host(u)}
+        </a>
+      ))}
+      {c.asOf && (
+        <span className="src-date" data-asof>
+          {compact ? '' : `${KIND_LABEL[c.kind || ''] || 'as of'} `}
+          {c.asOf}
+        </span>
+      )}
+    </span>
+  );
+}

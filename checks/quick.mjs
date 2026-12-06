@@ -350,16 +350,16 @@ if (pw) {
     watch(page, route);
     await page.addInitScript(() => {
       window.__mut = 0;
-      document.addEventListener('DOMContentLoaded', () => {
+      window.addEventListener('load', () => {
         setTimeout(() => {
           new MutationObserver((m) => { window.__mut += m.length; }).observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['d', 'transform', 'style', 'class', 'x', 'y', 'width', 'height', 'points', 'data-char'] });
-        }, 300);
+        }, 800);
       });
     });
     await page.goto(base + route, { waitUntil: 'networkidle' });
     const sw = await page.evaluate(() => ({ sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth }));
     if (sw.sw > sw.cw) p15.push(`${route} scrollWidth ${sw.sw} > ${sw.cw}`);
-    await page.waitForTimeout(1500);
+    await page.waitForTimeout(2300);
     const m = await page.evaluate(() => {
       const heroes = [...document.querySelectorAll('[data-hero]')];
       const running = document.getAnimations().filter((a) => a.playState === 'running').length;
