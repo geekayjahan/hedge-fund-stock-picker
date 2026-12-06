@@ -50,7 +50,7 @@ td.id{font:12px "JetBrains Mono",monospace;white-space:nowrap}
 <header>
  <nav class="strip"><span class="on">S1 spec</span><i>→</i><span>S2 build</span><i>→</i><span>S3 eval</span><i>→</i><span>S4 debug</span><i>→</i><span>S5 strip</span></nav>
  <h1>Hedge Fund Stock Picker, rebuilt</h1>
- <div class="meta"><span>Room: <b>Guided</b></span><span>Owner: GK</span><span>Spec v1.4 · 2026-12-05 · data reliability added</span><span>Build target: hedge-fund-stock-picker repo</span></div>
+ <div class="meta"><span>Room: <b>Guided</b></span><span>Owner: GK</span><span>Spec v1.5 · 2026-12-06 · S4: exclusion rules cut first</span><span>Build target: hedge-fund-stock-picker repo</span></div>
 </header>
 <main>
 
@@ -68,7 +68,7 @@ td.id{font:12px "JetBrains Mono",monospace;white-space:nowrap}
 <dt>Judgement rule</dt><dd>A rule with no numeric threshold, for example "meme stocks". It fails only when a cited source shows it fails. If no source shows failure, it passes with the reason "no evidence of failure found" and the search query logged.</dd>
 <dt>Category</dt><dd>In Step 1 each candidate gets one category, by the first test it meets: Biotech/Pharma if its SIC code is 2834, 2836 or 8731; AI-enhanced if a 10-K segment or revenue line labelled AI is over 20% of revenue (if none is disclosed, the test is not met and "AI share not disclosed" is logged); Growth if its 3-year revenue CAGR is over 25%; else Value. The run file logs the test met. The stock is tested against its category's rules and the shared blocks. The PEG rule uses 2.0 for Growth and AI-enhanced, 1.0 for Value, and is "not checked" for Biotech/Pharma.</dd>
 <dt>Universe</dt><dd>The 30 to 35 candidates that prompt 1.a finds, limited to companies listed on a US exchange that file 10-Ks with the SEC. Prompt 1.a cuts nothing.</dd>
-<dt>Cut</dt><dd>A stock that fails one rule leaves at that step, with the rule id, one sentence of reason and one cited source. A stock ranked below 15th in Step 3 is cut with id <span class="mono">3-RANK</span> and its mean score.</dd>
+<dt>Cut</dt><dd>A stock that fails one rule leaves at that step, with the rule id, one sentence of reason and one cited source. When a stock fails several rules, the cut cites an exclusion rule (recent IPO or SPAC, AI pivot, meme stock) before any other rule, and the stock's page lists every rule it failed. A stock ranked below 15th in Step 3 is cut with id <span class="mono">3-RANK</span> and its mean score.</dd>
 <dt>Not checked</dt><dd>A rule whose data_needed is none shows "not checked". "Data missing" means the request errored or the needed field or source is absent. Neither one passes or cuts: the stock moves on and the rule shows its state.</dd>
 <dt>Pick</dt><dd>Step 3 applies its exclusion rules first, then scores each survivor 1 to 10 on its nine criteria and ranks by the mean. Ties break by the Financial Quality score, then by ticker A to Z. The top 15 (or all, if fewer) are picks. A run has 10 to 15 picks. If fewer than 10 stocks remain after Step 2 or after Step 3's exclusions, the run stops and writes "too few survivors". It never relaxes a rule.</dd>
 <dt>Run</dt><dd>One execution of the method on one date. It writes one file, <span class="mono">runs/YYYY-MM-DD.json</span>. GK starts a run by hand. A stopped run is not committed. The site shows only the newest run file; older files stay in the repo, unlinked.</dd>

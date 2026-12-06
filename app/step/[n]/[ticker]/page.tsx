@@ -28,6 +28,7 @@ export default async function StockStepPage({ params }: { params: Promise<{ n: s
   const cat = run.steps[0].categories?.[ticker];
   const isPick = run.picks.some((p) => p.ticker === ticker);
   const count = (k: RuleStateName) => rs.filter(([, s]) => s.state === k).length;
+  const failed = rs.filter(([, s]) => s.state === 'fail').map(([id]) => id);
 
   return (
     <main className="wrap step-page">
@@ -43,6 +44,13 @@ export default async function StockStepPage({ params }: { params: Promise<{ n: s
             : `${ticker} meets every rule at Step ${step.step} that the run could check, so it continues.`}{' '}
           {isPick && <Link href={`/pick/${ticker}/`}>Open the pick page for {ticker}.</Link>}
         </p>
+        {failed.length > 1 && (
+          <p data-failed-rules>
+            {ticker} failed {failed.length} rules at this step: {failed.map((id, i) => (
+              <span key={id}>{i ? (i === failed.length - 1 ? ' and ' : ', ') : ''}<span className="mono">{id}</span></span>
+            ))}.
+          </p>
+        )}
         {cut && (
           <div className="cut-box">
             <p data-source-text>{sentence(cut.reason)}</p>

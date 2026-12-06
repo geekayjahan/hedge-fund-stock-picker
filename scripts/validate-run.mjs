@@ -82,6 +82,10 @@ export function validateRun(run, rulesBuf) {
       cite(c.source, `${where} source`);
       const st = s.rule_states?.[c.ticker]?.[c.rule_id];
       if (st && st.state !== 'fail') err(`${where}: rule state is "${st.state}", only fail cuts`);
+      // spec §1 Cut: with several failures, an exclusion rule (block EXCLUDE…: recent IPO or SPAC, AI pivot, meme) is cited first
+      const failedExcl = Object.entries(s.rule_states?.[c.ticker] || {})
+        .filter(([id, x]) => x.state === 'fail' && /^EXCLUDE/.test(rules[id]?.block || '')).map(([id]) => id);
+      if (failedExcl.length && !failedExcl.includes(c.rule_id)) err(`${where}: cites ${c.rule_id} although exclusion rule ${failedExcl.join(', ')} failed; the cut must cite the exclusion rule`);
       if (r.or_branches) {
         const fb = c.failed_branches || [];
         if (fb.length !== r.or_branches.length) err(`${where}: OR rule needs every branch result (${fb.length}/${r.or_branches.length})`);

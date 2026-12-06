@@ -14914,14 +14914,12 @@
         },
         {
           "ticker": "MDLN",
-          "rule_id": "1b-VAL-REVG",
-          "reason": "Revenue growth was 9.8% in FY2024, not above 10%, and the stock did not trade 12 months before the run date (first 424B4 filed 2025-12-18) so the allow fold does not apply.",
+          "rule_id": "1b-HYPE-IPO",
+          "reason": "MDLN filed its first IPO prospectus on 2025-12-18, 352 days before the run date, so it has been public for less than 12 months.",
           "source": {
-            "source_urls": [
-              "https://www.sec.gov/Archives/edgar/data/2046386/000204638626000009/0002046386-26-000009-index.htm"
-            ],
-            "as_of": "2025-12-31",
-            "as_of_kind": "period_end"
+            "source_url": "https://www.sec.gov/Archives/edgar/data/2046386/000119312525323742/0001193125-25-323742-index.htm",
+            "as_of": "2025-12-18",
+            "as_of_kind": "published"
           }
         },
         {
