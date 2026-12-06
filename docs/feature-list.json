@@ -1,0 +1,98 @@
+[
+  {
+    "name": "F1 project scaffold",
+    "serves": "spec \u00a76 T3, T4, T8; E12",
+    "in": "Tech stack rows T3/T4/T8; app/stock-picker/ is empty",
+    "out": "Self-contained Next.js app at app/stock-picker/ with its own package.json (output: 'export'), Tailwind CSS, shadcn/ui base, Recharts, .gitignore covering .env, .env.example listing SEC_USER_AGENT only, with no values, empty runs/ dir; no import reaches outside app/stock-picker/",
+    "done_when": "npm install && npm run build produce out/ inside app/stock-picker/; grep finds no path or import outside the folder; .env is ignored and .env.example holds names only",
+    "status": "done"
+  },
+  {
+    "name": "F2 rules extraction to rules.json",
+    "serves": "spec \u00a71 Rule, \u00a71 Category, \u00a73 Method; E3, E17, E22",
+    "in": "hedge-fund-stock-picker-logic.md (from /home/user/hedge-fund-stock-picker, copied into app/stock-picker/ so the app stays self-contained); \u00a71 Rule's block list and folding rules (Allow\u2026 exceptions, OR rules, instruction bullets, multi-year and trend-word handling)",
+    "out": "app/stock-picker/rules.json: one entry per rule with id, step, category, text (verbatim from logic.md), plain (<=20 words), kind (threshold|judgement), data_needed (EDGAR|price page|web search|none), plus an or-branches list for OR rules and category-specific PEG thresholds",
+    "done_when": "Every bullet in the named blocks of prompts 1.b, 2 and 3 maps to exactly one rule or is a documented fold; every text is a verbatim substring of logic.md; every plain is <=20 words; ids are unique; a check script under app/checks/ asserts all of this",
+    "status": "done"
+  },
+  {
+    "name": "F3 SEC EDGAR helper scripts",
+    "serves": "spec \u00a73 Fundamentals and filings, \u00a73 Derived ratios, \u00a76 T1; E7, E11, E24, E25; E26, E27, E28, E29, E31",
+    "in": "data.sec.gov companyfacts, submissions, Form 4, 13F endpoints; SEC_USER_AGENT read from .env at runtime",
+    "out": "Small Node scripts in app/stock-picker/scripts/ (e.g. edgar.mjs, ratios.mjs) callable from the run command: fetch with User-Agent header and a <10 req/s limiter; return facts with filing URL, form and period end; list 10-K filings and first-filing/first-trade/de-SPAC evidence from submissions; compute TTM, P/E, P/B, PEG, ROIC, net debt/EBITDA, Rule of 40, ADV per \u00a73 formulas; return 'data missing' on error or absent field",
+    "done_when": "Running the helpers on 2 known tickers returns cited facts whose values equal companyfacts; ratio functions reproduce a hand-computed P/E and PEG; no request lacks the User-Agent; no key value is written to any file",
+    "status": "done"
+  },
+  {
+    "name": "F4 run command and run-file contract",
+    "serves": "spec \u00a73 Run command, \u00a71 Universe, Category, Cut, Not checked, Judgement rule, Pick, Run; E2, E3, E4, E10, E11, E18, E19, E20, E22, E23, E24",
+    "in": "rules.json, the F3 helpers, Claude web search",
+    "out": "app/stock-picker/.claude/commands/run-picks.md: runs 1.a (30-35 US-listed 10-K filers, cuts nothing), 1.b (category by first test met, category + shared rules), 2, 3 (exclusions, nine 1-10 scores with one sentence each, mean rank, ties by Financial Quality then ticker, top 15), 4 (pick-page content only); OR rules pass on any branch; judgement rules fail only on a cited source, else pass with 'no evidence of failure found' + query; not checked / data missing never pass or cut; stops with 'too few survivors' if <10 after Step 2 or Step 3 exclusions, never relaxing a threshold; writes runs/YYYY-MM-DD.json with per-step inputs, sources, outputs. Plus scripts/validate-run.mjs the command calls before writing",
+    "done_when": "validate-run.mjs passes on a synthetic good run and flags: unreconciled funnel counts, cut rule ids absent from rules.json, cut missing reason/source, OR cut with a passing branch, wrong tie order, picks outside 10-15, missing category or test-met; a synthetic thin-funnel fixture yields 'too few survivors' with thresholds equal to rules.json",
+    "status": "done"
+  },
+  {
+    "name": "F5 real run produced",
+    "serves": "spec \u00a71 Run, \u00a72 What good looks like (content the pages show); E4, E5, E6, E7, E9, E11, E25; E26, E27, E28, E29, E31",
+    "in": "/run-picks executed in app/stock-picker/ with SEC_USER_AGENT in .env",
+    "out": "One committed app/stock-picker/runs/YYYY-MM-DD.json with 10-15 picks, each carrying thesis, nine scores, five 10-K fiscal years of revenue and gross/operating/net margin with filing dates, risks, windowed catalysts, every figure and claim cited with link and as-of date",
+    "done_when": "validate-run.mjs passes on the file; 5 sampled EDGAR figures match companyfacts within 1%; sampled source links return HTTP 200; recent IPO/SPAC universe members are cut citing the Exclude Recent Hype id",
+    "status": "done"
+  },
+  {
+    "name": "F6 data loader and site shell",
+    "serves": "spec \u00a73 Site input, \u00a72 Look, \u00a71 Run; E13, E14, E15, E16, E21; E30, E31",
+    "in": "runs/*.json, rules.json; \u00a72 Look",
+    "out": "Build-time loader that reads only the newest run file and rules.json; root layout with one serif + one monospace font, one accent colour, a 'Not investment advice' notice on every page, a prefers-reduced-motion switch every hero piece reads, and no runtime fetches",
+    "done_when": "With two run files present only the newest renders and no link points at the older one; the notice appears in every exported HTML page; the exported site contains no URL fetch to sec.gov, finnhub.io or anthropic.com at load",
+    "status": "done"
+  },
+  {
+    "name": "F7 landing page with funnel and split-flap picks board",
+    "serves": "spec \u00a72 Landing, Primary action, hero split-flap board; E1, E2, E8, E16",
+    "in": "Newest run via F6",
+    "out": "Landing showing run date, notice, funnel counts per step (Universe, Step 1-4), and a split-flap picks board whose tiles link to pick pages",
+    "done_when": "At 1440x900 run date, notice, funnel and board are all above the fold; funnel counts equal the run file's; a pick's cited evidence is reached in <=2 clicks; the board does not animate under reduced motion",
+    "status": "done"
+  },
+  {
+    "name": "F8 step views",
+    "serves": "spec \u00a72 Step view; E3, E10, E11, E19, E20, E22",
+    "in": "Newest run via F6, rules.json",
+    "out": "One page per step listing survivors and every cut with rule id, one-sentence reason and source link (3-RANK cuts show mean score); per-rule states including 'not checked' and 'data missing'; Step 1 shows each stock's category and the test met; judgement passes show 'no evidence of failure found' with the query",
+    "done_when": "Every cut in the run file appears with id, reason and source; not-checked and data-missing rows are labelled and never shown as pass or cut; category shown for every Step 1 stock",
+    "status": "done"
+  },
+  {
+    "name": "F9 pick pages with seismograph charts",
+    "serves": "spec \u00a72 Pick page, hero seismograph chart, \u00a71 Cited, \u00a73 Derived ratios; E5, E6, E7, E8, E9, E16, E25",
+    "in": "Newest run via F6",
+    "out": "One static page per pick: 2-3 sentence thesis, nine Step 3 scores (1-10) each with its sentence and citation, Recharts seismograph-style charts of annual revenue and gross/operating/net margin for the last five 10-K fiscal years with filing dates as events, risks, catalysts tagged 0-12 months / 1-3 years / 3+ years; every figure and claim shows source link and as-of date; derived ratios show both EDGAR and price links",
+    "done_when": "Every pick in the run has a page; a DOM scan finds no figure without a link and as-of date; charts have five fiscal years and stay still under reduced motion",
+    "status": "done"
+  },
+  {
+    "name": "F10 method page with staged timeline",
+    "serves": "spec \u00a72 Method page, hero staged timeline; E16, E17",
+    "in": "rules.json, logic.md copy",
+    "out": "Method page: the four steps as a staged timeline, then every rule with its id, verbatim text and plain gloss",
+    "done_when": "Every rules.json id appears on the page; each text matches logic.md verbatim; each gloss <=20 words; the timeline is static under reduced motion",
+    "status": "done"
+  },
+  {
+    "name": "F11 static, mobile and secrets verification",
+    "serves": "spec \u00a75 Verification (static at view time, 390 px, reduced motion, no secrets), \u00a76 T8; E12, E13, E14, E15, E16",
+    "in": "Exported out/ site, repo files and git history",
+    "out": "Committed check scripts under app/checks/ that load every exported page headless and assert zero requests to sec.gov/finnhub.io/anthropic.com, no horizontal scroll at 390 px, notice present, no animation under reduced motion; and a secrets scan of repo history and out/ for SEC_USER_AGENT/ values, sk-ant-, Bearer tokens and 32+ char KEY/TOKEN/SECRET assignments",
+    "done_when": "All checks pass on the built site and current history",
+    "status": "done"
+  },
+  {
+    "name": "F12 lift into hedge-fund-stock-picker repo and delete the Streamlit app",
+    "serves": "spec header Build target, Open questions (old Streamlit app: closed, delete), \u00a73 Run command (push deploys), \u00a76 T4; E12, E21",
+    "in": "app/stock-picker/ contents; /home/user/hedge-fund-stock-picker on branch ccr-176a51a3-g6qzxe",
+    "out": "app/stock-picker/ contents at the root of that repo on branch ccr-176a51a3-g6qzxe (package.json, rules.json, runs/, .claude/commands/run-picks.md, scripts/, logic.md kept); old Streamlit app files (Python sources, requirements, Streamlit config) deleted; Vercel builds the static export on push",
+    "done_when": "The branch has no Streamlit/Python app files; npm run build succeeds at the repo root; /run-picks resolves from the repo root; secrets scan passes on that repo's history; the push is the deploy path. One-way door: deletion is defended in the trace before it fires",
+    "status": "done"
+  }
+]

@@ -1,0 +1,262 @@
+{
+  "_meta": {
+    "written_by": "S2.INITIALIZER",
+    "date": "2026-12-05",
+    "reads": ["app/spec.html (v1.4)", "app/feature-list.json", "app/CLAUDE.md", "modules/s2-build/build-blueprint.md"],
+    "rule": "Every feature uses only what is pinned here. A stack choice not in this file is a one-way door: defend it in the trace first."
+  },
+
+  "app_root": {
+    "path": "",
+    "self_contained": true,
+    "rule": "No import, script path or asset reaches outside . Every path below is relative to it.",
+    "final_home": "Root of /home/user/hedge-fund-stock-picker on branch ccr-176a51a3-g6qzxe (F12), replacing the deleted Streamlit app (streamlit_app.py, run.py, requirements.txt and other Python/Streamlit files).",
+    "serves": "spec header Build target; §6 T3, T4; feature F1, F12"
+  },
+
+  "runtime": {
+    "node": ">=20.9.0 (Next 16 engines); local node is v22.23.5",
+    "package_manager": "npm (package-lock.json committed)",
+    "module_type": "ESM (\"type\": \"module\"); helper scripts are .mjs"
+  },
+
+  "framework": {
+    "name": "Next.js App Router",
+    "next_config": {
+      "output": "export",
+      "trailingSlash": true,
+      "images": { "unoptimized": true },
+      "note": "Static export to out/. No route handlers, no server actions, no middleware, no ISR, no next/image optimisation. Every dynamic route sets dynamicParams = false and exports generateStaticParams."
+    },
+    "build": "npm run build -> next build -> out/",
+    "dev": "npm run dev",
+    "language": "TypeScript, strict: true",
+    "styling": "Tailwind CSS v4, CSS-first config (@import \"tailwindcss\" + @theme tokens in app/globals.css) via @tailwindcss/postcss; no tailwind.config.js",
+    "components": "shadcn/ui base (copied into components/ui/ by the shadcn CLI, style new-york, base colour neutral, cssVariables true, rsc true, tsx true); only components a page uses are added",
+    "charts": "Recharts (client components, 'use client'), used for the seismograph pick charts only",
+    "icons": "lucide-react (shadcn default)",
+    "serves": "§6 T3, T4"
+  },
+
+  "versions": {
+    "_checked": "npm view <pkg> version on 2026-12-05; pin exact in package.json",
+    "dependencies": {
+      "next": "16.5.0",
+      "react": "19.3.1",
+      "react-dom": "19.3.1",
+      "recharts": "3.11.3",
+      "lucide-react": "1.88.0",
+      "class-variance-authority": "0.7.1",
+      "clsx": "2.1.1",
+      "tailwind-merge": "3.7.3"
+    },
+    "devDependencies": {
+      "typescript": "6.0.3",
+      "tailwindcss": "4.3.5",
+      "@tailwindcss/postcss": "4.3.5",
+      "@types/react": "19.3.3",
+      "@types/node": "26.6.11",
+      "eslint-config-next": "16.5.0",
+      "shadcn": "4.24.1 (CLI, run via npx shadcn@4.24.1; not a runtime dependency)"
+    },
+    "typescript_note": "npm latest is 7.0.2 (the native Go compiler). Pinned to 6.0.3, the newest JS-API release, because next build's type check loads the typescript JS API. Moving to 7.x is a two-way door once Next documents support.",
+    "headless_checks": "F11 needs a headless browser for app/checks/; pick and pin it in F11 with a trace line (not part of the site bundle)."
+  },
+
+  "design_tokens": {
+    "serves": "§2 Look; E16",
+    "fonts": {
+      "serif": { "family": "Source Serif 4", "loader": "next/font/google, self-hosted at build time (no runtime font request)", "css_var": "--font-serif", "use": "headings, thesis, body prose" },
+      "mono": { "family": "JetBrains Mono", "loader": "next/font/google, self-hosted at build time", "css_var": "--font-mono", "use": "figures, tickers, rule ids, dates, funnel counts, split-flap tiles" },
+      "rule": "Exactly two families. No third font, no system-font fallback styled as a third face."
+    },
+    "palette": {
+      "rule": "One accent colour. Everything else is neutral. States (pass, cut, not checked, data missing) are told apart by text label and weight/outline, never by extra hues.",
+      "--paper": "#F7F5F0",
+      "--ink": "#1A1A1A",
+      "--muted": "#6B6B66",
+      "--rule": "#D9D6CE",
+      "--surface": "#FFFFFF",
+      "--accent": "#C2410C",
+      "--accent-ink": "#FFFFFF",
+      "dark_mode": "none (one light theme keeps the one-accent rule simple)",
+      "contrast": "ink and accent text on paper meet WCAG AA (4.5:1) for body text"
+    },
+    "motion": {
+      "rule": "No motion outside the three hero pieces: split-flap picks board (landing), staged timeline (method), seismograph chart (pick page).",
+      "reduced_motion": "A single hook/CSS switch reads (prefers-reduced-motion: reduce). When it matches, every hero piece renders its final state with no transition or animation; Recharts gets isAnimationActive={false}. Global CSS also sets animation/transition durations to 0 under that query.",
+      "hero_source": "Patterns adapted from ui-feed.dev prompts, rebuilt with Tailwind + React; no new animation library."
+    },
+    "layout": {
+      "viewports": ["1440x900 (landing: run date, notice, funnel and board above the fold)", "390 px wide with no horizontal scroll"]
+    },
+    "notices": {
+      "advice": "\"Not investment advice\" in the root layout, so it is on every exported page.",
+      "prices": "Every page states prices are closes from the run date, not live prices.",
+      "staleness": "When the newest run file is more than 30 days older than build date, every page shows \"Data as of DATE, N days old\" (computed at build)."
+    }
+  },
+
+  "routes": {
+    "serves": "§2 Landing, Step view, Pick page, Method page",
+    "/": { "file": "app/page.tsx", "shows": "run date, notices, funnel counts (Universe, Step 1-4), split-flap picks board linking to /pick/[ticker]/", "feature": "F7" },
+    "/step/[n]": { "file": "app/step/[n]/page.tsx", "params": "n in {1,2,3,4} via generateStaticParams; dynamicParams = false", "shows": "survivors and every cut with rule id, reason, source (3-RANK shows mean score); per-rule states incl. not_checked and data_missing; Step 1 shows category and test met", "feature": "F8" },
+    "/pick/[ticker]": { "file": "app/pick/[ticker]/page.tsx", "params": "one per pick in the newest run, ticker upper-case as in the run file; dynamicParams = false", "shows": "thesis, nine scores, five-fiscal-year revenue and margin seismograph charts with filing events, risks, windowed catalysts, every figure cited", "feature": "F9" },
+    "/method": { "file": "app/method/page.tsx", "shows": "four steps as staged timeline, then every rule with id, verbatim text, plain gloss", "feature": "F10" },
+    "click_budget": "A pick's cited evidence is at most 2 clicks from / (board tile -> pick page with inline citations)."
+  },
+
+  "data_locations": {
+    "serves": "§3 Method, Run command, Site input; §6 T2",
+    "runs/": "runs/YYYY-MM-DD.json, committed. The site reads only the newest (lexical max of filenames). Older files stay, unlinked. A stopped run is never written to runs/.",
+    "rules.json": "rules.json at app root, extracted once from the logic md (F2); GK reviews before the first run.",
+    "logic_md": "hedge-fund-stock-picker-logic.md at app root, a verbatim copy of /home/user/hedge-fund-stock-picker/hedge-fund-stock-picker-logic.md (same file already at that repo's root after F12).",
+    "loader": "lib/data.ts: build-time only (fs reads in server components); exports getLatestRun(), getRules(), getLogicMd(). No fetch() anywhere in the site.",
+    "run_command": ".claude/commands/run-picks.md (Claude Code command, Opus 5.5 with subagents)",
+    "helper_scripts": "scripts/edgar.mjs, scripts/ratios.mjs, scripts/validate-run.mjs (Node, run by the command, never by the site)",
+    "types": "lib/types.ts mirrors run_file_schema and rules_schema below; validate-run.mjs and the loader share the same shape."
+  },
+
+  "rules_schema": {
+    "serves": "§1 Rule; E3, E17, E22",
+    "file": "rules.json",
+    "shape": {
+      "version": "string",
+      "source": "hedge-fund-stock-picker-logic.md",
+      "rules": [
+        {
+          "id": "string, unique, e.g. 1b-VAL-PE",
+          "step": "1 | 2 | 3",
+          "block": "verbatim block name, e.g. Valuation Framework",
+          "category": "Biotech/Pharma | AI-enhanced | Growth | Value | shared",
+          "text": "verbatim substring of logic md",
+          "plain": "gloss, <= 20 words",
+          "kind": "threshold | judgement",
+          "data_needed": "EDGAR | price page | web search | none",
+          "or_branches": "optional [{ \"text\": string, \"data_needed\": string }]",
+          "thresholds_by_category": "optional, e.g. PEG { Growth: 2.0, AI-enhanced: 2.0, Value: 1.0, Biotech/Pharma: \"not_checked\" }",
+          "window_years": "optional int; multi-year thresholds are checked on each fiscal year",
+          "trend_word": "optional; latest FY no worse than first FY of window",
+          "folds": "optional [verbatim Allow…/instruction bullets folded into this rule]"
+        }
+      ]
+    }
+  },
+
+  "run_file_schema": {
+    "serves": "§1 Universe, Category, Cut, Not checked, Judgement rule, Pick, Run, Figure, Cited; §3; E2-E11, E18-E31",
+    "file": "runs/YYYY-MM-DD.json",
+    "citation": {
+      "_def": "Every figure and claim carries this. as_of = period end (EDGAR), quote date (price), publication date (web) or retrieval date with as_of_kind \"retrieved\".",
+      "source_url": "string (single-source) | null",
+      "source_urls": "string[] (prices: exactly two; derived ratios: EDGAR + price pages)",
+      "as_of": "YYYY-MM-DD",
+      "as_of_kind": "period_end | quote_date | published | retrieved"
+    },
+    "figure": {
+      "value": "number | null (null when state is data_missing)",
+      "unit": "USD | USD/share | % | x | shares",
+      "state": "ok | data_missing",
+      "source": "EDGAR | price page | derived",
+      "form": "10-K | 10-Q | null",
+      "filed": "YYYY-MM-DD | null",
+      "...citation": "source_url(s), as_of, as_of_kind",
+      "inputs": "derived only: { name: figure } with formula string"
+    },
+    "shape": {
+      "run_date": "YYYY-MM-DD",
+      "status": "complete (stopped runs are not written)",
+      "generated_by": "run-picks command + model id",
+      "sec_user_agent_used": true,
+      "price_rule": "official close, last trading day on or before run_date, two pages agreeing within 0.5% else data_missing",
+      "universe": [
+        { "ticker": "string", "name": "string", "cik": "string", "exchange": "string", "sic": "string", "found_by": { "query": "string", "...citation": "" } }
+      ],
+      "steps": [
+        {
+          "step": "1 | 2 | 3 | 4",
+          "prompt": "1.a+1.b | 2 | 3 | 4",
+          "count_in": "int (Step 1: universe size)",
+          "count_out": "int (= count_in - cuts.length)",
+          "inputs": "free-form log of inputs used",
+          "survivors": ["ticker"],
+          "categories": "Step 1 only: { ticker: { category, test_met, evidence: citation, notes: e.g. \"AI share not disclosed\" } }",
+          "cuts": [
+            {
+              "ticker": "string",
+              "rule_id": "string in rules.json, or 3-RANK",
+              "reason": "one sentence",
+              "source": "citation (required unless 3-RANK)",
+              "mean_score": "number, 3-RANK only",
+              "failed_branches": "OR rules: every branch with its result (a cut needs all failed)"
+            }
+          ],
+          "rule_states": {
+            "<ticker>": {
+              "<rule_id>": {
+                "state": "pass | fail | not_checked | data_missing",
+                "value": "figure | null",
+                "per_year": "optional [{ fy, value, state }] for multi-year windows",
+                "branches": "optional for OR rules",
+                "reason": "string; judgement pass = \"no evidence of failure found\"",
+                "query": "judgement rules: the web search query logged",
+                "source": "citation | null"
+              }
+            }
+          },
+          "scores": "Step 3 only: { ticker: { criteria: [9 x { name, score 1-10, sentence, source: citation | null }], mean, rank } }",
+          "tie_break": "Step 3: mean desc, then Financial Quality desc, then ticker A-Z"
+        }
+      ],
+      "picks": [
+        {
+          "ticker": "string",
+          "name": "string",
+          "rank": "int",
+          "category": "string",
+          "thesis": { "text": "2-3 sentences", "sources": ["citation"] },
+          "scores": "copy of Step 3 scores for this ticker",
+          "price": { "value": "number", "state": "ok | data_missing", "source_urls": ["url", "url"], "values_seen": ["number", "number"], "as_of": "YYYY-MM-DD", "as_of_kind": "quote_date" },
+          "market_cap": "figure", "range_52w": "{ low: figure, high: figure }", "beta": "figure",
+          "ratios": "{ pe, pb, peg, roic, net_debt_ebitda, rule_of_40, adv }: each a derived figure with inputs and both links",
+          "financials": [
+            { "fy": "int", "period_end": "YYYY-MM-DD", "filed": "YYYY-MM-DD", "filing_url": "sec.gov url", "revenue": "figure", "gross_margin": "figure", "operating_margin": "figure", "net_margin": "figure" }
+          ],
+          "risks": [{ "text": "string", "...citation": "" }],
+          "catalysts": [{ "text": "string", "window": "0-12m | 1-3y | 3y+", "...citation": "" }]
+        }
+      ],
+      "pick_count_rule": "10-15; fewer than 10 after Step 2 or Step 3 exclusions stops the run with \"too few survivors\" and no file"
+    }
+  },
+
+  "env": {
+    "serves": "§3 Fundamentals and filings; §6 T1, T8",
+    "file": ".env (gitignored) with .env.example listing names only",
+    "vars": {
+      "SEC_USER_AGENT": { "required": true, "used_by": "scripts/edgar.mjs at run time only, sent as the User-Agent header on every data.sec.gov request", "never": "in the site bundle, a run file, a log or any committed file" }
+    },
+    "not_used": "FINNHUB_API_KEY is not used (spec v1.4 §3: no Finnhub figure is shown). .env.example lists SEC_USER_AGENT only.",
+    "site_runtime": "The exported site reads no env vars and makes no request to sec.gov, finnhub.io or anthropic.com."
+  },
+
+  "sec_access": {
+    "endpoints": ["https://data.sec.gov/api/xbrl/companyfacts/CIK##########.json", "https://data.sec.gov/submissions/CIK##########.json", "Form 4 and 13F filings via EDGAR archives"],
+    "rate_limit": "< 10 requests/second (limiter in scripts/edgar.mjs)",
+    "on_error": "return state data_missing; never fabricate or cut"
+  },
+
+  "checks": {
+    "folder": "app/checks/ (kit level, outside )",
+    "rule": "Verification cases a receipt cites are committed as app/checks/<session-or-feature>.mjs; scratch checks are not committed.",
+    "planned": ["rules extraction assertions (F2)", "validate-run synthetic fixtures (F4)", "static/no-fetch, 390 px, notice, reduced-motion, secrets scan (F11)"],
+    "note": "app/checks/ does not move with F12; scripts/validate-run.mjs lives inside the app because the run command calls it."
+  },
+
+  "gitignore": [".env", ".env.*.local", "node_modules/", ".next/", "out/"],
+
+  "open_tech_rows": [
+    { "id": "T9", "topic": "Finnhub data licence", "status": "open in spec §6, but default in use is no Finnhub (spec v1.4 §3). This file pins no Finnhub key. Owner GK." },
+    { "id": "F1-env-example", "topic": "feature-list F1 still says .env.example lists FINNHUB_API_KEY", "status": "conflicts with spec v1.4 §3 and T9's default; this file says SEC_USER_AGENT only. Update the F1 row before the coder starts." }
+  ]
+}

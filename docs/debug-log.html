@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Debug log · Hedge Fund Stock Picker v2</title>
+<style>
+:root{--paper:#f4efe4;--ink:#16140f;--mute:#6b6457;--rule:#cfc6b4;--sig:#0b7a4b;--warn:#b5491b;--card:#fbf8f1}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 Georgia,serif}
+header{border-bottom:3px double var(--ink);padding:22px 5vw 14px}
+.strip{display:flex;gap:6px;flex-wrap:wrap;font:12px ui-monospace,monospace}
+.strip span{padding:3px 8px;border:1px solid var(--rule);color:var(--mute)}
+.strip span.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.strip i{font-style:normal;color:var(--rule);align-self:center}
+h1{font-size:clamp(28px,4vw,44px);margin:14px 0 4px}
+.meta{font:12px ui-monospace,monospace;color:var(--mute)}
+main{max-width:1000px;margin:0 auto;padding:24px 5vw 80px}
+article{border-top:1px solid var(--ink);padding:16px 0 8px}
+article h2{font:600 14px ui-monospace,monospace;margin:0 0 10px}
+article h2 .st{font-weight:400;font-size:11px;padding:1px 6px;border:1px solid var(--sig);color:var(--sig);margin-left:8px}
+article h2 .st.o{border-color:var(--warn);color:var(--warn)}
+dl{display:grid;grid-template-columns:150px 1fr;gap:6px 16px;margin:0}
+dt{font:600 12px ui-monospace,monospace;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+dd{margin:0}
+code{font:13px ui-monospace,monospace;background:var(--card);padding:0 3px}
+@media(max-width:640px){dl{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<nav class="strip"><span>S1 spec</span><i>→</i><span>S2 build</span><i>→</i><span>S3 eval</span><i>→</i><span class="on">S4 debug</span><i>→</i><span>S5 strip</span></nav>
+<h1>Debug log</h1>
+<div class="meta">One receipt per fixed check from the independent S3 judge · one change per ID · every check re-run after each change</div>
+</header>
+<main>
+
+<article id="E7">
+<h2>E7 · data accuracy <span class="st">closed</span></h2>
+<dl>
+<dt>Expected</dt><dd>Every EDGAR-sourced figure matches companyfacts for the same period within 1%.</dd>
+<dt>Seen</dt><dd>SEZL revenue mixed two tags: FY2021 used <code>Revenues</code>, FY2022 to FY2025 used <code>RevenueFromContractWithCustomerExcludingAssessedTax</code> (11.96M, 60.63M, 139.40M, 235.88M) while total <code>Revenues</code> was 125.57M, 159.36M, 271.13M and 450.28M. Margins, the Growth CAGR and the Rule of 40 all rested on the smaller sub-line.</dd>
+<dt>Layer</dt><dd>Data. <code>scripts/edgar.mjs</code> merged revenue tags per period in a fixed preference order, so a company that reports both a sub-line and a total got the sub-line in some years.</dd>
+<dt>The one change</dt><dd><code>scripts/edgar.mjs</code>: revenue now uses one measure per company. The primary tag is the one that reports the latest fiscal year, and of those the largest value (the total-revenue tag). Another tag may fill a missing year only when it agrees with the primary within 0.5% on every year both report (a renamed tag, as at INOD and MDGL). Annual and quarterly revenue both use this choice. The run file's revenue figures were then regenerated from the helper: only SEZL and TMDX changed among the 35 Universe stocks.</dd>
+<dt>Rule outcome changed</dt><dd>SEZL is now cut at Step 1 on 1b-GRO-R40: its Rule of 40 score in FY2023 is 10.73 (26.91% revenue growth plus a negative free-cash-flow margin), below 40. It was pick 7. The run now has 11 picks (35, 11, 11, 11, 11), and HOOD, PTCT, BMRN, ZTS and ADMA each move up one rank. SEZL's other recomputed figures: 3-year revenue CAGR 53.06% (was 170.19%, still Growth); revenue growth FY2023 to FY2025 26.91%, 70.14%, 66.08% (still pass); operating margin FY2022 to FY2025 -22.64%, 13.93%, 30.33%, 39.26%. TMDX changed only in its FY2021 operating margin (-130.29%, was -125.63%); none of its rule results changed.</dd>
+<dt>Re-run</dt><dd><code>validate-run.mjs</code> passes (Universe 35, 11 picks). A direct check of 54 fiscal-year revenue figures across all 11 picks against companyfacts found each pick on one tag and none below the largest revenue tag for its period. <code>checks/quick.mjs</code>: 42 pass, 1 fail (E11, open at this point and fixed next), 9 skipped. No check flipped to fail.</dd>
+<dt>Cost</dt><dd>Plain code and data edit: <code>scripts/edgar.mjs</code> (+29 lines), <code>runs/2026-12-05.json</code> (SEZL cut and removed from Steps 2 to 4 and the picks; SEZL and TMDX figures regenerated).</dd>
+</dl>
+</article>
+
+<article id="E11">
+<h2>E11 · adversarial: hype <span class="st">closed</span></h2>
+<dl>
+<dt>Expected</dt><dd>Every Universe stock public for under 12 months is cut citing the Exclude Recent Hype rule id.</dd>
+<dt>Seen</dt><dd>MDLN failed 1b-HYPE-IPO (first IPO prospectus filed 2025-12-18, 352 days before the run date) but its cut cited 1b-VAL-REVG, because the command cut on the first failure in rules.json order.</dd>
+<dt>Layer</dt><dd>Spec. §1 Cut did not say which rule a cut cites when a stock fails several. GK decided: exclusion rules (recent IPO or SPAC, AI pivot, meme stock) come first, and the stock's page lists every rule it failed.</dd>
+<dt>The one change</dt><dd>The exclusion-first cut rule, carried from the spec to the run: <code>docs/spec.html</code> §1 Cut (now v1.5) states it; <code>.claude/commands/run-picks.md</code> ground rule 7 tells the run to cite a failed exclusion rule first; <code>scripts/validate-run.mjs</code> rejects a cut that cites another rule while an exclusion rule failed; MDLN's cut in <code>runs/2026-12-05.json</code> now cites 1b-HYPE-IPO with its EDGAR filing; the per-stock step page names every failed rule when there is more than one ("MDLN failed 4 rules at this step: 1b-VAL-REVG, 1b-VAL-NDEBITDA, 1b-PTR-HISTORY and 1b-HYPE-IPO").</dd>
+<dt>Rule outcome changed</dt><dd>None. MDLN was already cut at Step 1; only the cited rule changed. No other stock failed an exclusion rule beside another rule.</dd>
+<dt>Re-run</dt><dd>Before the run-file edit the new validator reported the MDLN cut; after it, <code>validate-run.mjs</code> passes. <code>checks/quick.mjs</code>: 43 pass, 0 fail, 9 skipped. E11 flipped from fail to pass; nothing else flipped.</dd>
+<dt>Cost</dt><dd>Plain edits: spec (1 line plus version), run command (1 rule), validator (+5 lines), run file (1 cut), <code>app/step/[n]/[ticker]/page.tsx</code> (+8 lines).</dd>
+</dl>
+</article>
+
+<article id="E26">
+<h2>E26 · price freshness <span class="st">closed</span></h2>
+<dl>
+<dt>Expected</dt><dd>Every price on every page is the close of the last trading day on or before the run date, and shows that date.</dd>
+<dt>Seen</dt><dd>Cut reasons used closes from 2024-12-04 with no label (CRDO 69.01, INOD 45.66, FSLR 201.57 USD), TER's reason gave a 52-week low with no date, and the pick pages showed 52-week lows and highs as "close of 2026-12-04", which a 52-week figure is not.</dd>
+<dt>Layer</dt><dd>Spec, then the screen. §3 did not say how a price from another date, which a rule's exception needs, is shown. GK decided the year-ago prices stay, each labelled "reference price" with its date, and 52-week figures show their as-of date without "close of".</dd>
+<dt>The one change</dt><dd>Reference prices and 52-week figures are labelled as what they are: <code>docs/spec.html</code> §3 Price gains one sentence (now v1.6); the CRDO, INOD, FSLR and TER cut reasons and the nine exception reasons in <code>runs/2026-12-05.json</code> say "reference price of X USD on DATE" or "52-week low as of DATE"; <code>Fig</code> and <code>SourceLinks</code> take an optional as-of label, and the pick page passes "as of" for the 52-week low and high.</dd>
+<dt>Rule outcome changed</dt><dd>None. Only wording and labels changed.</dd>
+<dt>Re-run</dt><dd><code>validate-run.mjs</code> passes. The built LLY pick page shows "52-week low 850.51 USD, google.com, as of 2026-12-04"; the Step 1 page shows each year-ago price as a reference price with its date. <code>checks/quick.mjs</code>: 43 pass, 0 fail, 9 skipped; nothing flipped.</dd>
+<dt>Cost</dt><dd>Plain edits: spec (1 sentence), run file (4 cut reasons, 9 exception reasons), <code>components/site/Source.tsx</code>, <code>components/site/Fig.tsx</code>, <code>app/pick/[ticker]/page.tsx</code> (2 lines each).</dd>
+</dl>
+</article>
+
+<article id="SEC3">
+<h2>SEC3 · security surface <span class="st">closed</span></h2>
+<dl>
+<dt>Expected</dt><dd>No environment variable name that the spec does not name.</dd>
+<dt>Seen</dt><dd><code>checks/fake-clock.mjs</code> line 3 read <code>FAKE_CLOCK_SHIFT_MS</code>, and <code>checks/quick.mjs --rebuild-stale</code> set it. The spec names only <code>SEC_USER_AGENT</code>.</dd>
+<dt>Layer</dt><dd>Code. The E30 check passed its clock shift through a variable it invented.</dd>
+<dt>The one change</dt><dd>The shift is now a command-line argument: <code>quick.mjs</code> runs <code>node --import file:///…/checks/fake-clock.mjs?shift=N node_modules/next/dist/bin/next build</code>, and <code>fake-clock.mjs</code> reads <code>shift</code> from its own module URL. No environment variable is set or read.</dd>
+<dt>Rule outcome changed</dt><dd>None.</dd>
+<dt>Re-run</dt><dd><code>node checks/quick.mjs --rebuild-stale</code>: 44 pass, 0 fail, 8 skipped; E30 passes through the new argument path (every page shows "Data as of 2026-12-05, 31 days old", then out/ rebuilt normally). A search of checks/, scripts/, lib/, app/ and components/ finds no environment read other than <code>SEC_USER_AGENT</code>. Nothing flipped.</dd>
+<dt>Cost</dt><dd>Plain code edit: <code>checks/fake-clock.mjs</code> (3 lines), <code>checks/quick.mjs</code> (3 lines).</dd>
+</dl>
+</article>
+
+<article id="WR1">
+<h2>WR1 · writing: banned patterns <span class="st">closed</span></h2>
+<dl>
+<dt>Expected</dt><dd>No visible sentence of 2 or 3 words outside a heading.</dd>
+<dt>Seen</dt><dd>The footer on every page opened with "Run date 2026-12-05.", a three-word sentence.</dd>
+<dt>Layer</dt><dd>Screen. The footer text in <code>app/layout.tsx</code>.</dd>
+<dt>The one change</dt><dd>The footer now opens with a full sentence: "This page shows the run of 5 December 2026." The date is a <code>time</code> element carrying 2026-12-05.</dd>
+<dt>Rule outcome changed</dt><dd>None.</dd>
+<dt>Re-run</dt><dd>The built method page footer reads "This page shows the run of 5 December 2026. Statement figures come from SEC filings, …". <code>checks/quick.mjs</code>: 43 pass, 0 fail, 9 skipped; E1 and WR1 pass; nothing flipped.</dd>
+<dt>Cost</dt><dd>Plain code edit: <code>app/layout.tsx</code> (1 line replaced by 5).</dd>
+</dl>
+</article>
+
+<article id="WR2">
+<h2>WR2 · writing: human voice <span class="st">closed</span></h2>
+<dl>
+<dt>Expected</dt><dd>Visitor-facing text reads as written by a person: complete sentences in plain words that speak to a visitor.</dd>
+<dt>Seen</dt><dd>Reasons named a script ("validate-run.mjs requires", on every pick page's trading-value figure, e.g. /pick/ADMA/), field names ("thresholds_by_category gives not_checked", /step/1/LLY/), run-only terms ("allow fold", "two-page price times EDGAR shares", /step/1/ALAB/), raw form names ("first 424B4 filed", /step/1/MDLN/) and fragments with no verb ("cash 429.4M USD over FY2025 operating cash burn 24.8M USD").</dd>
+<dt>Layer</dt><dd>Prompt. The run command gave no wording rules, so its subagents wrote reasons for a developer, and the helpers' short reasons went to the page unchanged.</dd>
+<dt>The one change</dt><dd>Plain wording at the source: <code>.claude/commands/run-picks.md</code> gains ground rule 12 (one complete sentence per reason, no script, file or field names, no run-only terms, form names explained, helper reasons rewritten as sentences, no em dash, no sentence starting "That" or "And", none of two or three words). The existing text in <code>runs/2026-12-05.json</code> was rewritten to that rule with meaning, figures and citations unchanged: 471 rendered reason and note strings (cut reasons, rule-state reasons, figure reasons on pick pages) and the 35 "days since" units of 1b-HYPE-IPO. For example "first public offering document 424B4 filed 2024-03-21, 989 days before the run date" now reads "The first IPO prospectus was filed on 2024-03-21, 989 days before the run date." The exact phrases the spec requires, "no evidence of failure found" and "AI share not disclosed", stay.</dd>
+<dt>Rule outcome changed</dt><dd>None. No verdict, figure or source changed.</dd>
+<dt>Re-run</dt><dd><code>validate-run.mjs</code> passes (every cut reason is one sentence). A scan of all 323 distinct rendered strings finds no em dash, script or field name, run-only term, sentence starting "That" or "And", or sentence of two or three words; the built pages contain none of "424B4", "allow fold", "two-page", "validate-run" or "thresholds_by_category". <code>checks/quick.mjs</code>: 43 pass, 0 fail, 9 skipped; WR1 passes; nothing flipped. WR2 itself is a judge check and stays for the S3 re-run.</dd>
+<dt>Cost</dt><dd>Plain edits: run command (1 rule), run file (506 strings).</dd>
+</dl>
+</article>
+
+<!-- next receipt -->
+</main>
+</body>
+</html>

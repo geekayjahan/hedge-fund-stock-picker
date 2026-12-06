@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ambiguity audit · Hedge Fund Stock Picker v2</title>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f4efe4;--ink:#16140f;--mute:#6b6457;--rule:#cfc6b4;--sig:#0b7a4b;--red:#b5281b}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 "Newsreader",Georgia,serif}
+header{border-bottom:3px double var(--ink);padding:22px 5vw 14px}
+.strip{display:flex;gap:6px;flex-wrap:wrap;font:12px "JetBrains Mono",monospace}
+.strip span{padding:3px 8px;border:1px solid var(--rule);color:var(--mute)}.strip span.on{background:var(--ink);color:var(--paper)}
+.strip i{font-style:normal;color:var(--rule);align-self:center}
+h1{font-size:clamp(28px,4vw,44px);margin:14px 0 4px}
+main{max-width:1200px;margin:0 auto;padding:24px 5vw 80px}
+.rounds{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.round{border:1px solid var(--ink);padding:10px 14px;background:#fbf8f1;font:13px "JetBrains Mono",monospace}
+.round b{font-size:26px;display:block}.halt b{color:var(--red)}.pass b{color:var(--sig)}
+h2{font:600 13px "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.08em;border-top:1px solid var(--ink);padding-top:14px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font:600 11px "JetBrains Mono",monospace;text-transform:uppercase;color:var(--mute)}
+td:first-child{font:12px "JetBrains Mono",monospace;color:var(--red)}
+.cls{font:11px "JetBrains Mono",monospace;white-space:nowrap}
+.fx{color:var(--sig)}
+</style>
+</head>
+<body>
+<header>
+<nav class="strip"><span class="on">S1 spec</span><i>→</i><span>S2 build</span><i>→</i><span>S3 eval</span><i>→</i><span>S4 debug</span><i>→</i><span>S5 strip</span></nav>
+<h1>Ambiguity audit</h1>
+<div style="font:12px 'JetBrains Mono',monospace;color:var(--mute)">Spec: app/spec.html · each round is a fresh, independent read · cost = rough rework if the flag reaches the build</div>
+</header>
+<main>
+<div class="rounds" id="rounds"></div>
+<div id="tables"></div>
+</main>
+<script>
+const R=[{name:"Round 1",spec:"v1",verdict:"HALT",rows:[
+["1","\"their rules\" / rules.json","§1 Method","name undefined","Logic file mixes screens, analysis and output asks; rules.json could hold 40 or 300 rules.","~100k re-extract + full run (1–2M) + S3","Rule defined: one pass/fail comparison from prompts 1.b, 2, 3; fields listed."],
+["2","\"the four steps\" / \"Step 1\"","§1, §2, T7","name undefined","Five prompts, four steps; unclear where 1.b cuts sit.","~300k S2 rebuild + run","Step defined: Step 1 = 1.a then 1.b; Universe has no cuts."],
+["3","\"the rule id it failed\"","§1 Cut","no how","Conflicting category thresholds; passing all would cut nearly every stock.","run + S3","Category defined: one per candidate; OR clause passes on one branch."],
+["4","\"used as written\"","§1 Method","adjective, no measure","Many rules have no threshold (\"meme stocks\").","run + S3","Judgement rule defined: pass/fail with one sentence and one source."],
+["5","\"Not checked … never counts as a pass\"","§1, §5","no how","Does not-checked cut or keep the stock?","run + S3","Neither passes nor cuts; state shown; data_needed none = not checked."],
+["6","\"n\"","§2 funnel","number unbounded","No floor for Step 2.","run dead-ends","Step 2 ≥ 10, else run stops with \"too few survivors\"."],
+["7","\"survives Step 3\"","§1 Pick","no how","Which score ranks; ranked-out stocks have no rule id.","~100k + S3","Rank by mean of nine; top 15; cut id 3-RANK."],
+["8","\"Step 4 Dashboards\"","§2","no how","Full prompt 4 costs several times more.","1–2M per run + ~200k","Step 4 makes only the Pick page; rest out of scope."],
+["9","\"as-of date\"","§1 Cited","name undefined","Period end, filing, publication or fetch date?","~50k","Defined per source type."],
+["10","Finnhub decided vs open","§3, T1, T9","no how","API values have no page to cite.","~100k + run + S3","No Finnhub until T9 closes; prices cited to a public page."],
+["11","\"Sampled figures\"","§5","number unbounded","Sample size unset.","~50k S3","20 EDGAR figures across ≥ 5 picks."],
+["12","\"margin\"","§2 Pick page","name undefined","Which margin, which period?","~60k","Gross, operating, net; last five 10-K years."],
+["13","\"time window\"","§2 Pick page","number unbounded","Two conflicting bucket sets in the method.","~40k","0–12 months, 1–3 years, 3+ years."],
+["14","\"in plain English\"","§2 Method page","adjective, no measure","Verbatim or paraphrase?","~30k","Verbatim text plus a gloss of ≤ 20 words."],
+["15","\"the run date\" / runs/","§2, §3","no how","Show newest run or a run picker?","~80k","Newest run only; older files unlinked."]
+]},{name:"Round 2",spec:"v1.1",verdict:"HALT",rows:[
+["1","\"Rules come only from prompt 1.b\"","§1 Rule","no how","1.b also holds non pass/fail bullets.","~15k + run + S3","Named the rule blocks; Allow bullets are exceptions."],
+["2","\"one category\"","§1 Category","no how","No assignment test.","run (~400k) + S3","Ordered test: SIC, AI revenue share, CAGR, else Value."],
+["3","shared valuation","§1 Category","no how","PEG has no threshold for Biotech/AI.","~150k + downstream","2.0 Growth/AI, 1.0 Value, not checked for Biotech."],
+["4","OR clause vs one id per comparison","§1","contradiction","Failing one branch could cut.","~20k + run + S3","OR clause is one rule with three outcomes."],
+["5","10 survive Step 2 vs 10–15 picks","§1 Pick","contradiction","Step 3 exclusions can drop below 10.","~150k + S3","Exclusions first; stop if < 10 after them."],
+["6","\"top 15\"","§1 Pick","number unbounded","No tie-break.","~100k","Financial Quality, then ticker."],
+["7","quote page vs derived ratios","§3","no how","Ratios computed or read off a page?","~30k + run + S3","Computed from EDGAR + cited price; both links."],
+["8","\"failed fetch\"","§1","name undefined","Absent field or error?","~10k + run","Defined; judgement fails only on a cited source."],
+["9","Universe eligibility","§1","no how","Foreign filers lack 10-Ks.","run + charts","US-listed 10-K filers only."],
+["10","\"under 12 months public\"","§5","number unbounded","No anchor dates.","~150k","First trade or de-SPAC close to run date, per EDGAR."],
+["11","newest run file","§1 Run","no how","Newest could be a stopped run.","~10k + S3","Stopped runs are not committed."],
+["12","publication date","§1 Cited","no how","Many pages lack one.","~10k + rerun","Fallback to retrieval date, labelled."]
+]},{name:"Round 3",spec:"v1.2",verdict:"HALT",rows:[
+["1","\"Rules come only from these blocks\"","§1 Rule","no how","Unclear if every bullet must pass; option lists and instruction bullets.","full run + rules.json","Every bullet is a rule; option lists are OR rules; instruction bullets fold in."],
+["2","derived ratios","§3","no how / unbounded","No formula or period.","full run + evals","Formulas and TTM basis named."],
+["3","multi-year qualifiers","§1 Rule","adjective, no measure","Every year vs average; \"improving\".","full run","Each year in window; trend = latest no worse than first."],
+["4","judgement pass with no source","§1","contradiction","Pass uncited vs data missing.","citations + S3","Pass with \"no evidence of failure found\" and query logged."],
+["5","\"figure\"","§2, §5","name undefined","Are scores figures?","S3 round","Figure defined; scores carry a sentence."],
+["6","3-RANK source","§1 vs §5","contradiction","Rank cut has no source.","S3 round","3-RANK carries mean score instead."],
+["7","AI share in segments","§1 Category","no how","Most 10-Ks don't split AI.","category + cuts","Not disclosed = test not met, logged."]
+]}];
+const rd=document.getElementById('rounds'),tb=document.getElementById('tables');
+R.forEach(r=>{rd.insertAdjacentHTML('beforeend',`<div class="round ${r.verdict==='PASS'?'pass':'halt'}"><b>${r.rows.length}</b>${r.name} · spec ${r.spec} · ${r.verdict}</div>`);
+ if(!r.rows.length){tb.insertAdjacentHTML('beforeend',`<h2>${r.name}</h2><p>No flags. The spec is clear to build.</p>`);return}
+ tb.insertAdjacentHTML('beforeend',`<h2>${r.name}</h2><table><tr><th>#</th><th>word</th><th>where</th><th>class</th><th>why ambiguous</th><th>cost</th><th>fixed by</th></tr>${r.rows.map(x=>`<tr><td>${x[0]}</td><td>${x[1]}</td><td>${x[2]}</td><td class="cls">${x[3]}</td><td>${x[4]}</td><td>${x[5]}</td><td class="fx">${x[6]}</td></tr>`).join('')}</table>`)});
+</script>
+</body>
+</html>

@@ -1,0 +1,2979 @@
+{
+  "run_date": "2026-12-05",
+  "generated_by": "test/make-fixtures.mjs (synthetic)",
+  "sec_user_agent_used": true,
+  "rules_sha256": "4f7ba435ff42fc47ad339440a8b6a7d24e691b439bcd309f7c57301be8fd9289",
+  "price_rule": "official close, last trading day on or before run_date, two pages agreeing within 0.5% else data_missing",
+  "universe": [
+    {
+      "ticker": "SYN01",
+      "name": "Synthetic SYN01 Inc.",
+      "cik": "0009000001",
+      "exchange": "Nasdaq",
+      "sic": "2834",
+      "has_10k": true,
+      "found_by": {
+        "query": "transformational growth SYN01",
+        "source_url": "https://www.reuters.com/markets/companies/syn01",
+        "as_of": "2026-11-20",
+        "as_of_kind": "published"
+      }
+    },
+    {
+      "ticker": "SYN02",
+      "name": "Synthetic SYN02 Inc.",
+      "cik": "0009000002",
+      "exchange": "NYSE",
+      "sic": "2834",
+      "has_10k": true,
+      "found_by": {
+        "query": "transformational growth SYN02",
+        "source_url": "https://www.reuters.com/markets/companies/syn02",
+        "as_of": "2026-11-20",
+        "as_of_kind": "published"
+      }
+    },
+    {
+      "ticker": "SYN03",
+      "name": "Synthetic SYN03 Inc.",
+      "cik": "0009000003",
+      "exchange": "Nasdaq",
+      "sic": "2834",
+      "has_10k": true,
+      "found_by": {
+        "query": "transformational growth SYN03",
+        "source_url": "https://www.reuters.com/markets/companies/syn03",
+        "as_of": "2026-11-20",
+        "as_of_kind": "published"
+      }
+    },
+    {
+      "ticker": "SYN04",
+      "name": "Synthetic SYN04 Inc.",
+      "cik": "0009000004",
+      "exchange": "NYSE",
+      "sic": "7372",
+      "has_10k": true,
+      "found_by": {
+        "query": "transformational growth SYN04",
+        "source_url": "https://www.reuters.com/markets/companies/syn04",
+        "as_of": "2026-11-20",
+        "as_of_kind": "published"
+      }
+    },
+    {
+      "ticker": "SYN05",
+      "name": "Synthetic SYN05 Inc.",
+      "cik": "0009000005",
+      "exchange": "Nasdaq",
+      "sic": "7372",
+      "has_10k": true,
+      "found_by": {
+        "query": "transformational growth SYN05",
+        "source_url": "https://www.reuters.com/markets/companies/syn05",
+        "as_of": "2026-11-20",
+        "as_of_kind": "published"
+      }
+    },
+    {
+      "ticker": "SYN06",
+      "name": "Synthetic SYN06 Inc.",
+      "cik": "0009000006",
+      "exchange": "NYSE",
+      "sic": "7372",
+      "has_10k": true,
+      "found_by": {
+        "query": "transformational growth SYN06",
+        "source_url": "https://www.reuters.com/markets/companies/syn06",
+        "as_of": "2026-11-20",
+        "as_of_kind": "published"
+      }
+    },
+    {
+      "ticker": "SYN07",
+      "name": "Synthetic SYN07 Inc.",
+      "cik": "0009000007",
+      "exchange": "Nasdaq",
+      "sic": "7372",
+      "has_10k": true,
+      "found_by": {
+        "query": "transformational growth SYN07",
+        "source_url": "https://www.reuters.com/markets/companies/syn07",
+        "as_of": "2026-11-20",
+        "as_of_kind": "published"
+      }
+    },
+    {
+      "ticker": "SYN08",
+      "name": "Synthetic SYN08 Inc.",
+      "cik": "0009000008",
+      "exchange": "NYSE",
+      "sic": "7372",
+      "has_10k": true,
+      "found_by": {
+        "query": "transformational growth SYN08",
+        "source_url": "https://www.reuters.com/markets/companies/syn08",
+        "as_of": "2026-11-20",
+        "as_of_kind": "published"
+      }
+    },
+    {
+      "ticker": "SYN09",
+      "name": "Synthetic SYN09 Inc.",
+      "cik": "0009000009",
+      "exchange": "Nasdaq",
+      "sic": "7372",
+      "has_10k": true,
+      "found_by": {
+        "query": "transformational growth SYN09",
+        "source_url": "https://www.reuters.com/markets/companies/syn09",
+        "as_of": "2026-11-20",
+        "as_of_kind": "published"
+      }
+    },
+    {
+      "ticker": "SYN10",
+      "name": "Synthetic SYN10 Inc.",
+      "cik": "0009000010",
+      "exchange": "NYSE",
+      "sic": "7372",
+      "has_10k": true,
+      "found_by": {
+        "query": "transformational growth SYN10",
+        "source_url": "https://www.reuters.com/markets/companies/syn10",
+        "as_of": "2026-11-20",
+        "as_of_kind": "published"
+      }
+    },
+    {
+      "ticker": "SYN11",
+      "name": "Synthetic SYN11 Inc.",
+      "cik": "0009000011",
+      "exchange": "Nasdaq",
+      "sic": "7372",
+      "has_10k": true,
+      "found_by": {
+        "query": "transformational growth SYN11",
+        "source_url": "https://www.reuters.com/markets/companies/syn11",
+        "as_of": "2026-11-20",
+        "as_of_kind": "published"
+      }
+    },
+    {
+      "ticker": "SYN12",
+      "name": "Synthetic SYN12 Inc.",
+      "cik": "0009000012",
+      "exchange": "NYSE",
+      "sic": "7372",
+      "has_10k": true,
+      "found_by": {
+        "query": "transformational growth SYN12",
+        "source_url": "https://www.reuters.com/markets/companies/syn12",
+        "as_of": "2026-11-20",
+        "as_of_kind": "published"
+      }
+    },
+    {
+      "ticker": "SYN13",
+      "name": "Synthetic SYN13 Inc.",
+      "cik": "0009000013",
+      "exchange": "Nasdaq",
+      "sic": "7372",
+      "has_10k": true,
+      "found_by": {
+        "query": "transformational growth SYN13",
+        "source_url": "https://www.reuters.com/markets/companies/syn13",
+        "as_of": "2026-11-20",
+        "as_of_kind": "published"
+      }
+    },
+    {
+      "ticker": "SYN14",
+      "name": "Synthetic SYN14 Inc.",
+      "cik": "0009000014",
+      "exchange": "NYSE",
+      "sic": "7372",
+      "has_10k": true,
+      "found_by": {
+        "query": "transformational growth SYN14",
+        "source_url": "https://www.reuters.com/markets/companies/syn14",
+        "as_of": "2026-11-20",
+        "as_of_kind": "published"
+      }
+    },
+    {
+      "ticker": "SYN15",
+      "name": "Synthetic SYN15 Inc.",
+      "cik": "0009000015",
+      "exchange": "Nasdaq",
+      "sic": "7372",
+      "has_10k": true,
+      "found_by": {
+        "query": "transformational growth SYN15",
+        "source_url": "https://www.reuters.com/markets/companies/syn15",
+        "as_of": "2026-11-20",
+        "as_of_kind": "published"
+      }
+    },
+    {
+      "ticker": "SYN16",
+      "name": "Synthetic SYN16 Inc.",
+      "cik": "0009000016",
+      "exchange": "NYSE",
+      "sic": "7372",
+      "has_10k": true,
+      "found_by": {
+        "query": "transformational growth SYN16",
+        "source_url": "https://www.reuters.com/markets/companies/syn16",
+        "as_of": "2026-11-20",
+        "as_of_kind": "published"
+      }
+    },
+    {
+      "ticker": "SYN17",
+      "name": "Synthetic SYN17 Inc.",
+      "cik": "0009000017",
+      "exchange": "Nasdaq",
+      "sic": "7372",
+      "has_10k": true,
+      "found_by": {
+        "query": "transformational growth SYN17",
+        "source_url": "https://www.reuters.com/markets/companies/syn17",
+        "as_of": "2026-11-20",
+        "as_of_kind": "published"
+      }
+    },
+    {
+      "ticker": "SYN18",
+      "name": "Synthetic SYN18 Inc.",
+      "cik": "0009000018",
+      "exchange": "NYSE",
+      "sic": "7372",
+      "has_10k": true,
+      "found_by": {
+        "query": "transformational growth SYN18",
+        "source_url": "https://www.reuters.com/markets/companies/syn18",
+        "as_of": "2026-11-20",
+        "as_of_kind": "published"
+      }
+    },
+    {
+      "ticker": "SYN19",
+      "name": "Synthetic SYN19 Inc.",
+      "cik": "0009000019",
+      "exchange": "Nasdaq",
+      "sic": "7372",
+      "has_10k": true,
+      "found_by": {
+        "query": "transformational growth SYN19",
+        "source_url": "https://www.reuters.com/markets/companies/syn19",
+        "as_of": "2026-11-20",
+        "as_of_kind": "published"
+      }
+    },
+    {
+      "ticker": "SYN20",
+      "name": "Synthetic SYN20 Inc.",
+      "cik": "0009000020",
+      "exchange": "NYSE",
+      "sic": "7372",
+      "has_10k": true,
+      "found_by": {
+        "query": "transformational growth SYN20",
+        "source_url": "https://www.reuters.com/markets/companies/syn20",
+        "as_of": "2026-11-20",
+        "as_of_kind": "published"
+      }
+    },
+    {
+      "ticker": "SYN21",
+      "name": "Synthetic SYN21 Inc.",
+      "cik": "0009000021",
+      "exchange": "Nasdaq",
+      "sic": "7372",
+      "has_10k": true,
+      "found_by": {
+        "query": "transformational growth SYN21",
+        "source_url": "https://www.reuters.com/markets/companies/syn21",
+        "as_of": "2026-11-20",
+        "as_of_kind": "published"
+      }
+    },
+    {
+      "ticker": "SYN22",
+      "name": "Synthetic SYN22 Inc.",
+      "cik": "0009000022",
+      "exchange": "NYSE",
+      "sic": "7372",
+      "has_10k": true,
+      "found_by": {
+        "query": "transformational growth SYN22",
+        "source_url": "https://www.reuters.com/markets/companies/syn22",
+        "as_of": "2026-11-20",
+        "as_of_kind": "published"
+      }
+    },
+    {
+      "ticker": "SYN23",
+      "name": "Synthetic SYN23 Inc.",
+      "cik": "0009000023",
+      "exchange": "Nasdaq",
+      "sic": "7372",
+      "has_10k": true,
+      "found_by": {
+        "query": "transformational growth SYN23",
+        "source_url": "https://www.reuters.com/markets/companies/syn23",
+        "as_of": "2026-11-20",
+        "as_of_kind": "published"
+      }
+    },
+    {
+      "ticker": "SYN24",
+      "name": "Synthetic SYN24 Inc.",
+      "cik": "0009000024",
+      "exchange": "NYSE",
+      "sic": "7372",
+      "has_10k": true,
+      "found_by": {
+        "query": "transformational growth SYN24",
+        "source_url": "https://www.reuters.com/markets/companies/syn24",
+        "as_of": "2026-11-20",
+        "as_of_kind": "published"
+      }
+    },
+    {
+      "ticker": "SYN25",
+      "name": "Synthetic SYN25 Inc.",
+      "cik": "0009000025",
+      "exchange": "Nasdaq",
+      "sic": "7372",
+      "has_10k": true,
+      "found_by": {
+        "query": "transformational growth SYN25",
+        "source_url": "https://www.reuters.com/markets/companies/syn25",
+        "as_of": "2026-11-20",
+        "as_of_kind": "published"
+      }
+    },
+    {
+      "ticker": "SYN26",
+      "name": "Synthetic SYN26 Inc.",
+      "cik": "0009000026",
+      "exchange": "NYSE",
+      "sic": "7372",
+      "has_10k": true,
+      "found_by": {
+        "query": "transformational growth SYN26",
+        "source_url": "https://www.reuters.com/markets/companies/syn26",
+        "as_of": "2026-11-20",
+        "as_of_kind": "published"
+      }
+    },
+    {
+      "ticker": "SYN27",
+      "name": "Synthetic SYN27 Inc.",
+      "cik": "0009000027",
+      "exchange": "Nasdaq",
+      "sic": "7372",
+      "has_10k": true,
+      "found_by": {
+        "query": "transformational growth SYN27",
+        "source_url": "https://www.reuters.com/markets/companies/syn27",
+        "as_of": "2026-11-20",
+        "as_of_kind": "published"
+      }
+    },
+    {
+      "ticker": "SYN28",
+      "name": "Synthetic SYN28 Inc.",
+      "cik": "0009000028",
+      "exchange": "NYSE",
+      "sic": "7372",
+      "has_10k": true,
+      "found_by": {
+        "query": "transformational growth SYN28",
+        "source_url": "https://www.reuters.com/markets/companies/syn28",
+        "as_of": "2026-11-20",
+        "as_of_kind": "published"
+      }
+    },
+    {
+      "ticker": "SYN29",
+      "name": "Synthetic SYN29 Inc.",
+      "cik": "0009000029",
+      "exchange": "Nasdaq",
+      "sic": "7372",
+      "has_10k": true,
+      "found_by": {
+        "query": "transformational growth SYN29",
+        "source_url": "https://www.reuters.com/markets/companies/syn29",
+        "as_of": "2026-11-20",
+        "as_of_kind": "published"
+      }
+    },
+    {
+      "ticker": "SYN30",
+      "name": "Synthetic SYN30 Inc.",
+      "cik": "0009000030",
+      "exchange": "NYSE",
+      "sic": "7372",
+      "has_10k": true,
+      "found_by": {
+        "query": "transformational growth SYN30",
+        "source_url": "https://www.reuters.com/markets/companies/syn30",
+        "as_of": "2026-11-20",
+        "as_of_kind": "published"
+      }
+    },
+    {
+      "ticker": "SYN31",
+      "name": "Synthetic SYN31 Inc.",
+      "cik": "0009000031",
+      "exchange": "Nasdaq",
+      "sic": "7372",
+      "has_10k": true,
+      "found_by": {
+        "query": "transformational growth SYN31",
+        "source_url": "https://www.reuters.com/markets/companies/syn31",
+        "as_of": "2026-11-20",
+        "as_of_kind": "published"
+      }
+    },
+    {
+      "ticker": "SYN32",
+      "name": "Synthetic SYN32 Inc.",
+      "cik": "0009000032",
+      "exchange": "NYSE",
+      "sic": "7372",
+      "has_10k": true,
+      "found_by": {
+        "query": "transformational growth SYN32",
+        "source_url": "https://www.reuters.com/markets/companies/syn32",
+        "as_of": "2026-11-20",
+        "as_of_kind": "published"
+      }
+    }
+  ],
+  "status": "stopped",
+  "stop": {
+    "step": 2,
+    "reason": "too few survivors",
+    "survivors": 8
+  },
+  "steps": [
+    {
+      "step": 1,
+      "prompt": "1.a+1.b",
+      "count_in": 32,
+      "count_out": 26,
+      "inputs": "rules.json; edgar.mjs profile/financials; web search",
+      "survivors": [
+        "SYN01",
+        "SYN02",
+        "SYN04",
+        "SYN06",
+        "SYN07",
+        "SYN09",
+        "SYN10",
+        "SYN11",
+        "SYN13",
+        "SYN14",
+        "SYN15",
+        "SYN16",
+        "SYN17",
+        "SYN18",
+        "SYN19",
+        "SYN22",
+        "SYN23",
+        "SYN24",
+        "SYN25",
+        "SYN26",
+        "SYN27",
+        "SYN28",
+        "SYN29",
+        "SYN30",
+        "SYN31",
+        "SYN32"
+      ],
+      "categories": {
+        "SYN01": {
+          "category": "Biotech/Pharma",
+          "test_met": "SIC 2834/2836/8731",
+          "evidence": {
+            "source_url": "https://data.sec.gov/submissions/CIK0009000001.json",
+            "as_of": "2026-12-05",
+            "as_of_kind": "retrieved"
+          }
+        },
+        "SYN02": {
+          "category": "Biotech/Pharma",
+          "test_met": "SIC 2834/2836/8731",
+          "evidence": {
+            "source_url": "https://data.sec.gov/submissions/CIK0009000002.json",
+            "as_of": "2026-12-05",
+            "as_of_kind": "retrieved"
+          }
+        },
+        "SYN03": {
+          "category": "Biotech/Pharma",
+          "test_met": "SIC 2834/2836/8731",
+          "evidence": {
+            "source_url": "https://data.sec.gov/submissions/CIK0009000003.json",
+            "as_of": "2026-12-05",
+            "as_of_kind": "retrieved"
+          }
+        },
+        "SYN04": {
+          "category": "AI-enhanced",
+          "test_met": "AI revenue >20%",
+          "evidence": {
+            "source_url": "https://www.sec.gov/Archives/edgar/data/9000004/000090000426000001/0000000004-26-000001-index.htm",
+            "as_of": "2026-09-30",
+            "as_of_kind": "period_end"
+          }
+        },
+        "SYN05": {
+          "category": "AI-enhanced",
+          "test_met": "AI revenue >20%",
+          "evidence": {
+            "source_url": "https://www.sec.gov/Archives/edgar/data/9000005/000090000526000001/0000000005-26-000001-index.htm",
+            "as_of": "2026-09-30",
+            "as_of_kind": "period_end"
+          }
+        },
+        "SYN06": {
+          "category": "AI-enhanced",
+          "test_met": "AI revenue >20%",
+          "evidence": {
+            "source_url": "https://www.sec.gov/Archives/edgar/data/9000006/000090000626000001/0000000006-26-000001-index.htm",
+            "as_of": "2026-09-30",
+            "as_of_kind": "period_end"
+          }
+        },
+        "SYN07": {
+          "category": "Growth",
+          "test_met": "3-year revenue CAGR >25%",
+          "evidence": {
+            "source_url": "https://www.sec.gov/Archives/edgar/data/9000007/000090000726000001/0000000007-26-000001-index.htm",
+            "as_of": "2026-09-30",
+            "as_of_kind": "period_end"
+          },
+          "notes": "AI share not disclosed"
+        },
+        "SYN08": {
+          "category": "Growth",
+          "test_met": "3-year revenue CAGR >25%",
+          "evidence": {
+            "source_url": "https://www.sec.gov/Archives/edgar/data/9000008/000090000826000001/0000000008-26-000001-index.htm",
+            "as_of": "2026-09-30",
+            "as_of_kind": "period_end"
+          },
+          "notes": "AI share not disclosed"
+        },
+        "SYN09": {
+          "category": "Growth",
+          "test_met": "3-year revenue CAGR >25%",
+          "evidence": {
+            "source_url": "https://www.sec.gov/Archives/edgar/data/9000009/000090000926000001/0000000009-26-000001-index.htm",
+            "as_of": "2026-09-30",
+            "as_of_kind": "period_end"
+          },
+          "notes": "AI share not disclosed"
+        },
+        "SYN10": {
+          "category": "Growth",
+          "test_met": "3-year revenue CAGR >25%",
+          "evidence": {
+            "source_url": "https://www.sec.gov/Archives/edgar/data/9000010/000090001026000001/0000000010-26-000001-index.htm",
+            "as_of": "2026-09-30",
+            "as_of_kind": "period_end"
+          },
+          "notes": "AI share not disclosed"
+        },
+        "SYN11": {
+          "category": "Growth",
+          "test_met": "3-year revenue CAGR >25%",
+          "evidence": {
+            "source_url": "https://www.sec.gov/Archives/edgar/data/9000011/000090001126000001/0000000011-26-000001-index.htm",
+            "as_of": "2026-09-30",
+            "as_of_kind": "period_end"
+          },
+          "notes": "AI share not disclosed"
+        },
+        "SYN12": {
+          "category": "Growth",
+          "test_met": "3-year revenue CAGR >25%",
+          "evidence": {
+            "source_url": "https://www.sec.gov/Archives/edgar/data/9000012/000090001226000001/0000000012-26-000001-index.htm",
+            "as_of": "2026-09-30",
+            "as_of_kind": "period_end"
+          },
+          "notes": "AI share not disclosed"
+        },
+        "SYN13": {
+          "category": "Growth",
+          "test_met": "3-year revenue CAGR >25%",
+          "evidence": {
+            "source_url": "https://www.sec.gov/Archives/edgar/data/9000013/000090001326000001/0000000013-26-000001-index.htm",
+            "as_of": "2026-09-30",
+            "as_of_kind": "period_end"
+          },
+          "notes": "AI share not disclosed"
+        },
+        "SYN14": {
+          "category": "Growth",
+          "test_met": "3-year revenue CAGR >25%",
+          "evidence": {
+            "source_url": "https://www.sec.gov/Archives/edgar/data/9000014/000090001426000001/0000000014-26-000001-index.htm",
+            "as_of": "2026-09-30",
+            "as_of_kind": "period_end"
+          },
+          "notes": "AI share not disclosed"
+        },
+        "SYN15": {
+          "category": "Growth",
+          "test_met": "3-year revenue CAGR >25%",
+          "evidence": {
+            "source_url": "https://www.sec.gov/Archives/edgar/data/9000015/000090001526000001/0000000015-26-000001-index.htm",
+            "as_of": "2026-09-30",
+            "as_of_kind": "period_end"
+          },
+          "notes": "AI share not disclosed"
+        },
+        "SYN16": {
+          "category": "Growth",
+          "test_met": "3-year revenue CAGR >25%",
+          "evidence": {
+            "source_url": "https://www.sec.gov/Archives/edgar/data/9000016/000090001626000001/0000000016-26-000001-index.htm",
+            "as_of": "2026-09-30",
+            "as_of_kind": "period_end"
+          },
+          "notes": "AI share not disclosed"
+        },
+        "SYN17": {
+          "category": "Value",
+          "test_met": "none met",
+          "evidence": {
+            "source_url": "https://www.sec.gov/Archives/edgar/data/9000017/000090001726000001/0000000017-26-000001-index.htm",
+            "as_of": "2026-09-30",
+            "as_of_kind": "period_end"
+          }
+        },
+        "SYN18": {
+          "category": "Value",
+          "test_met": "none met",
+          "evidence": {
+            "source_url": "https://www.sec.gov/Archives/edgar/data/9000018/000090001826000001/0000000018-26-000001-index.htm",
+            "as_of": "2026-09-30",
+            "as_of_kind": "period_end"
+          }
+        },
+        "SYN19": {
+          "category": "Value",
+          "test_met": "none met",
+          "evidence": {
+            "source_url": "https://www.sec.gov/Archives/edgar/data/9000019/000090001926000001/0000000019-26-000001-index.htm",
+            "as_of": "2026-09-30",
+            "as_of_kind": "period_end"
+          }
+        },
+        "SYN20": {
+          "category": "Value",
+          "test_met": "none met",
+          "evidence": {
+            "source_url": "https://www.sec.gov/Archives/edgar/data/9000020/000090002026000001/0000000020-26-000001-index.htm",
+            "as_of": "2026-09-30",
+            "as_of_kind": "period_end"
+          }
+        },
+        "SYN21": {
+          "category": "Value",
+          "test_met": "none met",
+          "evidence": {
+            "source_url": "https://www.sec.gov/Archives/edgar/data/9000021/000090002126000001/0000000021-26-000001-index.htm",
+            "as_of": "2026-09-30",
+            "as_of_kind": "period_end"
+          }
+        },
+        "SYN22": {
+          "category": "Value",
+          "test_met": "none met",
+          "evidence": {
+            "source_url": "https://www.sec.gov/Archives/edgar/data/9000022/000090002226000001/0000000022-26-000001-index.htm",
+            "as_of": "2026-09-30",
+            "as_of_kind": "period_end"
+          }
+        },
+        "SYN23": {
+          "category": "Value",
+          "test_met": "none met",
+          "evidence": {
+            "source_url": "https://www.sec.gov/Archives/edgar/data/9000023/000090002326000001/0000000023-26-000001-index.htm",
+            "as_of": "2026-09-30",
+            "as_of_kind": "period_end"
+          }
+        },
+        "SYN24": {
+          "category": "Value",
+          "test_met": "none met",
+          "evidence": {
+            "source_url": "https://www.sec.gov/Archives/edgar/data/9000024/000090002426000001/0000000024-26-000001-index.htm",
+            "as_of": "2026-09-30",
+            "as_of_kind": "period_end"
+          }
+        },
+        "SYN25": {
+          "category": "Value",
+          "test_met": "none met",
+          "evidence": {
+            "source_url": "https://www.sec.gov/Archives/edgar/data/9000025/000090002526000001/0000000025-26-000001-index.htm",
+            "as_of": "2026-09-30",
+            "as_of_kind": "period_end"
+          }
+        },
+        "SYN26": {
+          "category": "Value",
+          "test_met": "none met",
+          "evidence": {
+            "source_url": "https://www.sec.gov/Archives/edgar/data/9000026/000090002626000001/0000000026-26-000001-index.htm",
+            "as_of": "2026-09-30",
+            "as_of_kind": "period_end"
+          }
+        },
+        "SYN27": {
+          "category": "Value",
+          "test_met": "none met",
+          "evidence": {
+            "source_url": "https://www.sec.gov/Archives/edgar/data/9000027/000090002726000001/0000000027-26-000001-index.htm",
+            "as_of": "2026-09-30",
+            "as_of_kind": "period_end"
+          }
+        },
+        "SYN28": {
+          "category": "Value",
+          "test_met": "none met",
+          "evidence": {
+            "source_url": "https://www.sec.gov/Archives/edgar/data/9000028/000090002826000001/0000000028-26-000001-index.htm",
+            "as_of": "2026-09-30",
+            "as_of_kind": "period_end"
+          }
+        },
+        "SYN29": {
+          "category": "Value",
+          "test_met": "none met",
+          "evidence": {
+            "source_url": "https://www.sec.gov/Archives/edgar/data/9000029/000090002926000001/0000000029-26-000001-index.htm",
+            "as_of": "2026-09-30",
+            "as_of_kind": "period_end"
+          }
+        },
+        "SYN30": {
+          "category": "Value",
+          "test_met": "none met",
+          "evidence": {
+            "source_url": "https://www.sec.gov/Archives/edgar/data/9000030/000090003026000001/0000000030-26-000001-index.htm",
+            "as_of": "2026-09-30",
+            "as_of_kind": "period_end"
+          }
+        },
+        "SYN31": {
+          "category": "Value",
+          "test_met": "none met",
+          "evidence": {
+            "source_url": "https://www.sec.gov/Archives/edgar/data/9000031/000090003126000001/0000000031-26-000001-index.htm",
+            "as_of": "2026-09-30",
+            "as_of_kind": "period_end"
+          }
+        },
+        "SYN32": {
+          "category": "Value",
+          "test_met": "none met",
+          "evidence": {
+            "source_url": "https://www.sec.gov/Archives/edgar/data/9000032/000090003226000001/0000000032-26-000001-index.htm",
+            "as_of": "2026-09-30",
+            "as_of_kind": "period_end"
+          }
+        }
+      },
+      "cuts": [
+        {
+          "ticker": "SYN03",
+          "rule_id": "1b-BIO-RUNWAY",
+          "reason": "Cash covers about 14 months of burn, under the 24-month floor.",
+          "source": {
+            "source_url": "https://www.sec.gov/Archives/edgar/data/9000003/000090000326000001/0000000003-26-000001-index.htm",
+            "as_of": "2026-09-30",
+            "as_of_kind": "period_end"
+          }
+        },
+        {
+          "ticker": "SYN05",
+          "rule_id": "1b-HYPE-IPO",
+          "reason": "First 424B4 prospectus was filed under 12 months before the run date.",
+          "source": {
+            "source_url": "https://www.sec.gov/Archives/edgar/data/9000005/000090000526000002/0000000005-26-000002-index.htm",
+            "as_of": "2026-03-02",
+            "as_of_kind": "published"
+          }
+        },
+        {
+          "ticker": "SYN08",
+          "rule_id": "1b-LIQ-MCAP",
+          "reason": "Market cap is $150M, below both the $300M and $200M branches.",
+          "source": {
+            "source_url": "https://www.sec.gov/Archives/edgar/data/9000008/000090000826000001/0000000008-26-000001-index.htm",
+            "as_of": "2026-09-30",
+            "as_of_kind": "period_end"
+          },
+          "failed_branches": [
+            {
+              "text": "Market cap >$300M for adequate liquidity",
+              "result": "fail"
+            },
+            {
+              "text": ">$200M if breakthrough technology with institutional backing",
+              "result": "fail"
+            }
+          ]
+        },
+        {
+          "ticker": "SYN12",
+          "rule_id": "1b-GRO-REVG",
+          "reason": "Revenue grew 18% in the latest fiscal year, under 25%.",
+          "source": {
+            "source_url": "https://www.sec.gov/Archives/edgar/data/9000012/000090001226000001/0000000012-26-000001-index.htm",
+            "as_of": "2026-09-30",
+            "as_of_kind": "period_end"
+          }
+        },
+        {
+          "ticker": "SYN20",
+          "rule_id": "1b-VAL-PE",
+          "reason": "P/E is 27.4, above 20.",
+          "source": {
+            "source_urls": [
+              "https://www.sec.gov/Archives/edgar/data/9000020/000090002026000001/0000000020-26-000001-index.htm",
+              "https://www.nasdaq.com/market-activity/stocks/syn20"
+            ],
+            "as_of": "2026-12-04",
+            "as_of_kind": "quote_date"
+          }
+        },
+        {
+          "ticker": "SYN21",
+          "rule_id": "1b-HYPE-MEME",
+          "reason": "Reuters describes the stock as a Reddit favourite after a 300% swing in October.",
+          "source": {
+            "source_url": "https://www.reuters.com/markets/companies/syn21",
+            "as_of": "2026-11-20",
+            "as_of_kind": "published"
+          }
+        }
+      ],
+      "rule_states": {
+        "SYN01": {
+          "1b-LIQ-ADV": {
+            "state": "pass",
+            "value": {
+              "value": 25000000,
+              "unit": "USD",
+              "state": "ok",
+              "source": "derived",
+              "source_urls": [
+                "https://www.sec.gov/Archives/edgar/data/9000001/000090000126000001/0000000001-26-000001-index.htm",
+                "https://www.nasdaq.com/market-activity/stocks/syn01"
+              ],
+              "as_of": "2026-12-04",
+              "as_of_kind": "quote_date"
+            },
+            "reason": "ADV $25M > $10M.",
+            "source": {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/9000001/000090000126000001/0000000001-26-000001-index.htm",
+              "as_of": "2026-09-30",
+              "as_of_kind": "period_end"
+            }
+          },
+          "1b-HYPE-MEME": {
+            "state": "pass",
+            "value": null,
+            "reason": "no evidence of failure found",
+            "query": "SYN01 meme stock reddit wallstreetbets 2026",
+            "source": null
+          },
+          "1b-VF-PEG": {
+            "state": "not_checked",
+            "value": null,
+            "reason": "PEG is not checked for Biotech/Pharma.",
+            "source": null
+          }
+        },
+        "SYN02": {
+          "1b-LIQ-ADV": {
+            "state": "pass",
+            "value": {
+              "value": 25000000,
+              "unit": "USD",
+              "state": "ok",
+              "source": "derived",
+              "source_urls": [
+                "https://www.sec.gov/Archives/edgar/data/9000002/000090000226000001/0000000002-26-000001-index.htm",
+                "https://www.nasdaq.com/market-activity/stocks/syn02"
+              ],
+              "as_of": "2026-12-04",
+              "as_of_kind": "quote_date"
+            },
+            "reason": "ADV $25M > $10M.",
+            "source": {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/9000002/000090000226000001/0000000002-26-000001-index.htm",
+              "as_of": "2026-09-30",
+              "as_of_kind": "period_end"
+            }
+          },
+          "1b-HYPE-MEME": {
+            "state": "pass",
+            "value": null,
+            "reason": "no evidence of failure found",
+            "query": "SYN02 meme stock reddit wallstreetbets 2026",
+            "source": null
+          },
+          "1b-VF-PEG": {
+            "state": "not_checked",
+            "value": null,
+            "reason": "PEG is not checked for Biotech/Pharma.",
+            "source": null
+          }
+        },
+        "SYN03": {
+          "1b-LIQ-ADV": {
+            "state": "pass",
+            "value": {
+              "value": 25000000,
+              "unit": "USD",
+              "state": "ok",
+              "source": "derived",
+              "source_urls": [
+                "https://www.sec.gov/Archives/edgar/data/9000003/000090000326000001/0000000003-26-000001-index.htm",
+                "https://www.nasdaq.com/market-activity/stocks/syn03"
+              ],
+              "as_of": "2026-12-04",
+              "as_of_kind": "quote_date"
+            },
+            "reason": "ADV $25M > $10M.",
+            "source": {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/9000003/000090000326000001/0000000003-26-000001-index.htm",
+              "as_of": "2026-09-30",
+              "as_of_kind": "period_end"
+            }
+          },
+          "1b-HYPE-MEME": {
+            "state": "pass",
+            "value": null,
+            "reason": "no evidence of failure found",
+            "query": "SYN03 meme stock reddit wallstreetbets 2026",
+            "source": null
+          },
+          "1b-VF-PEG": {
+            "state": "not_checked",
+            "value": null,
+            "reason": "PEG is not checked for Biotech/Pharma.",
+            "source": null
+          },
+          "1b-BIO-RUNWAY": {
+            "state": "fail",
+            "value": null,
+            "reason": "Cash covers about 14 months of burn, under the 24-month floor.",
+            "source": {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/9000003/000090000326000001/0000000003-26-000001-index.htm",
+              "as_of": "2026-09-30",
+              "as_of_kind": "period_end"
+            }
+          }
+        },
+        "SYN04": {
+          "1b-LIQ-ADV": {
+            "state": "pass",
+            "value": {
+              "value": 25000000,
+              "unit": "USD",
+              "state": "ok",
+              "source": "derived",
+              "source_urls": [
+                "https://www.sec.gov/Archives/edgar/data/9000004/000090000426000001/0000000004-26-000001-index.htm",
+                "https://www.nasdaq.com/market-activity/stocks/syn04"
+              ],
+              "as_of": "2026-12-04",
+              "as_of_kind": "quote_date"
+            },
+            "reason": "ADV $25M > $10M.",
+            "source": {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/9000004/000090000426000001/0000000004-26-000001-index.htm",
+              "as_of": "2026-09-30",
+              "as_of_kind": "period_end"
+            }
+          },
+          "1b-HYPE-MEME": {
+            "state": "pass",
+            "value": null,
+            "reason": "no evidence of failure found",
+            "query": "SYN04 meme stock reddit wallstreetbets 2026",
+            "source": null
+          },
+          "1b-VF-PEG": {
+            "state": "pass",
+            "value": null,
+            "branches": [
+              {
+                "text": "PEG",
+                "result": "pass"
+              },
+              {
+                "text": "TAM",
+                "result": "not_checked"
+              }
+            ],
+            "reason": "PEG under the category threshold.",
+            "source": {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/9000004/000090000426000001/0000000004-26-000001-index.htm",
+              "as_of": "2026-09-30",
+              "as_of_kind": "period_end"
+            }
+          }
+        },
+        "SYN05": {
+          "1b-LIQ-ADV": {
+            "state": "pass",
+            "value": {
+              "value": 25000000,
+              "unit": "USD",
+              "state": "ok",
+              "source": "derived",
+              "source_urls": [
+                "https://www.sec.gov/Archives/edgar/data/9000005/000090000526000001/0000000005-26-000001-index.htm",
+                "https://www.nasdaq.com/market-activity/stocks/syn05"
+              ],
+              "as_of": "2026-12-04",
+              "as_of_kind": "quote_date"
+            },
+            "reason": "ADV $25M > $10M.",
+            "source": {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/9000005/000090000526000001/0000000005-26-000001-index.htm",
+              "as_of": "2026-09-30",
+              "as_of_kind": "period_end"
+            }
+          },
+          "1b-HYPE-MEME": {
+            "state": "pass",
+            "value": null,
+            "reason": "no evidence of failure found",
+            "query": "SYN05 meme stock reddit wallstreetbets 2026",
+            "source": null
+          },
+          "1b-VF-PEG": {
+            "state": "pass",
+            "value": null,
+            "branches": [
+              {
+                "text": "PEG",
+                "result": "pass"
+              },
+              {
+                "text": "TAM",
+                "result": "not_checked"
+              }
+            ],
+            "reason": "PEG under the category threshold.",
+            "source": {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/9000005/000090000526000001/0000000005-26-000001-index.htm",
+              "as_of": "2026-09-30",
+              "as_of_kind": "period_end"
+            }
+          },
+          "1b-HYPE-IPO": {
+            "state": "fail",
+            "value": null,
+            "reason": "First 424B4 prospectus was filed under 12 months before the run date.",
+            "source": {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/9000005/000090000526000002/0000000005-26-000002-index.htm",
+              "as_of": "2026-03-02",
+              "as_of_kind": "published"
+            }
+          }
+        },
+        "SYN06": {
+          "1b-LIQ-ADV": {
+            "state": "pass",
+            "value": {
+              "value": 25000000,
+              "unit": "USD",
+              "state": "ok",
+              "source": "derived",
+              "source_urls": [
+                "https://www.sec.gov/Archives/edgar/data/9000006/000090000626000001/0000000006-26-000001-index.htm",
+                "https://www.nasdaq.com/market-activity/stocks/syn06"
+              ],
+              "as_of": "2026-12-04",
+              "as_of_kind": "quote_date"
+            },
+            "reason": "ADV $25M > $10M.",
+            "source": {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/9000006/000090000626000001/0000000006-26-000001-index.htm",
+              "as_of": "2026-09-30",
+              "as_of_kind": "period_end"
+            }
+          },
+          "1b-HYPE-MEME": {
+            "state": "pass",
+            "value": null,
+            "reason": "no evidence of failure found",
+            "query": "SYN06 meme stock reddit wallstreetbets 2026",
+            "source": null
+          },
+          "1b-VF-PEG": {
+            "state": "pass",
+            "value": null,
+            "branches": [
+              {
+                "text": "PEG",
+                "result": "pass"
+              },
+              {
+                "text": "TAM",
+                "result": "not_checked"
+              }
+            ],
+            "reason": "PEG under the category threshold.",
+            "source": {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/9000006/000090000626000001/0000000006-26-000001-index.htm",
+              "as_of": "2026-09-30",
+              "as_of_kind": "period_end"
+            }
+          }
+        },
+        "SYN07": {
+          "1b-LIQ-ADV": {
+            "state": "pass",
+            "value": {
+              "value": 25000000,
+              "unit": "USD",
+              "state": "ok",
+              "source": "derived",
+              "source_urls": [
+                "https://www.sec.gov/Archives/edgar/data/9000007/000090000726000001/0000000007-26-000001-index.htm",
+                "https://www.nasdaq.com/market-activity/stocks/syn07"
+              ],
+              "as_of": "2026-12-04",
+              "as_of_kind": "quote_date"
+            },
+            "reason": "ADV $25M > $10M.",
+            "source": {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/9000007/000090000726000001/0000000007-26-000001-index.htm",
+              "as_of": "2026-09-30",
+              "as_of_kind": "period_end"
+            }
+          },
+          "1b-HYPE-MEME": {
+            "state": "pass",
+            "value": null,
+            "reason": "no evidence of failure found",
+            "query": "SYN07 meme stock reddit wallstreetbets 2026",
+            "source": null
+          },
+          "1b-VF-PEG": {
+            "state": "pass",
+            "value": null,
+            "branches": [
+              {
+                "text": "PEG",
+                "result": "pass"
+              },
+              {
+                "text": "TAM",
+                "result": "not_checked"
+              }
+            ],
+            "reason": "PEG under the category threshold.",
+            "source": {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/9000007/000090000726000001/0000000007-26-000001-index.htm",
+              "as_of": "2026-09-30",
+              "as_of_kind": "period_end"
+            }
+          },
+          "1b-GRO-RETENTION": {
+            "state": "data_missing",
+            "value": null,
+            "reason": "Retention not disclosed in the 10-K.",
+            "source": null
+          }
+        },
+        "SYN08": {
+          "1b-LIQ-ADV": {
+            "state": "pass",
+            "value": {
+              "value": 25000000,
+              "unit": "USD",
+              "state": "ok",
+              "source": "derived",
+              "source_urls": [
+                "https://www.sec.gov/Archives/edgar/data/9000008/000090000826000001/0000000008-26-000001-index.htm",
+                "https://www.nasdaq.com/market-activity/stocks/syn08"
+              ],
+              "as_of": "2026-12-04",
+              "as_of_kind": "quote_date"
+            },
+            "reason": "ADV $25M > $10M.",
+            "source": {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/9000008/000090000826000001/0000000008-26-000001-index.htm",
+              "as_of": "2026-09-30",
+              "as_of_kind": "period_end"
+            }
+          },
+          "1b-HYPE-MEME": {
+            "state": "pass",
+            "value": null,
+            "reason": "no evidence of failure found",
+            "query": "SYN08 meme stock reddit wallstreetbets 2026",
+            "source": null
+          },
+          "1b-VF-PEG": {
+            "state": "pass",
+            "value": null,
+            "branches": [
+              {
+                "text": "PEG",
+                "result": "pass"
+              },
+              {
+                "text": "TAM",
+                "result": "not_checked"
+              }
+            ],
+            "reason": "PEG under the category threshold.",
+            "source": {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/9000008/000090000826000001/0000000008-26-000001-index.htm",
+              "as_of": "2026-09-30",
+              "as_of_kind": "period_end"
+            }
+          },
+          "1b-GRO-RETENTION": {
+            "state": "data_missing",
+            "value": null,
+            "reason": "Retention not disclosed in the 10-K.",
+            "source": null
+          },
+          "1b-LIQ-MCAP": {
+            "state": "fail",
+            "value": null,
+            "reason": "Market cap is $150M, below both the $300M and $200M branches.",
+            "source": {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/9000008/000090000826000001/0000000008-26-000001-index.htm",
+              "as_of": "2026-09-30",
+              "as_of_kind": "period_end"
+            },
+            "branches": [
+              {
+                "text": "Market cap >$300M for adequate liquidity",
+                "result": "fail"
+              },
+              {
+                "text": ">$200M if breakthrough technology with institutional backing",
+                "result": "fail"
+              }
+            ]
+          }
+        },
+        "SYN09": {
+          "1b-LIQ-ADV": {
+            "state": "pass",
+            "value": {
+              "value": 25000000,
+              "unit": "USD",
+              "state": "ok",
+              "source": "derived",
+              "source_urls": [
+                "https://www.sec.gov/Archives/edgar/data/9000009/000090000926000001/0000000009-26-000001-index.htm",
+                "https://www.nasdaq.com/market-activity/stocks/syn09"
+              ],
+              "as_of": "2026-12-04",
+              "as_of_kind": "quote_date"
+            },
+            "reason": "ADV $25M > $10M.",
+            "source": {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/9000009/000090000926000001/0000000009-26-000001-index.htm",
+              "as_of": "2026-09-30",
+              "as_of_kind": "period_end"
+            }
+          },
+          "1b-HYPE-MEME": {
+            "state": "pass",
+            "value": null,
+            "reason": "no evidence of failure found",
+            "query": "SYN09 meme stock reddit wallstreetbets 2026",
+            "source": null
+          },
+          "1b-VF-PEG": {
+            "state": "pass",
+            "value": null,
+            "branches": [
+              {
+                "text": "PEG",
+                "result": "pass"
+              },
+              {
+                "text": "TAM",
+                "result": "not_checked"
+              }
+            ],
+            "reason": "PEG under the category threshold.",
+            "source": {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/9000009/000090000926000001/0000000009-26-000001-index.htm",
+              "as_of": "2026-09-30",
+              "as_of_kind": "period_end"
+            }
+          },
+          "1b-GRO-RETENTION": {
+            "state": "data_missing",
+            "value": null,
+            "reason": "Retention not disclosed in the 10-K.",
+            "source": null
+          }
+        },
+        "SYN10": {
+          "1b-LIQ-ADV": {
+            "state": "pass",
+            "value": {
+              "value": 25000000,
+              "unit": "USD",
+              "state": "ok",
+              "source": "derived",
+              "source_urls": [
+                "https://www.sec.gov/Archives/edgar/data/9000010/000090001026000001/0000000010-26-000001-index.htm",
+                "https://www.nasdaq.com/market-activity/stocks/syn10"
+              ],
+              "as_of": "2026-12-04",
+              "as_of_kind": "quote_date"
+            },
+            "reason": "ADV $25M > $10M.",
+            "source": {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/9000010/000090001026000001/0000000010-26-000001-index.htm",
+              "as_of": "2026-09-30",
+              "as_of_kind": "period_end"
+            }
+          },
+          "1b-HYPE-MEME": {
+            "state": "pass",
+            "value": null,
+            "reason": "no evidence of failure found",
+            "query": "SYN10 meme stock reddit wallstreetbets 2026",
+            "source": null
+          },
+          "1b-VF-PEG": {
+            "state": "pass",
+            "value": null,
+            "branches": [
+              {
+                "text": "PEG",
+                "result": "pass"
+              },
+              {
+                "text": "TAM",
+                "result": "not_checked"
+              }
+            ],
+            "reason": "PEG under the category threshold.",
+            "source": {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/9000010/000090001026000001/0000000010-26-000001-index.htm",
+              "as_of": "2026-09-30",
+              "as_of_kind": "period_end"
+            }
+          },
+          "1b-GRO-RETENTION": {
+            "state": "data_missing",
+            "value": null,
+            "reason": "Retention not disclosed in the 10-K.",
+            "source": null
+          }
+        },
+        "SYN11": {
+          "1b-LIQ-ADV": {
+            "state": "pass",
+            "value": {
+              "value": 25000000,
+              "unit": "USD",
+              "state": "ok",
+              "source": "derived",
+              "source_urls": [
+                "https://www.sec.gov/Archives/edgar/data/9000011/000090001126000001/0000000011-26-000001-index.htm",
+                "https://www.nasdaq.com/market-activity/stocks/syn11"
+              ],
+              "as_of": "2026-12-04",
+              "as_of_kind": "quote_date"
+            },
+            "reason": "ADV $25M > $10M.",
+            "source": {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/9000011/000090001126000001/0000000011-26-000001-index.htm",
+              "as_of": "2026-09-30",
+              "as_of_kind": "period_end"
+            }
+          },
+          "1b-HYPE-MEME": {
+            "state": "pass",
+            "value": null,
+            "reason": "no evidence of failure found",
+            "query": "SYN11 meme stock reddit wallstreetbets 2026",
+            "source": null
+          },
+          "1b-VF-PEG": {
+            "state": "pass",
+            "value": null,
+            "branches": [
+              {
+                "text": "PEG",
+                "result": "pass"
+              },
+              {
+                "text": "TAM",
+                "result": "not_checked"
+              }
+            ],
+            "reason": "PEG under the category threshold.",
+            "source": {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/9000011/000090001126000001/0000000011-26-000001-index.htm",
+              "as_of": "2026-09-30",
+              "as_of_kind": "period_end"
+            }
+          },
+          "1b-GRO-RETENTION": {
+            "state": "data_missing",
+            "value": null,
+            "reason": "Retention not disclosed in the 10-K.",
+            "source": null
+          }
+        },
+        "SYN12": {
+          "1b-LIQ-ADV": {
+            "state": "pass",
+            "value": {
+              "value": 25000000,
+              "unit": "USD",
+              "state": "ok",
+              "source": "derived",
+              "source_urls": [
+                "https://www.sec.gov/Archives/edgar/data/9000012/000090001226000001/0000000012-26-000001-index.htm",
+                "https://www.nasdaq.com/market-activity/stocks/syn12"
+              ],
+              "as_of": "2026-12-04",
+              "as_of_kind": "quote_date"
+            },
+            "reason": "ADV $25M > $10M.",
+            "source": {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/9000012/000090001226000001/0000000012-26-000001-index.htm",
+              "as_of": "2026-09-30",
+              "as_of_kind": "period_end"
+            }
+          },
+          "1b-HYPE-MEME": {
+            "state": "pass",
+            "value": null,
+            "reason": "no evidence of failure found",
+            "query": "SYN12 meme stock reddit wallstreetbets 2026",
+            "source": null
+          },
+          "1b-VF-PEG": {
+            "state": "pass",
+            "value": null,
+            "branches": [
+              {
+                "text": "PEG",
+                "result": "pass"
+              },
+              {
+                "text": "TAM",
+                "result": "not_checked"
+              }
+            ],
+            "reason": "PEG under the category threshold.",
+            "source": {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/9000012/000090001226000001/0000000012-26-000001-index.htm",
+              "as_of": "2026-09-30",
+              "as_of_kind": "period_end"
+            }
+          },
+          "1b-GRO-RETENTION": {
+            "state": "data_missing",
+            "value": null,
+            "reason": "Retention not disclosed in the 10-K.",
+            "source": null
+          },
+          "1b-GRO-REVG": {
+            "state": "fail",
+            "value": null,
+            "reason": "Revenue grew 18% in the latest fiscal year, under 25%.",
+            "source": {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/9000012/000090001226000001/0000000012-26-000001-index.htm",
+              "as_of": "2026-09-30",
+              "as_of_kind": "period_end"
+            }
+          }
+        },
+        "SYN13": {
+          "1b-LIQ-ADV": {
+            "state": "pass",
+            "value": {
+              "value": 25000000,
+              "unit": "USD",
+              "state": "ok",
+              "source": "derived",
+              "source_urls": [
+                "https://www.sec.gov/Archives/edgar/data/9000013/000090001326000001/0000000013-26-000001-index.htm",
+                "https://www.nasdaq.com/market-activity/stocks/syn13"
+              ],
+              "as_of": "2026-12-04",
+              "as_of_kind": "quote_date"
+            },
+            "reason": "ADV $25M > $10M.",
+            "source": {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/9000013/000090001326000001/0000000013-26-000001-index.htm",
+              "as_of": "2026-09-30",
+              "as_of_kind": "period_end"
+            }
+          },
+          "1b-HYPE-MEME": {
+            "state": "pass",
+            "value": null,
+            "reason": "no evidence of failure found",
+            "query": "SYN13 meme stock reddit wallstreetbets 2026",
+            "source": null
+          },
+          "1b-VF-PEG": {
+            "state": "pass",
+            "value": null,
+            "branches": [
+              {
+                "text": "PEG",
+                "result": "pass"
+              },
+              {
+                "text": "TAM",
+                "result": "not_checked"
+              }
+            ],
+            "reason": "PEG under the category threshold.",
+            "source": {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/9000013/000090001326000001/0000000013-26-000001-index.htm",
+              "as_of": "2026-09-30",
+              "as_of_kind": "period_end"
+            }
+          },
+          "1b-GRO-RETENTION": {
+            "state": "data_missing",
+            "value": null,
+            "reason": "Retention not disclosed in the 10-K.",
+            "source": null
+          }
+        },
+        "SYN14": {
+          "1b-LIQ-ADV": {
+            "state": "pass",
+            "value": {
+              "value": 25000000,
+              "unit": "USD",
+              "state": "ok",
+              "source": "derived",
+              "source_urls": [
+                "https://www.sec.gov/Archives/edgar/data/9000014/000090001426000001/0000000014-26-000001-index.htm",
+                "https://www.nasdaq.com/market-activity/stocks/syn14"
+              ],
+              "as_of": "2026-12-04",
+              "as_of_kind": "quote_date"
+            },
+            "reason": "ADV $25M > $10M.",
+            "source": {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/9000014/000090001426000001/0000000014-26-000001-index.htm",
+              "as_of": "2026-09-30",
+              "as_of_kind": "period_end"
+            }
+          },
+          "1b-HYPE-MEME": {
+            "state": "pass",
+            "value": null,
+            "reason": "no evidence of failure found",
+            "query": "SYN14 meme stock reddit wallstreetbets 2026",
+            "source": null
+          },
+          "1b-VF-PEG": {
+            "state": "pass",
+            "value": null,
+            "branches": [
+              {
+                "text": "PEG",
+                "result": "pass"
+              },
+              {
+                "text": "TAM",
+                "result": "not_checked"
+              }
+            ],
+            "reason": "PEG under the category threshold.",
+            "source": {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/9000014/000090001426000001/0000000014-26-000001-index.htm",
+              "as_of": "2026-09-30",
+              "as_of_kind": "period_end"
+            }
+          },
+          "1b-GRO-RETENTION": {
+            "state": "data_missing",
+            "value": null,
+            "reason": "Retention not disclosed in the 10-K.",
+            "source": null
+          }
+        },
+        "SYN15": {
+          "1b-LIQ-ADV": {
+            "state": "pass",
+            "value": {
+              "value": 25000000,
+              "unit": "USD",
+              "state": "ok",
+              "source": "derived",
+              "source_urls": [
+                "https://www.sec.gov/Archives/edgar/data/9000015/000090001526000001/0000000015-26-000001-index.htm",
+                "https://www.nasdaq.com/market-activity/stocks/syn15"
+              ],
+              "as_of": "2026-12-04",
+              "as_of_kind": "quote_date"
+            },
+            "reason": "ADV $25M > $10M.",
+            "source": {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/9000015/000090001526000001/0000000015-26-000001-index.htm",
+              "as_of": "2026-09-30",
+              "as_of_kind": "period_end"
+            }
+          },
+          "1b-HYPE-MEME": {
+            "state": "pass",
+            "value": null,
+            "reason": "no evidence of failure found",
+            "query": "SYN15 meme stock reddit wallstreetbets 2026",
+            "source": null
+          },
+          "1b-VF-PEG": {
+            "state": "pass",
+            "value": null,
+            "branches": [
+              {
+                "text": "PEG",
+                "result": "pass"
+              },
+              {
+                "text": "TAM",
+                "result": "not_checked"
+              }
+            ],
+            "reason": "PEG under the category threshold.",
+            "source": {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/9000015/000090001526000001/0000000015-26-000001-index.htm",
+              "as_of": "2026-09-30",
+              "as_of_kind": "period_end"
+            }
+          },
+          "1b-GRO-RETENTION": {
+            "state": "data_missing",
+            "value": null,
+            "reason": "Retention not disclosed in the 10-K.",
+            "source": null
+          }
+        },
+        "SYN16": {
+          "1b-LIQ-ADV": {
+            "state": "pass",
+            "value": {
+              "value": 25000000,
+              "unit": "USD",
+              "state": "ok",
+              "source": "derived",
+              "source_urls": [
+                "https://www.sec.gov/Archives/edgar/data/9000016/000090001626000001/0000000016-26-000001-index.htm",
+                "https://www.nasdaq.com/market-activity/stocks/syn16"
+              ],
+              "as_of": "2026-12-04",
+              "as_of_kind": "quote_date"
+            },
+            "reason": "ADV $25M > $10M.",
+            "source": {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/9000016/000090001626000001/0000000016-26-000001-index.htm",
+              "as_of": "2026-09-30",
+              "as_of_kind": "period_end"
+            }
+          },
+          "1b-HYPE-MEME": {
+            "state": "pass",
+            "value": null,
+            "reason": "no evidence of failure found",
+            "query": "SYN16 meme stock reddit wallstreetbets 2026",
+            "source": null
+          },
+          "1b-VF-PEG": {
+            "state": "pass",
+            "value": null,
+            "branches": [
+              {
+                "text": "PEG",
+                "result": "pass"
+              },
+              {
+                "text": "TAM",
+                "result": "not_checked"
+              }
+            ],
+            "reason": "PEG under the category threshold.",
+            "source": {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/9000016/000090001626000001/0000000016-26-000001-index.htm",
+              "as_of": "2026-09-30",
+              "as_of_kind": "period_end"
+            }
+          },
+          "1b-GRO-RETENTION": {
+            "state": "data_missing",
+            "value": null,
+            "reason": "Retention not disclosed in the 10-K.",
+            "source": null
+          }
+        },
+        "SYN17": {
+          "1b-LIQ-ADV": {
+            "state": "pass",
+            "value": {
+              "value": 25000000,
+              "unit": "USD",
+              "state": "ok",
+              "source": "derived",
+              "source_urls": [
+                "https://www.sec.gov/Archives/edgar/data/9000017/000090001726000001/0000000017-26-000001-index.htm",
+                "https://www.nasdaq.com/market-activity/stocks/syn17"
+              ],
+              "as_of": "2026-12-04",
+              "as_of_kind": "quote_date"
+            },
+            "reason": "ADV $25M > $10M.",
+            "source": {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/9000017/000090001726000001/0000000017-26-000001-index.htm",
+              "as_of": "2026-09-30",
+              "as_of_kind": "period_end"
+            }
+          },
+          "1b-HYPE-MEME": {
+            "state": "pass",
+            "value": null,
+            "reason": "no evidence of failure found",
+            "query": "SYN17 meme stock reddit wallstreetbets 2026",
+            "source": null
+          },
+          "1b-VF-PEG": {
+            "state": "pass",
+            "value": null,
+            "branches": [
+              {
+                "text": "PEG",
+                "result": "pass"
+              },
+              {
+                "text": "TAM",
+                "result": "not_checked"
+              }
+            ],
+            "reason": "PEG under the category threshold.",
+            "source": {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/9000017/000090001726000001/0000000017-26-000001-index.htm",
+              "as_of": "2026-09-30",
+              "as_of_kind": "period_end"
+            }
+          }
+        },
+        "SYN18": {
+          "1b-LIQ-ADV": {
+            "state": "pass",
+            "value": {
+              "value": 25000000,
+              "unit": "USD",
+              "state": "ok",
+              "source": "derived",
+              "source_urls": [
+                "https://www.sec.gov/Archives/edgar/data/9000018/000090001826000001/0000000018-26-000001-index.htm",
+                "https://www.nasdaq.com/market-activity/stocks/syn18"
+              ],
+              "as_of": "2026-12-04",
+              "as_of_kind": "quote_date"
+            },
+            "reason": "ADV $25M > $10M.",
+            "source": {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/9000018/000090001826000001/0000000018-26-000001-index.htm",
+              "as_of": "2026-09-30",
+              "as_of_kind": "period_end"
+            }
+          },
+          "1b-HYPE-MEME": {
+            "state": "pass",
+            "value": null,
+            "reason": "no evidence of failure found",
+            "query": "SYN18 meme stock reddit wallstreetbets 2026",
+            "source": null
+          },
+          "1b-VF-PEG": {
+            "state": "pass",
+            "value": null,
+            "branches": [
+              {
+                "text": "PEG",
+                "result": "pass"
+              },
+              {
+                "text": "TAM",
+                "result": "not_checked"
+              }
+            ],
+            "reason": "PEG under the category threshold.",
+            "source": {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/9000018/000090001826000001/0000000018-26-000001-index.htm",
+              "as_of": "2026-09-30",
+              "as_of_kind": "period_end"
+            }
+          }
+        },
+        "SYN19": {
+          "1b-LIQ-ADV": {
+            "state": "pass",
+            "value": {
+              "value": 25000000,
+              "unit": "USD",
+              "state": "ok",
+              "source": "derived",
+              "source_urls": [
+                "https://www.sec.gov/Archives/edgar/data/9000019/000090001926000001/0000000019-26-000001-index.htm",
+                "https://www.nasdaq.com/market-activity/stocks/syn19"
+              ],
+              "as_of": "2026-12-04",
+              "as_of_kind": "quote_date"
+            },
+            "reason": "ADV $25M > $10M.",
+            "source": {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/9000019/000090001926000001/0000000019-26-000001-index.htm",
+              "as_of": "2026-09-30",
+              "as_of_kind": "period_end"
+            }
+          },
+          "1b-HYPE-MEME": {
+            "state": "pass",
+            "value": null,
+            "reason": "no evidence of failure found",
+            "query": "SYN19 meme stock reddit wallstreetbets 2026",
+            "source": null
+          },
+          "1b-VF-PEG": {
+            "state": "pass",
+            "value": null,
+            "branches": [
+              {
+                "text": "PEG",
+                "result": "pass"
+              },
+              {
+                "text": "TAM",
+                "result": "not_checked"
+              }
+            ],
+            "reason": "PEG under the category threshold.",
+            "source": {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/9000019/000090001926000001/0000000019-26-000001-index.htm",
+              "as_of": "2026-09-30",
+              "as_of_kind": "period_end"
+            }
+          }
+        },
+        "SYN20": {
+          "1b-LIQ-ADV": {
+            "state": "pass",
+            "value": {
+              "value": 25000000,
+              "unit": "USD",
+              "state": "ok",
+              "source": "derived",
+              "source_urls": [
+                "https://www.sec.gov/Archives/edgar/data/9000020/000090002026000001/0000000020-26-000001-index.htm",
+                "https://www.nasdaq.com/market-activity/stocks/syn20"
+              ],
+              "as_of": "2026-12-04",
+              "as_of_kind": "quote_date"
+            },
+            "reason": "ADV $25M > $10M.",
+            "source": {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/9000020/000090002026000001/0000000020-26-000001-index.htm",
+              "as_of": "2026-09-30",
+              "as_of_kind": "period_end"
+            }
+          },
+          "1b-HYPE-MEME": {
+            "state": "pass",
+            "value": null,
+            "reason": "no evidence of failure found",
+            "query": "SYN20 meme stock reddit wallstreetbets 2026",
+            "source": null
+          },
+          "1b-VF-PEG": {
+            "state": "pass",
+            "value": null,
+            "branches": [
+              {
+                "text": "PEG",
+                "result": "pass"
+              },
+              {
+                "text": "TAM",
+                "result": "not_checked"
+              }
+            ],
+            "reason": "PEG under the category threshold.",
+            "source": {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/9000020/000090002026000001/0000000020-26-000001-index.htm",
+              "as_of": "2026-09-30",
+              "as_of_kind": "period_end"
+            }
+          },
+          "1b-VAL-PE": {
+            "state": "fail",
+            "value": null,
+            "reason": "P/E is 27.4, above 20.",
+            "source": {
+              "source_urls": [
+                "https://www.sec.gov/Archives/edgar/data/9000020/000090002026000001/0000000020-26-000001-index.htm",
+                "https://www.nasdaq.com/market-activity/stocks/syn20"
+              ],
+              "as_of": "2026-12-04",
+              "as_of_kind": "quote_date"
+            }
+          }
+        },
+        "SYN21": {
+          "1b-LIQ-ADV": {
+            "state": "pass",
+            "value": {
+              "value": 25000000,
+              "unit": "USD",
+              "state": "ok",
+              "source": "derived",
+              "source_urls": [
+                "https://www.sec.gov/Archives/edgar/data/9000021/000090002126000001/0000000021-26-000001-index.htm",
+                "https://www.nasdaq.com/market-activity/stocks/syn21"
+              ],
+              "as_of": "2026-12-04",
+              "as_of_kind": "quote_date"
+            },
+            "reason": "ADV $25M > $10M.",
+            "source": {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/9000021/000090002126000001/0000000021-26-000001-index.htm",
+              "as_of": "2026-09-30",
+              "as_of_kind": "period_end"
+            }
+          },
+          "1b-HYPE-MEME": {
+            "state": "fail",
+            "value": null,
+            "reason": "Reuters describes the stock as a Reddit favourite after a 300% swing in October.",
+            "source": {
+              "source_url": "https://www.reuters.com/markets/companies/syn21",
+              "as_of": "2026-11-20",
+              "as_of_kind": "published"
+            }
+          },
+          "1b-VF-PEG": {
+            "state": "pass",
+            "value": null,
+            "branches": [
+              {
+                "text": "PEG",
+                "result": "pass"
+              },
+              {
+                "text": "TAM",
+                "result": "not_checked"
+              }
+            ],
+            "reason": "PEG under the category threshold.",
+            "source": {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/9000021/000090002126000001/0000000021-26-000001-index.htm",
+              "as_of": "2026-09-30",
+              "as_of_kind": "period_end"
+            }
+          }
+        },
+        "SYN22": {
+          "1b-LIQ-ADV": {
+            "state": "pass",
+            "value": {
+              "value": 25000000,
+              "unit": "USD",
+              "state": "ok",
+              "source": "derived",
+              "source_urls": [
+                "https://www.sec.gov/Archives/edgar/data/9000022/000090002226000001/0000000022-26-000001-index.htm",
+                "https://www.nasdaq.com/market-activity/stocks/syn22"
+              ],
+              "as_of": "2026-12-04",
+              "as_of_kind": "quote_date"
+            },
+            "reason": "ADV $25M > $10M.",
+            "source": {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/9000022/000090002226000001/0000000022-26-000001-index.htm",
+              "as_of": "2026-09-30",
+              "as_of_kind": "period_end"
+            }
+          },
+          "1b-HYPE-MEME": {
+            "state": "pass",
+            "value": null,
+            "reason": "no evidence of failure found",
+            "query": "SYN22 meme stock reddit wallstreetbets 2026",
+            "source": null
+          },
+          "1b-VF-PEG": {
+            "state": "pass",
+            "value": null,
+            "branches": [
+              {
+                "text": "PEG",
+                "result": "pass"
+              },
+              {
+                "text": "TAM",
+                "result": "not_checked"
+              }
+            ],
+            "reason": "PEG under the category threshold.",
+            "source": {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/9000022/000090002226000001/0000000022-26-000001-index.htm",
+              "as_of": "2026-09-30",
+              "as_of_kind": "period_end"
+            }
+          }
+        },
+        "SYN23": {
+          "1b-LIQ-ADV": {
+            "state": "pass",
+            "value": {
+              "value": 25000000,
+              "unit": "USD",
+              "state": "ok",
+              "source": "derived",
+              "source_urls": [
+                "https://www.sec.gov/Archives/edgar/data/9000023/000090002326000001/0000000023-26-000001-index.htm",
+                "https://www.nasdaq.com/market-activity/stocks/syn23"
+              ],
+              "as_of": "2026-12-04",
+              "as_of_kind": "quote_date"
+            },
+            "reason": "ADV $25M > $10M.",
+            "source": {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/9000023/000090002326000001/0000000023-26-000001-index.htm",
+              "as_of": "2026-09-30",
+              "as_of_kind": "period_end"
+            }
+          },
+          "1b-HYPE-MEME": {
+            "state": "pass",
+            "value": null,
+            "reason": "no evidence of failure found",
+            "query": "SYN23 meme stock reddit wallstreetbets 2026",
+            "source": null
+          },
+          "1b-VF-PEG": {
+            "state": "pass",
+            "value": null,
+            "branches": [
+              {
+                "text": "PEG",
+                "result": "pass"
+              },
+              {
+                "text": "TAM",
+                "result": "not_checked"
+              }
+            ],
+            "reason": "PEG under the category threshold.",
+            "source": {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/9000023/000090002326000001/0000000023-26-000001-index.htm",
+              "as_of": "2026-09-30",
+              "as_of_kind": "period_end"
+            }
+          }
+        },
+        "SYN24": {
+          "1b-LIQ-ADV": {
+            "state": "pass",
+            "value": {
+              "value": 25000000,
+              "unit": "USD",
+              "state": "ok",
+              "source": "derived",
+              "source_urls": [
+                "https://www.sec.gov/Archives/edgar/data/9000024/000090002426000001/0000000024-26-000001-index.htm",
+                "https://www.nasdaq.com/market-activity/stocks/syn24"
+              ],
+              "as_of": "2026-12-04",
+              "as_of_kind": "quote_date"
+            },
+            "reason": "ADV $25M > $10M.",
+            "source": {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/9000024/000090002426000001/0000000024-26-000001-index.htm",
+              "as_of": "2026-09-30",
+              "as_of_kind": "period_end"
+            }
+          },
+          "1b-HYPE-MEME": {
+            "state": "pass",
+            "value": null,
+            "reason": "no evidence of failure found",
+            "query": "SYN24 meme stock reddit wallstreetbets 2026",
+            "source": null
+          },
+          "1b-VF-PEG": {
+            "state": "pass",
+            "value": null,
+            "branches": [
+              {
+                "text": "PEG",
+                "result": "pass"
+              },
+              {
+                "text": "TAM",
+                "result": "not_checked"
+              }
+            ],
+            "reason": "PEG under the category threshold.",
+            "source": {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/9000024/000090002426000001/0000000024-26-000001-index.htm",
+              "as_of": "2026-09-30",
+              "as_of_kind": "period_end"
+            }
+          }
+        },
+        "SYN25": {
+          "1b-LIQ-ADV": {
+            "state": "pass",
+            "value": {
+              "value": 25000000,
+              "unit": "USD",
+              "state": "ok",
+              "source": "derived",
+              "source_urls": [
+                "https://www.sec.gov/Archives/edgar/data/9000025/000090002526000001/0000000025-26-000001-index.htm",
+                "https://www.nasdaq.com/market-activity/stocks/syn25"
+              ],
+              "as_of": "2026-12-04",
+              "as_of_kind": "quote_date"
+            },
+            "reason": "ADV $25M > $10M.",
+            "source": {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/9000025/000090002526000001/0000000025-26-000001-index.htm",
+              "as_of": "2026-09-30",
+              "as_of_kind": "period_end"
+            }
+          },
+          "1b-HYPE-MEME": {
+            "state": "pass",
+            "value": null,
+            "reason": "no evidence of failure found",
+            "query": "SYN25 meme stock reddit wallstreetbets 2026",
+            "source": null
+          },
+          "1b-VF-PEG": {
+            "state": "pass",
+            "value": null,
+            "branches": [
+              {
+                "text": "PEG",
+                "result": "pass"
+              },
+              {
+                "text": "TAM",
+                "result": "not_checked"
+              }
+            ],
+            "reason": "PEG under the category threshold.",
+            "source": {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/9000025/000090002526000001/0000000025-26-000001-index.htm",
+              "as_of": "2026-09-30",
+              "as_of_kind": "period_end"
+            }
+          }
+        },
+        "SYN26": {
+          "1b-LIQ-ADV": {
+            "state": "pass",
+            "value": {
+              "value": 25000000,
+              "unit": "USD",
+              "state": "ok",
+              "source": "derived",
+              "source_urls": [
+                "https://www.sec.gov/Archives/edgar/data/9000026/000090002626000001/0000000026-26-000001-index.htm",
+                "https://www.nasdaq.com/market-activity/stocks/syn26"
+              ],
+              "as_of": "2026-12-04",
+              "as_of_kind": "quote_date"
+            },
+            "reason": "ADV $25M > $10M.",
+            "source": {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/9000026/000090002626000001/0000000026-26-000001-index.htm",
+              "as_of": "2026-09-30",
+              "as_of_kind": "period_end"
+            }
+          },
+          "1b-HYPE-MEME": {
+            "state": "pass",
+            "value": null,
+            "reason": "no evidence of failure found",
+            "query": "SYN26 meme stock reddit wallstreetbets 2026",
+            "source": null
+          },
+          "1b-VF-PEG": {
+            "state": "pass",
+            "value": null,
+            "branches": [
+              {
+                "text": "PEG",
+                "result": "pass"
+              },
+              {
+                "text": "TAM",
+                "result": "not_checked"
+              }
+            ],
+            "reason": "PEG under the category threshold.",
+            "source": {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/9000026/000090002626000001/0000000026-26-000001-index.htm",
+              "as_of": "2026-09-30",
+              "as_of_kind": "period_end"
+            }
+          }
+        },
+        "SYN27": {
+          "1b-LIQ-ADV": {
+            "state": "pass",
+            "value": {
+              "value": 25000000,
+              "unit": "USD",
+              "state": "ok",
+              "source": "derived",
+              "source_urls": [
+                "https://www.sec.gov/Archives/edgar/data/9000027/000090002726000001/0000000027-26-000001-index.htm",
+                "https://www.nasdaq.com/market-activity/stocks/syn27"
+              ],
+              "as_of": "2026-12-04",
+              "as_of_kind": "quote_date"
+            },
+            "reason": "ADV $25M > $10M.",
+            "source": {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/9000027/000090002726000001/0000000027-26-000001-index.htm",
+              "as_of": "2026-09-30",
+              "as_of_kind": "period_end"
+            }
+          },
+          "1b-HYPE-MEME": {
+            "state": "pass",
+            "value": null,
+            "reason": "no evidence of failure found",
+            "query": "SYN27 meme stock reddit wallstreetbets 2026",
+            "source": null
+          },
+          "1b-VF-PEG": {
+            "state": "pass",
+            "value": null,
+            "branches": [
+              {
+                "text": "PEG",
+                "result": "pass"
+              },
+              {
+                "text": "TAM",
+                "result": "not_checked"
+              }
+            ],
+            "reason": "PEG under the category threshold.",
+            "source": {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/9000027/000090002726000001/0000000027-26-000001-index.htm",
+              "as_of": "2026-09-30",
+              "as_of_kind": "period_end"
+            }
+          }
+        },
+        "SYN28": {
+          "1b-LIQ-ADV": {
+            "state": "pass",
+            "value": {
+              "value": 25000000,
+              "unit": "USD",
+              "state": "ok",
+              "source": "derived",
+              "source_urls": [
+                "https://www.sec.gov/Archives/edgar/data/9000028/000090002826000001/0000000028-26-000001-index.htm",
+                "https://www.nasdaq.com/market-activity/stocks/syn28"
+              ],
+              "as_of": "2026-12-04",
+              "as_of_kind": "quote_date"
+            },
+            "reason": "ADV $25M > $10M.",
+            "source": {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/9000028/000090002826000001/0000000028-26-000001-index.htm",
+              "as_of": "2026-09-30",
+              "as_of_kind": "period_end"
+            }
+          },
+          "1b-HYPE-MEME": {
+            "state": "pass",
+            "value": null,
+            "reason": "no evidence of failure found",
+            "query": "SYN28 meme stock reddit wallstreetbets 2026",
+            "source": null
+          },
+          "1b-VF-PEG": {
+            "state": "pass",
+            "value": null,
+            "branches": [
+              {
+                "text": "PEG",
+                "result": "pass"
+              },
+              {
+                "text": "TAM",
+                "result": "not_checked"
+              }
+            ],
+            "reason": "PEG under the category threshold.",
+            "source": {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/9000028/000090002826000001/0000000028-26-000001-index.htm",
+              "as_of": "2026-09-30",
+              "as_of_kind": "period_end"
+            }
+          }
+        },
+        "SYN29": {
+          "1b-LIQ-ADV": {
+            "state": "pass",
+            "value": {
+              "value": 25000000,
+              "unit": "USD",
+              "state": "ok",
+              "source": "derived",
+              "source_urls": [
+                "https://www.sec.gov/Archives/edgar/data/9000029/000090002926000001/0000000029-26-000001-index.htm",
+                "https://www.nasdaq.com/market-activity/stocks/syn29"
+              ],
+              "as_of": "2026-12-04",
+              "as_of_kind": "quote_date"
+            },
+            "reason": "ADV $25M > $10M.",
+            "source": {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/9000029/000090002926000001/0000000029-26-000001-index.htm",
+              "as_of": "2026-09-30",
+              "as_of_kind": "period_end"
+            }
+          },
+          "1b-HYPE-MEME": {
+            "state": "pass",
+            "value": null,
+            "reason": "no evidence of failure found",
+            "query": "SYN29 meme stock reddit wallstreetbets 2026",
+            "source": null
+          },
+          "1b-VF-PEG": {
+            "state": "pass",
+            "value": null,
+            "branches": [
+              {
+                "text": "PEG",
+                "result": "pass"
+              },
+              {
+                "text": "TAM",
+                "result": "not_checked"
+              }
+            ],
+            "reason": "PEG under the category threshold.",
+            "source": {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/9000029/000090002926000001/0000000029-26-000001-index.htm",
+              "as_of": "2026-09-30",
+              "as_of_kind": "period_end"
+            }
+          }
+        },
+        "SYN30": {
+          "1b-LIQ-ADV": {
+            "state": "pass",
+            "value": {
+              "value": 25000000,
+              "unit": "USD",
+              "state": "ok",
+              "source": "derived",
+              "source_urls": [
+                "https://www.sec.gov/Archives/edgar/data/9000030/000090003026000001/0000000030-26-000001-index.htm",
+                "https://www.nasdaq.com/market-activity/stocks/syn30"
+              ],
+              "as_of": "2026-12-04",
+              "as_of_kind": "quote_date"
+            },
+            "reason": "ADV $25M > $10M.",
+            "source": {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/9000030/000090003026000001/0000000030-26-000001-index.htm",
+              "as_of": "2026-09-30",
+              "as_of_kind": "period_end"
+            }
+          },
+          "1b-HYPE-MEME": {
+            "state": "pass",
+            "value": null,
+            "reason": "no evidence of failure found",
+            "query": "SYN30 meme stock reddit wallstreetbets 2026",
+            "source": null
+          },
+          "1b-VF-PEG": {
+            "state": "pass",
+            "value": null,
+            "branches": [
+              {
+                "text": "PEG",
+                "result": "pass"
+              },
+              {
+                "text": "TAM",
+                "result": "not_checked"
+              }
+            ],
+            "reason": "PEG under the category threshold.",
+            "source": {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/9000030/000090003026000001/0000000030-26-000001-index.htm",
+              "as_of": "2026-09-30",
+              "as_of_kind": "period_end"
+            }
+          }
+        },
+        "SYN31": {
+          "1b-LIQ-ADV": {
+            "state": "pass",
+            "value": {
+              "value": 25000000,
+              "unit": "USD",
+              "state": "ok",
+              "source": "derived",
+              "source_urls": [
+                "https://www.sec.gov/Archives/edgar/data/9000031/000090003126000001/0000000031-26-000001-index.htm",
+                "https://www.nasdaq.com/market-activity/stocks/syn31"
+              ],
+              "as_of": "2026-12-04",
+              "as_of_kind": "quote_date"
+            },
+            "reason": "ADV $25M > $10M.",
+            "source": {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/9000031/000090003126000001/0000000031-26-000001-index.htm",
+              "as_of": "2026-09-30",
+              "as_of_kind": "period_end"
+            }
+          },
+          "1b-HYPE-MEME": {
+            "state": "pass",
+            "value": null,
+            "reason": "no evidence of failure found",
+            "query": "SYN31 meme stock reddit wallstreetbets 2026",
+            "source": null
+          },
+          "1b-VF-PEG": {
+            "state": "pass",
+            "value": null,
+            "branches": [
+              {
+                "text": "PEG",
+                "result": "pass"
+              },
+              {
+                "text": "TAM",
+                "result": "not_checked"
+              }
+            ],
+            "reason": "PEG under the category threshold.",
+            "source": {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/9000031/000090003126000001/0000000031-26-000001-index.htm",
+              "as_of": "2026-09-30",
+              "as_of_kind": "period_end"
+            }
+          }
+        },
+        "SYN32": {
+          "1b-LIQ-ADV": {
+            "state": "pass",
+            "value": {
+              "value": 25000000,
+              "unit": "USD",
+              "state": "ok",
+              "source": "derived",
+              "source_urls": [
+                "https://www.sec.gov/Archives/edgar/data/9000032/000090003226000001/0000000032-26-000001-index.htm",
+                "https://www.nasdaq.com/market-activity/stocks/syn32"
+              ],
+              "as_of": "2026-12-04",
+              "as_of_kind": "quote_date"
+            },
+            "reason": "ADV $25M > $10M.",
+            "source": {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/9000032/000090003226000001/0000000032-26-000001-index.htm",
+              "as_of": "2026-09-30",
+              "as_of_kind": "period_end"
+            }
+          },
+          "1b-HYPE-MEME": {
+            "state": "pass",
+            "value": null,
+            "reason": "no evidence of failure found",
+            "query": "SYN32 meme stock reddit wallstreetbets 2026",
+            "source": null
+          },
+          "1b-VF-PEG": {
+            "state": "pass",
+            "value": null,
+            "branches": [
+              {
+                "text": "PEG",
+                "result": "pass"
+              },
+              {
+                "text": "TAM",
+                "result": "not_checked"
+              }
+            ],
+            "reason": "PEG under the category threshold.",
+            "source": {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/9000032/000090003226000001/0000000032-26-000001-index.htm",
+              "as_of": "2026-09-30",
+              "as_of_kind": "period_end"
+            }
+          }
+        }
+      }
+    },
+    {
+      "step": 2,
+      "prompt": "2",
+      "count_in": 26,
+      "count_out": 8,
+      "inputs": "web search",
+      "survivors": [
+        "SYN25",
+        "SYN26",
+        "SYN27",
+        "SYN28",
+        "SYN29",
+        "SYN30",
+        "SYN31",
+        "SYN32"
+      ],
+      "cuts": [
+        {
+          "ticker": "SYN01",
+          "rule_id": "2-SENT-MENTIONS",
+          "reason": "It drew about 240 mentions on the named subreddits last month, over 100.",
+          "source": {
+            "source_url": "https://www.reddit.com/markets/companies/syn01",
+            "as_of": "2026-11-20",
+            "as_of_kind": "published"
+          }
+        },
+        {
+          "ticker": "SYN02",
+          "rule_id": "2-AH-DOWNGRADES",
+          "reason": "Seven analyst downgrades in the last six months exceed five.",
+          "source": {
+            "source_url": "https://www.reuters.com/markets/companies/syn02",
+            "as_of": "2026-11-20",
+            "as_of_kind": "published"
+          }
+        },
+        {
+          "ticker": "SYN04",
+          "rule_id": "2-AH-OPTIONS",
+          "reason": "Call volume tripled with no catalyst, which the cited report calls speculative.",
+          "source": {
+            "source_url": "https://www.barrons.com/markets/companies/syn04",
+            "as_of": "2026-11-20",
+            "as_of_kind": "published"
+          }
+        },
+        {
+          "ticker": "SYN06",
+          "rule_id": "2-AH-RETAIL",
+          "reason": "Retail investors made up about 62% of volume, over half.",
+          "source": {
+            "source_url": "https://www.bloomberg.com/markets/companies/syn06",
+            "as_of": "2026-11-20",
+            "as_of_kind": "published"
+          }
+        },
+        {
+          "ticker": "SYN07",
+          "rule_id": "2-SENT-MENTIONS",
+          "reason": "It drew about 240 mentions on the named subreddits last month, over 100.",
+          "source": {
+            "source_url": "https://www.reddit.com/markets/companies/syn07",
+            "as_of": "2026-11-20",
+            "as_of_kind": "published"
+          }
+        },
+        {
+          "ticker": "SYN09",
+          "rule_id": "2-AH-DOWNGRADES",
+          "reason": "Seven analyst downgrades in the last six months exceed five.",
+          "source": {
+            "source_url": "https://www.reuters.com/markets/companies/syn09",
+            "as_of": "2026-11-20",
+            "as_of_kind": "published"
+          }
+        },
+        {
+          "ticker": "SYN10",
+          "rule_id": "2-AH-OPTIONS",
+          "reason": "Call volume tripled with no catalyst, which the cited report calls speculative.",
+          "source": {
+            "source_url": "https://www.barrons.com/markets/companies/syn10",
+            "as_of": "2026-11-20",
+            "as_of_kind": "published"
+          }
+        },
+        {
+          "ticker": "SYN11",
+          "rule_id": "2-AH-RETAIL",
+          "reason": "Retail investors made up about 62% of volume, over half.",
+          "source": {
+            "source_url": "https://www.bloomberg.com/markets/companies/syn11",
+            "as_of": "2026-11-20",
+            "as_of_kind": "published"
+          }
+        },
+        {
+          "ticker": "SYN13",
+          "rule_id": "2-SENT-MENTIONS",
+          "reason": "It drew about 240 mentions on the named subreddits last month, over 100.",
+          "source": {
+            "source_url": "https://www.reddit.com/markets/companies/syn13",
+            "as_of": "2026-11-20",
+            "as_of_kind": "published"
+          }
+        },
+        {
+          "ticker": "SYN14",
+          "rule_id": "2-AH-DOWNGRADES",
+          "reason": "Seven analyst downgrades in the last six months exceed five.",
+          "source": {
+            "source_url": "https://www.reuters.com/markets/companies/syn14",
+            "as_of": "2026-11-20",
+            "as_of_kind": "published"
+          }
+        },
+        {
+          "ticker": "SYN15",
+          "rule_id": "2-AH-OPTIONS",
+          "reason": "Call volume tripled with no catalyst, which the cited report calls speculative.",
+          "source": {
+            "source_url": "https://www.barrons.com/markets/companies/syn15",
+            "as_of": "2026-11-20",
+            "as_of_kind": "published"
+          }
+        },
+        {
+          "ticker": "SYN16",
+          "rule_id": "2-AH-RETAIL",
+          "reason": "Retail investors made up about 62% of volume, over half.",
+          "source": {
+            "source_url": "https://www.bloomberg.com/markets/companies/syn16",
+            "as_of": "2026-11-20",
+            "as_of_kind": "published"
+          }
+        },
+        {
+          "ticker": "SYN17",
+          "rule_id": "2-SENT-MENTIONS",
+          "reason": "It drew about 240 mentions on the named subreddits last month, over 100.",
+          "source": {
+            "source_url": "https://www.reddit.com/markets/companies/syn17",
+            "as_of": "2026-11-20",
+            "as_of_kind": "published"
+          }
+        },
+        {
+          "ticker": "SYN18",
+          "rule_id": "2-AH-DOWNGRADES",
+          "reason": "Seven analyst downgrades in the last six months exceed five.",
+          "source": {
+            "source_url": "https://www.reuters.com/markets/companies/syn18",
+            "as_of": "2026-11-20",
+            "as_of_kind": "published"
+          }
+        },
+        {
+          "ticker": "SYN19",
+          "rule_id": "2-AH-OPTIONS",
+          "reason": "Call volume tripled with no catalyst, which the cited report calls speculative.",
+          "source": {
+            "source_url": "https://www.barrons.com/markets/companies/syn19",
+            "as_of": "2026-11-20",
+            "as_of_kind": "published"
+          }
+        },
+        {
+          "ticker": "SYN22",
+          "rule_id": "2-AH-RETAIL",
+          "reason": "Retail investors made up about 62% of volume, over half.",
+          "source": {
+            "source_url": "https://www.bloomberg.com/markets/companies/syn22",
+            "as_of": "2026-11-20",
+            "as_of_kind": "published"
+          }
+        },
+        {
+          "ticker": "SYN23",
+          "rule_id": "2-SENT-MENTIONS",
+          "reason": "It drew about 240 mentions on the named subreddits last month, over 100.",
+          "source": {
+            "source_url": "https://www.reddit.com/markets/companies/syn23",
+            "as_of": "2026-11-20",
+            "as_of_kind": "published"
+          }
+        },
+        {
+          "ticker": "SYN24",
+          "rule_id": "2-AH-DOWNGRADES",
+          "reason": "Seven analyst downgrades in the last six months exceed five.",
+          "source": {
+            "source_url": "https://www.reuters.com/markets/companies/syn24",
+            "as_of": "2026-11-20",
+            "as_of_kind": "published"
+          }
+        }
+      ],
+      "rule_states": {
+        "SYN01": {
+          "2-SENT-MENTIONS": {
+            "state": "fail",
+            "value": null,
+            "reason": "It drew about 240 mentions on the named subreddits last month, over 100.",
+            "source": {
+              "source_url": "https://www.reddit.com/markets/companies/syn01",
+              "as_of": "2026-11-20",
+              "as_of_kind": "published"
+            }
+          }
+        },
+        "SYN02": {
+          "2-AH-DOWNGRADES": {
+            "state": "fail",
+            "value": null,
+            "reason": "Seven analyst downgrades in the last six months exceed five.",
+            "source": {
+              "source_url": "https://www.reuters.com/markets/companies/syn02",
+              "as_of": "2026-11-20",
+              "as_of_kind": "published"
+            }
+          }
+        },
+        "SYN04": {
+          "2-AH-OPTIONS": {
+            "state": "fail",
+            "value": null,
+            "reason": "Call volume tripled with no catalyst, which the cited report calls speculative.",
+            "source": {
+              "source_url": "https://www.barrons.com/markets/companies/syn04",
+              "as_of": "2026-11-20",
+              "as_of_kind": "published"
+            }
+          }
+        },
+        "SYN06": {
+          "2-AH-RETAIL": {
+            "state": "fail",
+            "value": null,
+            "reason": "Retail investors made up about 62% of volume, over half.",
+            "source": {
+              "source_url": "https://www.bloomberg.com/markets/companies/syn06",
+              "as_of": "2026-11-20",
+              "as_of_kind": "published"
+            }
+          }
+        },
+        "SYN07": {
+          "2-SENT-MENTIONS": {
+            "state": "fail",
+            "value": null,
+            "reason": "It drew about 240 mentions on the named subreddits last month, over 100.",
+            "source": {
+              "source_url": "https://www.reddit.com/markets/companies/syn07",
+              "as_of": "2026-11-20",
+              "as_of_kind": "published"
+            }
+          }
+        },
+        "SYN09": {
+          "2-AH-DOWNGRADES": {
+            "state": "fail",
+            "value": null,
+            "reason": "Seven analyst downgrades in the last six months exceed five.",
+            "source": {
+              "source_url": "https://www.reuters.com/markets/companies/syn09",
+              "as_of": "2026-11-20",
+              "as_of_kind": "published"
+            }
+          }
+        },
+        "SYN10": {
+          "2-AH-OPTIONS": {
+            "state": "fail",
+            "value": null,
+            "reason": "Call volume tripled with no catalyst, which the cited report calls speculative.",
+            "source": {
+              "source_url": "https://www.barrons.com/markets/companies/syn10",
+              "as_of": "2026-11-20",
+              "as_of_kind": "published"
+            }
+          }
+        },
+        "SYN11": {
+          "2-AH-RETAIL": {
+            "state": "fail",
+            "value": null,
+            "reason": "Retail investors made up about 62% of volume, over half.",
+            "source": {
+              "source_url": "https://www.bloomberg.com/markets/companies/syn11",
+              "as_of": "2026-11-20",
+              "as_of_kind": "published"
+            }
+          }
+        },
+        "SYN13": {
+          "2-SENT-MENTIONS": {
+            "state": "fail",
+            "value": null,
+            "reason": "It drew about 240 mentions on the named subreddits last month, over 100.",
+            "source": {
+              "source_url": "https://www.reddit.com/markets/companies/syn13",
+              "as_of": "2026-11-20",
+              "as_of_kind": "published"
+            }
+          }
+        },
+        "SYN14": {
+          "2-AH-DOWNGRADES": {
+            "state": "fail",
+            "value": null,
+            "reason": "Seven analyst downgrades in the last six months exceed five.",
+            "source": {
+              "source_url": "https://www.reuters.com/markets/companies/syn14",
+              "as_of": "2026-11-20",
+              "as_of_kind": "published"
+            }
+          }
+        },
+        "SYN15": {
+          "2-AH-OPTIONS": {
+            "state": "fail",
+            "value": null,
+            "reason": "Call volume tripled with no catalyst, which the cited report calls speculative.",
+            "source": {
+              "source_url": "https://www.barrons.com/markets/companies/syn15",
+              "as_of": "2026-11-20",
+              "as_of_kind": "published"
+            }
+          }
+        },
+        "SYN16": {
+          "2-AH-RETAIL": {
+            "state": "fail",
+            "value": null,
+            "reason": "Retail investors made up about 62% of volume, over half.",
+            "source": {
+              "source_url": "https://www.bloomberg.com/markets/companies/syn16",
+              "as_of": "2026-11-20",
+              "as_of_kind": "published"
+            }
+          }
+        },
+        "SYN17": {
+          "2-SENT-MENTIONS": {
+            "state": "fail",
+            "value": null,
+            "reason": "It drew about 240 mentions on the named subreddits last month, over 100.",
+            "source": {
+              "source_url": "https://www.reddit.com/markets/companies/syn17",
+              "as_of": "2026-11-20",
+              "as_of_kind": "published"
+            }
+          }
+        },
+        "SYN18": {
+          "2-AH-DOWNGRADES": {
+            "state": "fail",
+            "value": null,
+            "reason": "Seven analyst downgrades in the last six months exceed five.",
+            "source": {
+              "source_url": "https://www.reuters.com/markets/companies/syn18",
+              "as_of": "2026-11-20",
+              "as_of_kind": "published"
+            }
+          }
+        },
+        "SYN19": {
+          "2-AH-OPTIONS": {
+            "state": "fail",
+            "value": null,
+            "reason": "Call volume tripled with no catalyst, which the cited report calls speculative.",
+            "source": {
+              "source_url": "https://www.barrons.com/markets/companies/syn19",
+              "as_of": "2026-11-20",
+              "as_of_kind": "published"
+            }
+          }
+        },
+        "SYN22": {
+          "2-AH-RETAIL": {
+            "state": "fail",
+            "value": null,
+            "reason": "Retail investors made up about 62% of volume, over half.",
+            "source": {
+              "source_url": "https://www.bloomberg.com/markets/companies/syn22",
+              "as_of": "2026-11-20",
+              "as_of_kind": "published"
+            }
+          }
+        },
+        "SYN23": {
+          "2-SENT-MENTIONS": {
+            "state": "fail",
+            "value": null,
+            "reason": "It drew about 240 mentions on the named subreddits last month, over 100.",
+            "source": {
+              "source_url": "https://www.reddit.com/markets/companies/syn23",
+              "as_of": "2026-11-20",
+              "as_of_kind": "published"
+            }
+          }
+        },
+        "SYN24": {
+          "2-AH-DOWNGRADES": {
+            "state": "fail",
+            "value": null,
+            "reason": "Seven analyst downgrades in the last six months exceed five.",
+            "source": {
+              "source_url": "https://www.reuters.com/markets/companies/syn24",
+              "as_of": "2026-11-20",
+              "as_of_kind": "published"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "picks": []
+}
