@@ -85,7 +85,7 @@
     "in": "Exported out/ site, repo files and git history",
     "out": "Committed check scripts under app/checks/ that load every exported page headless and assert zero requests to sec.gov/finnhub.io/anthropic.com, no horizontal scroll at 390 px, notice present, no animation under reduced motion; and a secrets scan of repo history and out/ for SEC_USER_AGENT/ values, sk-ant-, Bearer tokens and 32+ char KEY/TOKEN/SECRET assignments",
     "done_when": "All checks pass on the built site and current history",
-    "status": "todo"
+    "status": "done"
   },
   {
     "name": "F12 lift into hedge-fund-stock-picker repo and delete the Streamlit app",

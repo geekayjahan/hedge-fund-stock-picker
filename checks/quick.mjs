@@ -1,4 +1,4 @@
-// Quick check: every eval row a script can grade, run against the built out/ site, the newest run file and the repo.
+// Quick check (F11 static, mobile and secrets verification): every eval row a script can grade, run against the built out/ site, the newest run file and the repo.
 // Run after `npm run build`, from the repo root:
 //
 //   node checks/quick.mjs                 # all script-gradable checks
@@ -27,9 +27,11 @@ const check = (id, problems, okText, max = 4) =>
 const sh = (cmd) => execSync(cmd, { cwd: ROOT, encoding: 'utf8', maxBuffer: 1 << 28, stdio: ['ignore', 'pipe', 'pipe'] });
 
 const require = createRequire(import.meta.url);
+// Headless browser: playwright, pinned in devDependencies (F11); the global copy is a fallback only.
+let pwVersion = null;
 const loadPlaywright = () => {
   for (const p of ['playwright', '/opt/node-tools/node_modules/playwright', '/opt/node22/lib/node_modules/playwright']) {
-    try { return require(p); } catch { /* try next */ }
+    try { const m = require(p); try { pwVersion = require(`${p}/package.json`).version; } catch { /* unknown */ } return m; } catch { /* try next */ }
   }
   return null;
 };
@@ -245,6 +247,7 @@ const WR_PATTERNS = [
 const pw = haveOut ? loadPlaywright() : null;
 if (haveOut && !pw) report('PW', 'FAIL', 'playwright not found; browser checks not run');
 if (pw) {
+  console.log(`\nbrowser checks · playwright ${pwVersion || '?'} · chromium headless`);
   const srv = await serve();
   const base = `http://127.0.0.1:${srv.address().port}`;
   const browser = await pw.chromium.launch();
@@ -556,15 +559,15 @@ const scanText = (text, where, out) => {
   for (const f of srcFiles) {
     const t = readFileSync(f, 'utf8');
     for (const m of t.matchAll(/process\.env(?:\.([A-Z0-9_]+)|\[['"]([A-Z0-9_]+)['"]\])/g)) names.add(m[1] || m[2]);
-    for (const m of t.matchAll(/fetch\(\s*[`'"](https?:\/\/[^/`'"$]+)/g)) hosts.add(new URL(m[1]).hostname);
-    for (const m of t.matchAll(/(?:const|let)\s+\w*(?:BASE|HOST|URL)\w*\s*=\s*[`'"](https?:\/\/[^/`'"$]+)/g)) hosts.add(new URL(m[1]).hostname);
+    // every absolute URL literal in source (scripts, lib, app, components): the hosts the code can reach
+    for (const m of t.matchAll(/https?:\/\/([a-zA-Z0-9.-]+\.[a-zA-Z]{2,})/g)) hosts.add(m[1]);
   }
   for (const n of names) if (!SPEC_ENV.has(n) && !RUNTIME_OK.has(n)) p.push(`env var ${n} not named in spec`);
   const envEx = readFileSync(join(ROOT, '.env.example'), 'utf8').match(/^[A-Z0-9_]+(?==)/gm) || [];
   for (const n of envEx) if (!SPEC_ENV.has(n)) p.push(`.env.example names ${n}`);
-  for (const h of hosts) if (!/(^|\.)sec\.gov$/.test(h)) p.push(`outbound host ${h} not in spec`);
+  for (const h of hosts) if (!/(^|\.)sec\.gov$/.test(h) && !/^(ui\.shadcn\.com|openapi\.vercel\.sh)$/.test(h)) p.push(`outbound host ${h} not in spec`);
   for (const x of global.__sec3 || []) p.push(x);
-  check('SEC3', p, `env vars: ${[...names].join(', ') || 'none'}; script hosts: ${[...hosts].join(', ') || 'none'}; the site loads nothing off its own origin`);
+  check('SEC3', p, `env vars: ${[...names].join(', ') || 'none'}; source hosts: ${[...hosts].join(', ') || 'none'}; the site loads nothing off its own origin`);
 }
 
 // ---------- SEC4 personal data, internal addresses, keys in out/
