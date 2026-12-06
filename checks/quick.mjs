@@ -12,6 +12,7 @@ import { createServer } from 'node:http';
 import { execSync, spawnSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { join, extname, relative } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { validateRun } from '../scripts/validate-run.mjs';
 
 const ROOT = new URL('../', import.meta.url).pathname;
@@ -621,8 +622,8 @@ const scanText = (text, where, out) => {
 // ---------- E30 full rebuild with the clock 31 days ahead (optional)
 if (args.has('--rebuild-stale')) {
   const shift = (Date.parse(run.run_date + 'T12:00:00Z') + 31 * 864e5) - Date.now();
-  const env = { ...process.env, NODE_OPTIONS: `${process.env.NODE_OPTIONS || ''} --import ${join(ROOT, 'checks/fake-clock.mjs')}`, FAKE_CLOCK_SHIFT_MS: String(shift) };
-  const b1 = spawnSync('npx', ['next', 'build'], { cwd: ROOT, env, encoding: 'utf8' });
+  const clock = `${pathToFileURL(join(ROOT, 'checks/fake-clock.mjs')).href}?shift=${Math.round(shift)}`;
+  const b1 = spawnSync(process.execPath, ['--import', clock, join(ROOT, 'node_modules/next/dist/bin/next'), 'build'], { cwd: ROOT, encoding: 'utf8' });
   const p = [];
   if (b1.status !== 0) p.push('stale build failed');
   else {

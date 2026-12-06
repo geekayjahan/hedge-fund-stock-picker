@@ -1,6 +1,8 @@
-// Preload for `node checks/quick.mjs --rebuild-stale` (E30): moves the clock by FAKE_CLOCK_SHIFT_MS so a real
-// `next build` sees a later system date. Used only by the check, never by the site.
-const shift = Number(process.env.FAKE_CLOCK_SHIFT_MS || 0);
+// Preload for `node checks/quick.mjs --rebuild-stale` (E30): moves the clock so a real `next build` sees a later
+// system date. The shift in milliseconds is a command-line argument, the query of this module's URL:
+//   node --import file:///…/checks/fake-clock.mjs?shift=2678400000 node_modules/next/dist/bin/next build
+// Used only by the check, never by the site. It reads no environment variable.
+const shift = Number(new URL(import.meta.url).searchParams.get('shift') || 0);
 if (shift) {
   const Real = Date;
   const realNow = Real.now.bind(Real);

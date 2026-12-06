@@ -73,6 +73,19 @@ code{font:13px ui-monospace,monospace;background:var(--card);padding:0 3px}
 </dl>
 </article>
 
+<article id="SEC3">
+<h2>SEC3 · security surface <span class="st">closed</span></h2>
+<dl>
+<dt>Expected</dt><dd>No environment variable name that the spec does not name.</dd>
+<dt>Seen</dt><dd><code>checks/fake-clock.mjs</code> line 3 read <code>FAKE_CLOCK_SHIFT_MS</code>, and <code>checks/quick.mjs --rebuild-stale</code> set it. The spec names only <code>SEC_USER_AGENT</code>.</dd>
+<dt>Layer</dt><dd>Code. The E30 check passed its clock shift through a variable it invented.</dd>
+<dt>The one change</dt><dd>The shift is now a command-line argument: <code>quick.mjs</code> runs <code>node --import file:///…/checks/fake-clock.mjs?shift=N node_modules/next/dist/bin/next build</code>, and <code>fake-clock.mjs</code> reads <code>shift</code> from its own module URL. No environment variable is set or read.</dd>
+<dt>Rule outcome changed</dt><dd>None.</dd>
+<dt>Re-run</dt><dd><code>node checks/quick.mjs --rebuild-stale</code>: 44 pass, 0 fail, 8 skipped; E30 passes through the new argument path (every page shows "Data as of 2026-12-05, 31 days old", then out/ rebuilt normally). A search of checks/, scripts/, lib/, app/ and components/ finds no environment read other than <code>SEC_USER_AGENT</code>. Nothing flipped.</dd>
+<dt>Cost</dt><dd>Plain code edit: <code>checks/fake-clock.mjs</code> (3 lines), <code>checks/quick.mjs</code> (3 lines).</dd>
+</dl>
+</article>
+
 <!-- next receipt -->
 </main>
 </body>
