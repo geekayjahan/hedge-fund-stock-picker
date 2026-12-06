@@ -72,8 +72,8 @@ export default async function PickPage({ params }: { params: Promise<{ ticker: s
         <div className="figs">
           <Fig f={p.price} name="price" kind="price" label="Close price" />
           <Fig f={p.market_cap} name="market_cap" label="Market cap" />
-          <Fig f={p.range_52w.low} name="low_52w" kind="price" label="52-week low" />
-          <Fig f={p.range_52w.high} name="high_52w" kind="price" label="52-week high" />
+          <Fig f={p.range_52w.low} name="low_52w" kind="price" label="52-week low" asOfLabel="as of" />
+          <Fig f={p.range_52w.high} name="high_52w" kind="price" label="52-week high" asOfLabel="as of" />
           <Fig f={p.beta} name="beta" label="Beta" />
           {RATIOS.map(([k, label]) => (
             <div key={k} className="fig-wrap">

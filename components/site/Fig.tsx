@@ -5,7 +5,7 @@ import { sentence } from './RuleState';
 import { fmtFigure } from '@/lib/format';
 import type { Figure } from '@/lib/types';
 
-export function Fig({ f, name, label, kind, showReason = true }: { f: Figure; name: string; label?: string; kind?: string; showReason?: boolean }) {
+export function Fig({ f, name, label, kind, showReason = true, asOfLabel }: { f: Figure; name: string; label?: string; kind?: string; showReason?: boolean; asOfLabel?: string }) {
   if (!f || f.value === null || f.state === 'data_missing') {
     return (
       <span className="fig fig-missing" data-missing-figure={name}>
@@ -19,7 +19,7 @@ export function Fig({ f, name, label, kind, showReason = true }: { f: Figure; na
     <span className="fig" data-figure={name} data-kind={kind} data-state="ok">
       {label && <span className="fig-label">{label}</span>}
       <span className="fig-val mono">{fmtFigure(f)}</span>
-      <SourceLinks of={f} />
+      <SourceLinks of={f} kindLabel={asOfLabel} />
     </span>
   );
 }

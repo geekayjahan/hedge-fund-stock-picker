@@ -6263,7 +6263,7 @@
             "fold": {
               "text": "Allow companies with >200% stock appreciation in last 2 years (new product launch, major partnership, regulatory approval) with sustainable competitive advantage",
               "result": "not met",
-              "reason": "price changed 48.2% from 69.01 USD on 2024-12-04, not over 200%",
+              "reason": "price changed 48.2% from a reference price of 69.01 USD on 2024-12-04, not over 200%",
               "source": {
                 "source_url": "https://www.statmuse.com/money/ask/crdo-closing-price-december-4-2024",
                 "as_of": "2024-12-04",
@@ -7068,7 +7068,7 @@
             "fold": {
               "text": "Allow companies with >200% stock appreciation in last 2 years (new product launch, major partnership, regulatory approval) with sustainable competitive advantage",
               "result": "not met",
-              "reason": "price changed -31.3% from 45.66 USD on 2024-12-04, not over 200%",
+              "reason": "price changed -31.3% from a reference price of 45.66 USD on 2024-12-04, not over 200%",
               "source": {
                 "source_url": "https://www.statmuse.com/money/ask/inod-closing-price-december-4-2024",
                 "as_of": "2024-12-04",
@@ -7465,7 +7465,7 @@
             "fold": {
               "text": "Allow companies with >200% stock appreciation in last 2 years (new product launch, major partnership, regulatory approval) with sustainable competitive advantage",
               "result": "not met",
-              "reason": "price changed -25.8% from 201.57 USD on 2024-12-04, not over 200%",
+              "reason": "price changed -25.8% from a reference price of 201.57 USD on 2024-12-04, not over 200%",
               "source": {
                 "source_url": "https://www.statmuse.com/money/ask/fslr-closing-price-december-4-2024",
                 "as_of": "2024-12-04",
@@ -8517,7 +8517,7 @@
             "fold": {
               "text": "Allow companies with >50% stock price increase in last 12 months if fundamentals support continued growth",
               "result": "met",
-              "reason": "price rose 50.6% from 112.1 USD on 2025-12-04, and fundamentals support growth: orders rose 63% and backlog reached 1.6 billion USD",
+              "reason": "price rose 50.6% from a reference price of 112.1 USD on 2025-12-04, and fundamentals support growth: orders rose 63% and backlog reached 1.6 billion USD",
               "source": {
                 "source_url": "https://www.statmuse.com/money/ask/powl-closing-price-december-4-2025",
                 "as_of": "2025-12-04",
@@ -10162,7 +10162,7 @@
             "fold": {
               "text": "Allow companies with >200% stock appreciation in last 2 years (new product launch, major partnership, regulatory approval) with sustainable competitive advantage",
               "result": "not met",
-              "reason": "price changed 50.4% from 26.13 USD on 2024-12-04, not over 200%",
+              "reason": "price changed 50.4% from a reference price of 26.13 USD on 2024-12-04, not over 200%",
               "source": {
                 "source_url": "https://www.statmuse.com/money/ask/sym-closing-price-december-4-2024",
                 "as_of": "2024-12-04",
@@ -10669,7 +10669,7 @@
             "fold": {
               "text": "Allow companies with >50% stock price increase in last 12 months if fundamentals support continued growth",
               "result": "not met",
-              "reason": "the 52-week low is 182.16 USD, so the 12-month price rise is at most 29.3%, not over 50%",
+              "reason": "the 52-week low as of 2026-12-04 is 182.16 USD, so the 12-month price rise is at most 29.3%, not over 50%",
               "source": {
                 "source_url": "https://www.google.com/finance/quote/TER:NASDAQ?hl=en",
                 "as_of": "2026-12-04",
@@ -11939,7 +11939,7 @@
             "fold": {
               "text": "Allow companies with >50% stock price increase in last 12 months if fundamentals support continued growth",
               "result": "met",
-              "reason": "price rose 62.9% from 149.63 USD on 2025-12-04; no evidence of failure found on fundamentals",
+              "reason": "price rose 62.9% from a reference price of 149.63 USD on 2025-12-04; no evidence of failure found on fundamentals",
               "source": {
                 "source_url": "https://www.statmuse.com/money/ask/qlys-closing-price-december-4-2025",
                 "as_of": "2025-12-04",
@@ -12408,7 +12408,7 @@
             "fold": {
               "text": "Allow companies with >200% stock appreciation in last 2 years (new product launch, major partnership, regulatory approval) with sustainable competitive advantage",
               "result": "not met",
-              "reason": "price changed 142% from 23.11 USD on 2024-12-04, not over 200%",
+              "reason": "price changed 142% from a reference price of 23.11 USD on 2024-12-04, not over 200%",
               "source": {
                 "source_url": "https://www.statmuse.com/money/ask/rklb-closing-price-december-4-2024",
                 "as_of": "2024-12-04",
@@ -12933,7 +12933,7 @@
             "fold": {
               "text": "Allow companies with >50% stock price increase in last 12 months if fundamentals support continued growth",
               "result": "not met",
-              "reason": "the 52-week low is 29.29 USD, so the 12-month price rise is at most 5.5%, not over 50%",
+              "reason": "the 52-week low as of 2026-12-04 is 29.29 USD, so the 12-month price rise is at most 5.5%, not over 50%",
               "source": {
                 "source_url": "https://www.google.com/finance/quote/KTOS:NASDAQ?hl=en",
                 "as_of": "2026-12-04",
@@ -14925,7 +14925,7 @@
         {
           "ticker": "CRDO",
           "rule_id": "1b-GRO-REVG",
-          "reason": "Revenue growth was 4.76% in FY2024, not above 25%, and price changed 48.2% from 69.01 USD on 2024-12-04, not over 200% so the allow fold does not apply.",
+          "reason": "Revenue grew 4.76% in FY2024, below the 25% minimum, and the price rose 48.2% from a reference price of 69.01 USD on 2024-12-04, short of the 200% rise that allows an exception.",
           "source": {
             "source_urls": [
               "https://www.sec.gov/Archives/edgar/data/1807794/000162828024029629/0001628280-24-029629-index.htm",
@@ -14955,7 +14955,7 @@
         {
           "ticker": "INOD",
           "rule_id": "1b-GRO-REVG",
-          "reason": "Revenue growth was 9.84% in FY2023, not above 25%, and price changed -31.3% from 45.66 USD on 2024-12-04, not over 200% so the allow fold does not apply.",
+          "reason": "Revenue grew 9.84% in FY2023, below the 25% minimum, and the price fell 31.3% from a reference price of 45.66 USD on 2024-12-04, so the exception for a 200% price rise does not apply.",
           "source": {
             "source_urls": [
               "https://www.sec.gov/Archives/edgar/data/903651/000141057825000194/0001410578-25-000194-index.htm",
@@ -14969,7 +14969,7 @@
         {
           "ticker": "FSLR",
           "rule_id": "1b-GRO-REVG",
-          "reason": "Revenue growth was 24.09% in FY2025, not above 25%, and price changed -25.8% from 201.57 USD on 2024-12-04, not over 200% so the allow fold does not apply.",
+          "reason": "Revenue grew 24.09% in FY2025, below the 25% minimum, and the price fell 25.8% from a reference price of 201.57 USD on 2024-12-04, so the exception for a 200% price rise does not apply.",
           "source": {
             "source_urls": [
               "https://www.sec.gov/Archives/edgar/data/1274494/000127449424000004/0001274494-24-000004-index.htm",
@@ -15074,7 +15074,7 @@
         {
           "ticker": "TER",
           "rule_id": "1b-VAL-REVG",
-          "reason": "Revenue growth was -14.79% in FY2022, not above 10%, and the 52-week low is 182.16 USD, so the 12-month price rise is at most 29.3%, not over 50% so the allow fold does not apply.",
+          "reason": "Revenue fell 14.79% in FY2022, below the 10% growth minimum, and with a 52-week low of 182.16 USD as of 2026-12-04 the price rose at most 29.3% in 12 months, so the exception for a 50% price rise does not apply.",
           "source": {
             "source_urls": [
               "https://www.sec.gov/Archives/edgar/data/97210/000119312522049828/0001193125-22-049828-index.htm",

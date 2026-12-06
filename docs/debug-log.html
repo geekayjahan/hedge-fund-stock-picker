@@ -60,6 +60,19 @@ code{font:13px ui-monospace,monospace;background:var(--card);padding:0 3px}
 </dl>
 </article>
 
+<article id="E26">
+<h2>E26 · price freshness <span class="st">closed</span></h2>
+<dl>
+<dt>Expected</dt><dd>Every price on every page is the close of the last trading day on or before the run date, and shows that date.</dd>
+<dt>Seen</dt><dd>Cut reasons used closes from 2024-12-04 with no label (CRDO 69.01, INOD 45.66, FSLR 201.57 USD), TER's reason gave a 52-week low with no date, and the pick pages showed 52-week lows and highs as "close of 2026-12-04", which a 52-week figure is not.</dd>
+<dt>Layer</dt><dd>Spec, then the screen. §3 did not say how a price from another date, which a rule's exception needs, is shown. GK decided the year-ago prices stay, each labelled "reference price" with its date, and 52-week figures show their as-of date without "close of".</dd>
+<dt>The one change</dt><dd>Reference prices and 52-week figures are labelled as what they are: <code>docs/spec.html</code> §3 Price gains one sentence (now v1.6); the CRDO, INOD, FSLR and TER cut reasons and the nine exception reasons in <code>runs/2026-12-05.json</code> say "reference price of X USD on DATE" or "52-week low as of DATE"; <code>Fig</code> and <code>SourceLinks</code> take an optional as-of label, and the pick page passes "as of" for the 52-week low and high.</dd>
+<dt>Rule outcome changed</dt><dd>None. Only wording and labels changed.</dd>
+<dt>Re-run</dt><dd><code>validate-run.mjs</code> passes. The built LLY pick page shows "52-week low 850.51 USD, google.com, as of 2026-12-04"; the Step 1 page shows each year-ago price as a reference price with its date. <code>checks/quick.mjs</code>: 43 pass, 0 fail, 9 skipped; nothing flipped.</dd>
+<dt>Cost</dt><dd>Plain edits: spec (1 sentence), run file (4 cut reasons, 9 exception reasons), <code>components/site/Source.tsx</code>, <code>components/site/Fig.tsx</code>, <code>app/pick/[ticker]/page.tsx</code> (2 lines each).</dd>
+</dl>
+</article>
+
 <!-- next receipt -->
 </main>
 </body>

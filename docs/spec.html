@@ -50,7 +50,7 @@ td.id{font:12px "JetBrains Mono",monospace;white-space:nowrap}
 <header>
  <nav class="strip"><span class="on">S1 spec</span><i>→</i><span>S2 build</span><i>→</i><span>S3 eval</span><i>→</i><span>S4 debug</span><i>→</i><span>S5 strip</span></nav>
  <h1>Hedge Fund Stock Picker, rebuilt</h1>
- <div class="meta"><span>Room: <b>Guided</b></span><span>Owner: GK</span><span>Spec v1.5 · 2026-12-06 · S4: exclusion rules cut first</span><span>Build target: hedge-fund-stock-picker repo</span></div>
+ <div class="meta"><span>Room: <b>Guided</b></span><span>Owner: GK</span><span>Spec v1.6 · 2026-12-06 · S4: exclusion rules cut first; reference prices labelled</span><span>Build target: hedge-fund-stock-picker repo</span></div>
 </header>
 <main>
 
@@ -94,7 +94,7 @@ td.id{font:12px "JetBrains Mono",monospace;white-space:nowrap}
 <ul>
 <li><b>Method:</b> <span class="mono">hedge-fund-stock-picker-logic.md</span> in the build repo. The build extracts its rules once into <span class="mono">rules.json</span> (fields in §1 Rule). GK reviews that file before the first run.</li>
 <li><b>Fundamentals and filings:</b> SEC EDGAR <span class="mono">data.sec.gov</span> (companyfacts, submissions, Form 4, 13F). No key. Each request sends <span class="mono">SEC_USER_AGENT</span> from <span class="mono">.env</span>. Stay under 10 requests a second.</li>
-<li><b>Price, market cap, 52-week range, beta:</b> the official closing price on the last trading day on or before the run date, taken from two independent public quote pages found by Claude's web search. The two must agree within 0.5%; if they do not, the price is "data missing". Both pages are cited. No Yahoo Finance and no Finnhub figure is shown. Every page states that prices are closes from the run date, not live prices.</li>
+<li><b>Price, market cap, 52-week range, beta:</b> the official closing price on the last trading day on or before the run date, taken from two independent public quote pages found by Claude's web search. The two must agree within 0.5%; if they do not, the price is "data missing". Both pages are cited. A 52-week low or high shows its as-of date and is not called a close; a price from another date that a reason uses is labelled "reference price" with its date. No Yahoo Finance and no Finnhub figure is shown. Every page states that prices are closes from the run date, not live prices.</li>
 <li><b>Data reliability:</b> statement figures come only from SEC filings, using the latest 10-K or 10-Q filed before the run date. When a run file is more than 30 days old, every page shows "Data as of DATE, N days old".</li>
 <li><b>Derived ratios</b> (P/E, P/B, PEG, ROIC, net debt/EBITDA, Rule of 40): computed from EDGAR companyfacts (latest 10-K or 10-Q) and the cited quote-page price, showing both source links. Only their EDGAR inputs count as EDGAR-sourced in the 1% check. Formulas: TTM is the sum of the last four quarters; P/E = price ÷ TTM diluted EPS; PEG = P/E ÷ (3-year EPS CAGR × 100); Rule of 40 = revenue growth % + FCF margin %; net debt/EBITDA uses TTM EBITDA; average daily volume = 3-month average shares traded × price.</li>
 <li><b>Narrative, news, sentiment:</b> Claude's web search during a run. Each claim keeps the URL and date it came from.</li>

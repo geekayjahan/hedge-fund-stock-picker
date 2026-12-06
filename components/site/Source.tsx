@@ -2,7 +2,7 @@
 import { citeOf, host, KIND_LABEL } from '@/lib/cite';
 import type { Citation, Figure } from '@/lib/types';
 
-export function SourceLinks({ of, compact = false }: { of: Figure | Citation | null | undefined; compact?: boolean }) {
+export function SourceLinks({ of, compact = false, kindLabel }: { of: Figure | Citation | null | undefined; compact?: boolean; kindLabel?: string }) {
   const c = citeOf(of);
   if (!c.urls.length && !c.asOf) return null;
   // When several links share a host (for example four quarterly SEC filings), number them so each stays distinct.
@@ -22,7 +22,7 @@ export function SourceLinks({ of, compact = false }: { of: Figure | Citation | n
       ))}
       {c.asOf && (
         <span className="src-date" data-asof>
-          {compact ? '' : `${KIND_LABEL[c.kind || ''] || 'as of'} `}
+          {compact ? '' : `${kindLabel || KIND_LABEL[c.kind || ''] || 'as of'} `}
           {c.asOf}
         </span>
       )}
