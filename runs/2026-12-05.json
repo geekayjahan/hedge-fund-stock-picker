@@ -921,11 +921,11 @@
           "evidence": {
             "source_urls": [
               "https://www.sec.gov/Archives/edgar/data/1662991/000166299126000016/0001662991-26-000016-index.htm",
-              "https://www.sec.gov/Archives/edgar/data/1662991/000166299124000052/0001662991-24-000052-index.htm"
+              "https://www.sec.gov/Archives/edgar/data/1662991/000166299123000009/0001662991-23-000009-index.htm"
             ],
             "as_of": "2025-12-31",
             "as_of_kind": "period_end",
-            "note": "3-year revenue CAGR FY2022–FY2025 = 170.19% (12.0M to 235.9M USD)"
+            "note": "3-year revenue CAGR FY2022–FY2025 = 53.06% (125.6M to 450.3M USD)"
           },
           "notes": "AI share not disclosed"
         },
@@ -9485,7 +9485,7 @@
               {
                 "fy": 2021,
                 "period_end": "2021-12-31",
-                "value": -125.63,
+                "value": -130.29,
                 "unit": "%",
                 "source_urls": [
                   "https://www.sec.gov/Archives/edgar/data/1756262/000156459022008045/0001564590-22-008045-index.htm"
@@ -9547,7 +9547,7 @@
               {
                 "text": "maintenance over economic cycles",
                 "result": "pass",
-                "reason": "operating margin FY2025 17.93% vs FY2021 -125.63%"
+                "reason": "operating margin FY2025 17.93% vs FY2021 -130.29%"
               }
             ],
             "source": {
@@ -13307,10 +13307,11 @@
               {
                 "fy": 2023,
                 "period_end": "2023-12-31",
-                "value": 406.95,
+                "value": 26.91,
                 "unit": "%",
                 "source_urls": [
-                  "https://www.sec.gov/Archives/edgar/data/1662991/000166299124000052/0001662991-24-000052-index.htm"
+                  "https://www.sec.gov/Archives/edgar/data/1662991/000166299124000052/0001662991-24-000052-index.htm",
+                  "https://www.sec.gov/Archives/edgar/data/1662991/000166299123000009/0001662991-23-000009-index.htm"
                 ],
                 "as_of": "2023-12-31",
                 "as_of_kind": "period_end",
@@ -13319,7 +13320,7 @@
               {
                 "fy": 2024,
                 "period_end": "2024-12-31",
-                "value": 129.93,
+                "value": 70.14,
                 "unit": "%",
                 "source_urls": [
                   "https://www.sec.gov/Archives/edgar/data/1662991/000166299125000041/0001662991-25-000041-index.htm",
@@ -13332,7 +13333,7 @@
               {
                 "fy": 2025,
                 "period_end": "2025-12-31",
-                "value": 69.21,
+                "value": 66.08,
                 "unit": "%",
                 "source_urls": [
                   "https://www.sec.gov/Archives/edgar/data/1662991/000166299126000016/0001662991-26-000016-index.htm",
@@ -13386,24 +13387,25 @@
             }
           },
           "1b-GRO-R40": {
-            "state": "pass",
+            "state": "fail",
             "per_year": [
               {
                 "fy": 2023,
                 "period_end": "2023-12-31",
-                "value": 364.44,
+                "value": 10.73,
                 "unit": "%",
                 "source_urls": [
-                  "https://www.sec.gov/Archives/edgar/data/1662991/000166299124000052/0001662991-24-000052-index.htm"
+                  "https://www.sec.gov/Archives/edgar/data/1662991/000166299124000052/0001662991-24-000052-index.htm",
+                  "https://www.sec.gov/Archives/edgar/data/1662991/000166299123000009/0001662991-23-000009-index.htm"
                 ],
                 "as_of": "2023-12-31",
                 "as_of_kind": "period_end",
-                "state": "pass"
+                "state": "fail"
               },
               {
                 "fy": 2024,
                 "period_end": "2024-12-31",
-                "value": 159.22,
+                "value": 85.2,
                 "unit": "%",
                 "source_urls": [
                   "https://www.sec.gov/Archives/edgar/data/1662991/000166299125000041/0001662991-25-000041-index.htm",
@@ -13416,7 +13418,7 @@
               {
                 "fy": 2025,
                 "period_end": "2025-12-31",
-                "value": 157.93,
+                "value": 112.55,
                 "unit": "%",
                 "source_urls": [
                   "https://www.sec.gov/Archives/edgar/data/1662991/000166299126000016/0001662991-26-000016-index.htm",
@@ -13502,11 +13504,10 @@
               {
                 "fy": 2022,
                 "period_end": "2022-12-31",
-                "value": -237.77,
+                "value": -22.64,
                 "unit": "%",
                 "source_urls": [
-                  "https://www.sec.gov/Archives/edgar/data/1662991/000166299123000009/0001662991-23-000009-index.htm",
-                  "https://www.sec.gov/Archives/edgar/data/1662991/000166299124000052/0001662991-24-000052-index.htm"
+                  "https://www.sec.gov/Archives/edgar/data/1662991/000166299123000009/0001662991-23-000009-index.htm"
                 ],
                 "as_of": "2022-12-31",
                 "as_of_kind": "period_end"
@@ -13514,7 +13515,7 @@
               {
                 "fy": 2023,
                 "period_end": "2023-12-31",
-                "value": 36.62,
+                "value": 13.93,
                 "unit": "%",
                 "source_urls": [
                   "https://www.sec.gov/Archives/edgar/data/1662991/000166299124000052/0001662991-24-000052-index.htm"
@@ -13525,7 +13526,7 @@
               {
                 "fy": 2024,
                 "period_end": "2024-12-31",
-                "value": 59,
+                "value": 30.33,
                 "unit": "%",
                 "source_urls": [
                   "https://www.sec.gov/Archives/edgar/data/1662991/000166299125000041/0001662991-25-000041-index.htm"
@@ -13536,7 +13537,7 @@
               {
                 "fy": 2025,
                 "period_end": "2025-12-31",
-                "value": 74.95,
+                "value": 39.26,
                 "unit": "%",
                 "source_urls": [
                   "https://www.sec.gov/Archives/edgar/data/1662991/000166299126000016/0001662991-26-000016-index.htm"
@@ -13548,13 +13549,13 @@
             "branches": [
               {
                 "text": "Steady margin improvement",
-                "result": "fail",
-                "reason": "operating margin rose in every fiscal year of the 5-year window — not met"
+                "result": "pass",
+                "reason": "operating margin rose in every fiscal year of the 5-year window"
               },
               {
                 "text": "maintenance over economic cycles",
                 "result": "pass",
-                "reason": "operating margin FY2025 74.95% vs FY2021 -59.82%"
+                "reason": "operating margin FY2025 39.26% vs FY2021 -59.82%"
               }
             ],
             "source": {
@@ -15207,6 +15208,19 @@
             "as_of": "2025-12-31",
             "as_of_kind": "period_end"
           }
+        },
+        {
+          "ticker": "SEZL",
+          "rule_id": "1b-GRO-R40",
+          "reason": "The Rule of 40 score was 10.73 in FY2023, below 40, so it was not kept above 40 in each of the last three fiscal years.",
+          "source": {
+            "source_urls": [
+              "https://www.sec.gov/Archives/edgar/data/1662991/000166299124000052/0001662991-24-000052-index.htm",
+              "https://www.sec.gov/Archives/edgar/data/1662991/000166299123000009/0001662991-23-000009-index.htm"
+            ],
+            "as_of": "2023-12-31",
+            "as_of_kind": "period_end"
+          }
         }
       ],
       "survivors": [
@@ -15220,15 +15234,14 @@
         "PTCT",
         "AXSM",
         "ZTS",
-        "SEZL",
         "HOOD"
       ],
-      "count_out": 12
+      "count_out": 11
     },
     {
       "step": 2,
       "prompt": "2",
-      "count_in": 12,
+      "count_in": 11,
       "inputs": {
         "queries": [
           "unusual options activity November 2026 LLY ALNY EXEL NBIX UTHR ADMA TGTX BMRN INCY PTCT AXSM ZTS SEZL HOOD",
@@ -15587,38 +15600,6 @@
             "query": "Zoetis stock fall 2026 Librela sales decline guidance cut CEO downgrade"
           }
         },
-        "SEZL": {
-          "2-SENT-MENTIONS": {
-            "state": "data_missing",
-            "reason": "no monthly social-mention count for this stock was found; it is not in the AltIndex r/wallstreetbets most-mentioned list for 2026-12-03",
-            "source": {
-              "source_url": "https://altindex.com/wallstreetbets",
-              "as_of": "2026-12-03",
-              "as_of_kind": "published"
-            },
-            "query": "most mentioned stocks wallstreetbets Reddit November 2026 retail trading volume share"
-          },
-          "2-SENT-OPTIONS": {
-            "state": "pass",
-            "reason": "no evidence of failure found",
-            "query": "unusual options activity November 2026 LLY ALNY EXEL NBIX UTHR ADMA TGTX BMRN INCY PTCT AXSM ZTS SEZL HOOD"
-          },
-          "2-AH-RETAIL": {
-            "state": "data_missing",
-            "reason": "no source giving the retail share of trading volume was found",
-            "query": "most mentioned stocks wallstreetbets Reddit November 2026 retail trading volume share"
-          },
-          "2-AH-OPTIONS": {
-            "state": "pass",
-            "reason": "no evidence of failure found",
-            "query": "unusual options activity November 2026 LLY ALNY EXEL NBIX UTHR ADMA TGTX BMRN INCY PTCT AXSM ZTS SEZL HOOD"
-          },
-          "2-AH-DOWNGRADES": {
-            "state": "data_missing",
-            "reason": "no complete list of analyst rating changes for the last 6 months was found",
-            "query": "Sezzle stock meme retail traders short squeeze volatility 2026"
-          }
-        },
         "HOOD": {
           "2-SENT-MENTIONS": {
             "state": "data_missing",
@@ -15668,15 +15649,14 @@
         "PTCT",
         "AXSM",
         "ZTS",
-        "SEZL",
         "HOOD"
       ],
-      "count_out": 12
+      "count_out": 11
     },
     {
       "step": 3,
       "prompt": "3",
-      "count_in": 12,
+      "count_in": 11,
       "inputs": {
         "queries": [
           "Eli Lilly layoffs restructuring CEO change analyst downgrade 2026",
@@ -16033,38 +16013,6 @@
             "state": "pass",
             "reason": "no evidence of failure found",
             "query": "Zoetis stock fall 2026 Librela sales decline guidance cut CEO downgrade"
-          }
-        },
-        "SEZL": {
-          "3-STP-MARGIN": {
-            "state": "pass",
-            "reason": "no evidence of failure found",
-            "query": "Sezzle stock meme retail traders short squeeze volatility 2026"
-          },
-          "3-STP-COSTCUT": {
-            "state": "pass",
-            "reason": "no evidence of failure found",
-            "query": "Sezzle stock meme retail traders short squeeze volatility 2026"
-          },
-          "3-STP-ONETIME": {
-            "state": "pass",
-            "reason": "no evidence of failure found",
-            "query": "Sezzle stock meme retail traders short squeeze volatility 2026"
-          },
-          "3-STP-DISLOCATION": {
-            "state": "pass",
-            "reason": "no evidence of failure found",
-            "query": "Sezzle stock meme retail traders short squeeze volatility 2026"
-          },
-          "3-STP-MGMT": {
-            "state": "pass",
-            "reason": "no evidence of failure found",
-            "query": "Sezzle stock meme retail traders short squeeze volatility 2026"
-          },
-          "3-STP-CYCLICAL": {
-            "state": "pass",
-            "reason": "no evidence of failure found",
-            "query": "Sezzle stock meme retail traders short squeeze volatility 2026"
           }
         },
         "HOOD": {
@@ -16633,92 +16581,6 @@
           "mean": 6.889,
           "rank": 6
         },
-        "SEZL": {
-          "criteria": [
-            {
-              "name": "Narrative Authenticity",
-              "score": 7,
-              "sentence": "Q3 2026 sales rose 42.6% to 166.5 million USD, so the growth story is in reported numbers.",
-              "source": {
-                "source_url": "https://simplywall.st/stocks/us/diversified-financials/nasdaq-sezl/sezzle",
-                "as_of": "2026-10-30",
-                "as_of_kind": "published"
-              }
-            },
-            {
-              "name": "Management Credibility",
-              "score": 7,
-              "sentence": "Management raised full-year 2026 revenue growth guidance to about 42.5% from 35%.",
-              "source": {
-                "source_url": "https://simplywall.st/stocks/us/diversified-financials/nasdaq-sezl/sezzle",
-                "as_of": "2026-10-30",
-                "as_of_kind": "published"
-              }
-            },
-            {
-              "name": "Financial Quality",
-              "score": 8,
-              "sentence": "ROIC was above 100% in the latest fiscal year on EDGAR inputs and the company is profitable."
-            },
-            {
-              "name": "SEC Filing Consistency",
-              "score": 7,
-              "sentence": "The 10-K series shows revenue rising every year since FY2021."
-            },
-            {
-              "name": "Risk Transparency",
-              "score": 6,
-              "sentence": "The company serves a non-prime borrower base, which it discloses through loss-provision metrics.",
-              "source": {
-                "source_url": "https://tickeron.com/blogs/sezzle-sezl-shows-strong-growth-in-q3-2026-despite-market-swings-43333",
-                "as_of": "2026-11-24",
-                "as_of_kind": "published"
-              }
-            },
-            {
-              "name": "Business Model Durability",
-              "score": 6,
-              "sentence": "Subscriptions such as Sezzle Anywhere and Premium add recurring revenue to transaction fees.",
-              "source": {
-                "source_url": "https://tickeron.com/blogs/sezzle-sezl-shows-strong-growth-in-q3-2026-despite-market-swings-43333",
-                "as_of": "2026-11-24",
-                "as_of_kind": "published"
-              }
-            },
-            {
-              "name": "Management Excellence",
-              "score": 7,
-              "sentence": "Management rolled out Pay in 5, SezzleCash and Sezzle Send in 2026.",
-              "source": {
-                "source_url": "https://tickeron.com/blogs/sezzle-sezl-shows-strong-growth-in-q3-2026-despite-market-swings-43333",
-                "as_of": "2026-11-24",
-                "as_of_kind": "published"
-              }
-            },
-            {
-              "name": "Competitive Position",
-              "score": 6,
-              "sentence": "Sezzle competes with larger Affirm and PayPal and focuses on smaller merchants.",
-              "source": {
-                "source_url": "https://tickeron.com/blogs/sezzle-sezl-shows-strong-growth-in-q3-2026-despite-market-swings-43333",
-                "as_of": "2026-11-24",
-                "as_of_kind": "published"
-              }
-            },
-            {
-              "name": "Growth Sustainability",
-              "score": 7,
-              "sentence": "Credit quality across non-prime borrowers is the main limit on sustaining this pace.",
-              "source": {
-                "source_url": "https://tickeron.com/blogs/sezzle-sezl-shows-strong-growth-in-q3-2026-despite-market-swings-43333",
-                "as_of": "2026-11-24",
-                "as_of_kind": "published"
-              }
-            }
-          ],
-          "mean": 6.778,
-          "rank": 7
-        },
         "HOOD": {
           "criteria": [
             {
@@ -16803,7 +16665,7 @@
             }
           ],
           "mean": 6.778,
-          "rank": 8
+          "rank": 7
         },
         "PTCT": {
           "criteria": [
@@ -16894,7 +16756,7 @@
             }
           ],
           "mean": 6.778,
-          "rank": 9
+          "rank": 8
         },
         "BMRN": {
           "criteria": [
@@ -16985,7 +16847,7 @@
             }
           ],
           "mean": 6.556,
-          "rank": 10
+          "rank": 9
         },
         "ZTS": {
           "criteria": [
@@ -17071,7 +16933,7 @@
             }
           ],
           "mean": 6.333,
-          "rank": 11
+          "rank": 10
         },
         "ADMA": {
           "criteria": [
@@ -17162,7 +17024,7 @@
             }
           ],
           "mean": 5.444,
-          "rank": 12
+          "rank": 11
         }
       },
       "tie_break": "mean descending, then Financial Quality descending, then ticker A to Z",
@@ -17173,20 +17035,19 @@
         "INCY",
         "ALNY",
         "AXSM",
-        "SEZL",
         "HOOD",
         "PTCT",
         "BMRN",
         "ZTS",
         "ADMA"
       ],
-      "count_out": 12
+      "count_out": 11
     },
     {
       "step": 4,
       "prompt": "4",
-      "count_in": 12,
-      "count_out": 12,
+      "count_in": 11,
+      "count_out": 11,
       "inputs": "pick-page content: thesis, price, ratios, five 10-K years, risks, catalysts",
       "rule_states": {},
       "cuts": [],
@@ -17197,7 +17058,6 @@
         "INCY",
         "ALNY",
         "AXSM",
-        "SEZL",
         "HOOD",
         "PTCT",
         "BMRN",
@@ -29019,1977 +28879,9 @@
       ]
     },
     {
-      "ticker": "SEZL",
-      "name": "Sezzle Inc.",
-      "rank": 7,
-      "category": "Growth",
-      "scores": {
-        "criteria": [
-          {
-            "name": "Narrative Authenticity",
-            "score": 7,
-            "sentence": "Q3 2026 sales rose 42.6% to 166.5 million USD, so the growth story is in reported numbers.",
-            "source": {
-              "source_url": "https://simplywall.st/stocks/us/diversified-financials/nasdaq-sezl/sezzle",
-              "as_of": "2026-10-30",
-              "as_of_kind": "published"
-            }
-          },
-          {
-            "name": "Management Credibility",
-            "score": 7,
-            "sentence": "Management raised full-year 2026 revenue growth guidance to about 42.5% from 35%.",
-            "source": {
-              "source_url": "https://simplywall.st/stocks/us/diversified-financials/nasdaq-sezl/sezzle",
-              "as_of": "2026-10-30",
-              "as_of_kind": "published"
-            }
-          },
-          {
-            "name": "Financial Quality",
-            "score": 8,
-            "sentence": "ROIC was above 100% in the latest fiscal year on EDGAR inputs and the company is profitable."
-          },
-          {
-            "name": "SEC Filing Consistency",
-            "score": 7,
-            "sentence": "The 10-K series shows revenue rising every year since FY2021."
-          },
-          {
-            "name": "Risk Transparency",
-            "score": 6,
-            "sentence": "The company serves a non-prime borrower base, which it discloses through loss-provision metrics.",
-            "source": {
-              "source_url": "https://tickeron.com/blogs/sezzle-sezl-shows-strong-growth-in-q3-2026-despite-market-swings-43333",
-              "as_of": "2026-11-24",
-              "as_of_kind": "published"
-            }
-          },
-          {
-            "name": "Business Model Durability",
-            "score": 6,
-            "sentence": "Subscriptions such as Sezzle Anywhere and Premium add recurring revenue to transaction fees.",
-            "source": {
-              "source_url": "https://tickeron.com/blogs/sezzle-sezl-shows-strong-growth-in-q3-2026-despite-market-swings-43333",
-              "as_of": "2026-11-24",
-              "as_of_kind": "published"
-            }
-          },
-          {
-            "name": "Management Excellence",
-            "score": 7,
-            "sentence": "Management rolled out Pay in 5, SezzleCash and Sezzle Send in 2026.",
-            "source": {
-              "source_url": "https://tickeron.com/blogs/sezzle-sezl-shows-strong-growth-in-q3-2026-despite-market-swings-43333",
-              "as_of": "2026-11-24",
-              "as_of_kind": "published"
-            }
-          },
-          {
-            "name": "Competitive Position",
-            "score": 6,
-            "sentence": "Sezzle competes with larger Affirm and PayPal and focuses on smaller merchants.",
-            "source": {
-              "source_url": "https://tickeron.com/blogs/sezzle-sezl-shows-strong-growth-in-q3-2026-despite-market-swings-43333",
-              "as_of": "2026-11-24",
-              "as_of_kind": "published"
-            }
-          },
-          {
-            "name": "Growth Sustainability",
-            "score": 7,
-            "sentence": "Credit quality across non-prime borrowers is the main limit on sustaining this pace.",
-            "source": {
-              "source_url": "https://tickeron.com/blogs/sezzle-sezl-shows-strong-growth-in-q3-2026-despite-market-swings-43333",
-              "as_of": "2026-11-24",
-              "as_of_kind": "published"
-            }
-          }
-        ],
-        "mean": 6.778,
-        "rank": 7
-      },
-      "thesis": {
-        "text": "Sezzle grew Q3 2026 sales 42.6% to 166.5 million USD and raised full-year growth guidance to about 42.5%. Subscriptions such as Sezzle Anywhere and Premium add recurring revenue to buy-now-pay-later fees.",
-        "sources": [
-          {
-            "source_url": "https://simplywall.st/stocks/us/diversified-financials/nasdaq-sezl/sezzle",
-            "as_of": "2026-10-30",
-            "as_of_kind": "published"
-          },
-          {
-            "source_url": "https://tickeron.com/blogs/sezzle-sezl-shows-strong-growth-in-q3-2026-despite-market-swings-43333",
-            "as_of": "2026-11-24",
-            "as_of_kind": "published"
-          }
-        ]
-      },
-      "price": {
-        "unit": "USD/share",
-        "source": "price page",
-        "values_seen": [
-          150.87,
-          150.87
-        ],
-        "source_urls": [
-          "https://www.google.com/finance/quote/SEZL:NASDAQ?hl=en",
-          "https://www.statmuse.com/money/ask/sezl-closing-price-december-4-2026"
-        ],
-        "as_of": "2026-12-04",
-        "as_of_kind": "quote_date",
-        "value": 150.87,
-        "state": "ok",
-        "diff_pct": 0
-      },
-      "market_cap": {
-        "value": 5096901859.74,
-        "unit": "USD",
-        "state": "ok",
-        "source": "derived",
-        "name": "Market cap",
-        "formula": "price × shares outstanding",
-        "inputs": {
-          "price": {
-            "unit": "USD/share",
-            "source": "price page",
-            "values_seen": [
-              150.87,
-              150.87
-            ],
-            "source_urls": [
-              "https://www.google.com/finance/quote/SEZL:NASDAQ?hl=en",
-              "https://www.statmuse.com/money/ask/sezl-closing-price-december-4-2026"
-            ],
-            "as_of": "2026-12-04",
-            "as_of_kind": "quote_date",
-            "value": 150.87,
-            "state": "ok",
-            "diff_pct": 0
-          },
-          "shares": {
-            "value": 33783402,
-            "unit": "shares",
-            "state": "ok",
-            "source": "EDGAR",
-            "concept": "dei:EntityCommonStockSharesOutstanding",
-            "form": "10-Q",
-            "filed": "2026-11-05",
-            "period_start": null,
-            "period_end": "2026-11-02",
-            "fy": 2026,
-            "source_url": "https://www.sec.gov/Archives/edgar/data/1662991/000166299126000171/0001662991-26-000171-index.htm",
-            "facts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001662991.json",
-            "as_of": "2026-11-02",
-            "as_of_kind": "period_end"
-          }
-        },
-        "source_urls": [
-          "https://www.google.com/finance/quote/SEZL:NASDAQ?hl=en",
-          "https://www.statmuse.com/money/ask/sezl-closing-price-december-4-2026",
-          "https://www.sec.gov/Archives/edgar/data/1662991/000166299126000171/0001662991-26-000171-index.htm"
-        ],
-        "as_of": "2026-12-04",
-        "as_of_kind": "quote_date"
-      },
-      "range_52w": {
-        "low": {
-          "value": 55,
-          "unit": "USD/share",
-          "state": "ok",
-          "source": "price page",
-          "source_url": "https://www.google.com/finance/quote/SEZL:NASDAQ?hl=en",
-          "as_of": "2026-12-04",
-          "as_of_kind": "quote_date",
-          "note": "single quote page"
-        },
-        "high": {
-          "value": 195.71,
-          "unit": "USD/share",
-          "state": "ok",
-          "source": "price page",
-          "source_url": "https://www.google.com/finance/quote/SEZL:NASDAQ?hl=en",
-          "as_of": "2026-12-04",
-          "as_of_kind": "quote_date",
-          "note": "single quote page"
-        }
-      },
-      "beta": {
-        "value": 5.59,
-        "unit": "x",
-        "state": "ok",
-        "source": "price page",
-        "source_url": "https://www.google.com/finance/quote/SEZL:NASDAQ?hl=en",
-        "as_of": "2026-12-04",
-        "as_of_kind": "quote_date",
-        "note": "single quote page"
-      },
-      "ratios": {
-        "pe": {
-          "value": 29.06936416184971,
-          "unit": "x",
-          "state": "ok",
-          "source": "derived",
-          "name": "P/E",
-          "formula": "price ÷ TTM diluted EPS",
-          "inputs": {
-            "price": {
-              "unit": "USD/share",
-              "source": "price page",
-              "values_seen": [
-                150.87,
-                150.87
-              ],
-              "source_urls": [
-                "https://www.google.com/finance/quote/SEZL:NASDAQ?hl=en",
-                "https://www.statmuse.com/money/ask/sezl-closing-price-december-4-2026"
-              ],
-              "as_of": "2026-12-04",
-              "as_of_kind": "quote_date",
-              "value": 150.87,
-              "state": "ok",
-              "diff_pct": 0
-            },
-            "ttm_eps": {
-              "value": 5.19,
-              "unit": "USD/shares",
-              "state": "ok",
-              "source": "derived",
-              "name": "TTM diluted EPS",
-              "formula": "sum of the last four quarters",
-              "inputs": {
-                "2025-12-31": {
-                  "value": 1.17,
-                  "unit": "USD/shares",
-                  "state": "ok",
-                  "source": "EDGAR",
-                  "concept": "us-gaap:EarningsPerShareDiluted",
-                  "form": "10-K",
-                  "filed": "2026-02-26",
-                  "period_start": "2025-09-30",
-                  "period_end": "2025-12-31",
-                  "fy": 2025,
-                  "source_url": "https://www.sec.gov/Archives/edgar/data/1662991/000166299126000016/0001662991-26-000016-index.htm",
-                  "facts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001662991.json",
-                  "as_of": "2025-12-31",
-                  "as_of_kind": "period_end",
-                  "derived_from_ytd": true,
-                  "formula": "us-gaap:EarningsPerShareDiluted 10-K YTD to 2025-12-31 (3.72) − YTD to 2025-09-30 (2.55)",
-                  "source_urls": [
-                    "https://www.sec.gov/Archives/edgar/data/1662991/000166299126000016/0001662991-26-000016-index.htm",
-                    "https://www.sec.gov/Archives/edgar/data/1662991/000166299125000257/0001662991-25-000257-index.htm"
-                  ]
-                },
-                "2026-03-31": {
-                  "value": 1.47,
-                  "unit": "USD/shares",
-                  "state": "ok",
-                  "source": "EDGAR",
-                  "concept": "us-gaap:EarningsPerShareDiluted",
-                  "form": "10-Q",
-                  "filed": "2026-05-07",
-                  "period_start": "2026-01-01",
-                  "period_end": "2026-03-31",
-                  "fy": 2026,
-                  "source_url": "https://www.sec.gov/Archives/edgar/data/1662991/000166299126000065/0001662991-26-000065-index.htm",
-                  "facts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001662991.json",
-                  "as_of": "2026-03-31",
-                  "as_of_kind": "period_end"
-                },
-                "2026-06-30": {
-                  "value": 1.17,
-                  "unit": "USD/shares",
-                  "state": "ok",
-                  "source": "EDGAR",
-                  "concept": "us-gaap:EarningsPerShareDiluted",
-                  "form": "10-Q",
-                  "filed": "2026-08-07",
-                  "period_start": "2026-04-01",
-                  "period_end": "2026-06-30",
-                  "fy": 2026,
-                  "source_url": "https://www.sec.gov/Archives/edgar/data/1662991/000166299126000126/0001662991-26-000126-index.htm",
-                  "facts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001662991.json",
-                  "as_of": "2026-06-30",
-                  "as_of_kind": "period_end"
-                },
-                "2026-09-30": {
-                  "value": 1.38,
-                  "unit": "USD/shares",
-                  "state": "ok",
-                  "source": "EDGAR",
-                  "concept": "us-gaap:EarningsPerShareDiluted",
-                  "form": "10-Q",
-                  "filed": "2026-11-05",
-                  "period_start": "2026-07-01",
-                  "period_end": "2026-09-30",
-                  "fy": 2026,
-                  "source_url": "https://www.sec.gov/Archives/edgar/data/1662991/000166299126000171/0001662991-26-000171-index.htm",
-                  "facts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001662991.json",
-                  "as_of": "2026-09-30",
-                  "as_of_kind": "period_end"
-                }
-              },
-              "source_urls": [
-                "https://www.sec.gov/Archives/edgar/data/1662991/000166299126000016/0001662991-26-000016-index.htm",
-                "https://www.sec.gov/Archives/edgar/data/1662991/000166299125000257/0001662991-25-000257-index.htm",
-                "https://www.sec.gov/Archives/edgar/data/1662991/000166299126000065/0001662991-26-000065-index.htm",
-                "https://www.sec.gov/Archives/edgar/data/1662991/000166299126000126/0001662991-26-000126-index.htm",
-                "https://www.sec.gov/Archives/edgar/data/1662991/000166299126000171/0001662991-26-000171-index.htm"
-              ],
-              "as_of": "2026-09-30",
-              "as_of_kind": "period_end"
-            }
-          },
-          "source_urls": [
-            "https://www.google.com/finance/quote/SEZL:NASDAQ?hl=en",
-            "https://www.statmuse.com/money/ask/sezl-closing-price-december-4-2026",
-            "https://www.sec.gov/Archives/edgar/data/1662991/000166299126000016/0001662991-26-000016-index.htm",
-            "https://www.sec.gov/Archives/edgar/data/1662991/000166299125000257/0001662991-25-000257-index.htm",
-            "https://www.sec.gov/Archives/edgar/data/1662991/000166299126000065/0001662991-26-000065-index.htm",
-            "https://www.sec.gov/Archives/edgar/data/1662991/000166299126000126/0001662991-26-000126-index.htm",
-            "https://www.sec.gov/Archives/edgar/data/1662991/000166299126000171/0001662991-26-000171-index.htm"
-          ],
-          "as_of": "2026-12-04",
-          "as_of_kind": "quote_date"
-        },
-        "pb": {
-          "value": 18.355373866010755,
-          "unit": "x",
-          "state": "ok",
-          "source": "derived",
-          "name": "P/B",
-          "formula": "price ÷ (stockholders equity ÷ shares outstanding)",
-          "inputs": {
-            "price": {
-              "unit": "USD/share",
-              "source": "price page",
-              "values_seen": [
-                150.87,
-                150.87
-              ],
-              "source_urls": [
-                "https://www.google.com/finance/quote/SEZL:NASDAQ?hl=en",
-                "https://www.statmuse.com/money/ask/sezl-closing-price-december-4-2026"
-              ],
-              "as_of": "2026-12-04",
-              "as_of_kind": "quote_date",
-              "value": 150.87,
-              "state": "ok",
-              "diff_pct": 0
-            },
-            "equity": {
-              "value": 277679000,
-              "unit": "USD",
-              "state": "ok",
-              "source": "EDGAR",
-              "concept": "us-gaap:StockholdersEquity",
-              "form": "10-Q",
-              "filed": "2026-11-05",
-              "period_start": null,
-              "period_end": "2026-09-30",
-              "fy": 2026,
-              "source_url": "https://www.sec.gov/Archives/edgar/data/1662991/000166299126000171/0001662991-26-000171-index.htm",
-              "facts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001662991.json",
-              "as_of": "2026-09-30",
-              "as_of_kind": "period_end"
-            },
-            "shares": {
-              "value": 33783402,
-              "unit": "shares",
-              "state": "ok",
-              "source": "EDGAR",
-              "concept": "dei:EntityCommonStockSharesOutstanding",
-              "form": "10-Q",
-              "filed": "2026-11-05",
-              "period_start": null,
-              "period_end": "2026-11-02",
-              "fy": 2026,
-              "source_url": "https://www.sec.gov/Archives/edgar/data/1662991/000166299126000171/0001662991-26-000171-index.htm",
-              "facts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001662991.json",
-              "as_of": "2026-11-02",
-              "as_of_kind": "period_end"
-            }
-          },
-          "source_urls": [
-            "https://www.google.com/finance/quote/SEZL:NASDAQ?hl=en",
-            "https://www.statmuse.com/money/ask/sezl-closing-price-december-4-2026",
-            "https://www.sec.gov/Archives/edgar/data/1662991/000166299126000171/0001662991-26-000171-index.htm"
-          ],
-          "as_of": "2026-12-04",
-          "as_of_kind": "quote_date"
-        },
-        "peg": {
-          "value": null,
-          "state": "data_missing",
-          "source": "derived",
-          "name": "PEG",
-          "reason": "P/E or EPS CAGR missing",
-          "inputs": {
-            "pe": {
-              "value": 29.06936416184971,
-              "unit": "x",
-              "state": "ok",
-              "source": "derived",
-              "name": "P/E",
-              "formula": "price ÷ TTM diluted EPS",
-              "inputs": {
-                "price": {
-                  "unit": "USD/share",
-                  "source": "price page",
-                  "values_seen": [
-                    150.87,
-                    150.87
-                  ],
-                  "source_urls": [
-                    "https://www.google.com/finance/quote/SEZL:NASDAQ?hl=en",
-                    "https://www.statmuse.com/money/ask/sezl-closing-price-december-4-2026"
-                  ],
-                  "as_of": "2026-12-04",
-                  "as_of_kind": "quote_date",
-                  "value": 150.87,
-                  "state": "ok",
-                  "diff_pct": 0
-                },
-                "ttm_eps": {
-                  "value": 5.19,
-                  "unit": "USD/shares",
-                  "state": "ok",
-                  "source": "derived",
-                  "name": "TTM diluted EPS",
-                  "formula": "sum of the last four quarters",
-                  "inputs": {
-                    "2025-12-31": {
-                      "value": 1.17,
-                      "unit": "USD/shares",
-                      "state": "ok",
-                      "source": "EDGAR",
-                      "concept": "us-gaap:EarningsPerShareDiluted",
-                      "form": "10-K",
-                      "filed": "2026-02-26",
-                      "period_start": "2025-09-30",
-                      "period_end": "2025-12-31",
-                      "fy": 2025,
-                      "source_url": "https://www.sec.gov/Archives/edgar/data/1662991/000166299126000016/0001662991-26-000016-index.htm",
-                      "facts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001662991.json",
-                      "as_of": "2025-12-31",
-                      "as_of_kind": "period_end",
-                      "derived_from_ytd": true,
-                      "formula": "us-gaap:EarningsPerShareDiluted 10-K YTD to 2025-12-31 (3.72) − YTD to 2025-09-30 (2.55)",
-                      "source_urls": [
-                        "https://www.sec.gov/Archives/edgar/data/1662991/000166299126000016/0001662991-26-000016-index.htm",
-                        "https://www.sec.gov/Archives/edgar/data/1662991/000166299125000257/0001662991-25-000257-index.htm"
-                      ]
-                    },
-                    "2026-03-31": {
-                      "value": 1.47,
-                      "unit": "USD/shares",
-                      "state": "ok",
-                      "source": "EDGAR",
-                      "concept": "us-gaap:EarningsPerShareDiluted",
-                      "form": "10-Q",
-                      "filed": "2026-05-07",
-                      "period_start": "2026-01-01",
-                      "period_end": "2026-03-31",
-                      "fy": 2026,
-                      "source_url": "https://www.sec.gov/Archives/edgar/data/1662991/000166299126000065/0001662991-26-000065-index.htm",
-                      "facts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001662991.json",
-                      "as_of": "2026-03-31",
-                      "as_of_kind": "period_end"
-                    },
-                    "2026-06-30": {
-                      "value": 1.17,
-                      "unit": "USD/shares",
-                      "state": "ok",
-                      "source": "EDGAR",
-                      "concept": "us-gaap:EarningsPerShareDiluted",
-                      "form": "10-Q",
-                      "filed": "2026-08-07",
-                      "period_start": "2026-04-01",
-                      "period_end": "2026-06-30",
-                      "fy": 2026,
-                      "source_url": "https://www.sec.gov/Archives/edgar/data/1662991/000166299126000126/0001662991-26-000126-index.htm",
-                      "facts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001662991.json",
-                      "as_of": "2026-06-30",
-                      "as_of_kind": "period_end"
-                    },
-                    "2026-09-30": {
-                      "value": 1.38,
-                      "unit": "USD/shares",
-                      "state": "ok",
-                      "source": "EDGAR",
-                      "concept": "us-gaap:EarningsPerShareDiluted",
-                      "form": "10-Q",
-                      "filed": "2026-11-05",
-                      "period_start": "2026-07-01",
-                      "period_end": "2026-09-30",
-                      "fy": 2026,
-                      "source_url": "https://www.sec.gov/Archives/edgar/data/1662991/000166299126000171/0001662991-26-000171-index.htm",
-                      "facts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001662991.json",
-                      "as_of": "2026-09-30",
-                      "as_of_kind": "period_end"
-                    }
-                  },
-                  "source_urls": [
-                    "https://www.sec.gov/Archives/edgar/data/1662991/000166299126000016/0001662991-26-000016-index.htm",
-                    "https://www.sec.gov/Archives/edgar/data/1662991/000166299125000257/0001662991-25-000257-index.htm",
-                    "https://www.sec.gov/Archives/edgar/data/1662991/000166299126000065/0001662991-26-000065-index.htm",
-                    "https://www.sec.gov/Archives/edgar/data/1662991/000166299126000126/0001662991-26-000126-index.htm",
-                    "https://www.sec.gov/Archives/edgar/data/1662991/000166299126000171/0001662991-26-000171-index.htm"
-                  ],
-                  "as_of": "2026-09-30",
-                  "as_of_kind": "period_end"
-                }
-              },
-              "source_urls": [
-                "https://www.google.com/finance/quote/SEZL:NASDAQ?hl=en",
-                "https://www.statmuse.com/money/ask/sezl-closing-price-december-4-2026",
-                "https://www.sec.gov/Archives/edgar/data/1662991/000166299126000016/0001662991-26-000016-index.htm",
-                "https://www.sec.gov/Archives/edgar/data/1662991/000166299125000257/0001662991-25-000257-index.htm",
-                "https://www.sec.gov/Archives/edgar/data/1662991/000166299126000065/0001662991-26-000065-index.htm",
-                "https://www.sec.gov/Archives/edgar/data/1662991/000166299126000126/0001662991-26-000126-index.htm",
-                "https://www.sec.gov/Archives/edgar/data/1662991/000166299126000171/0001662991-26-000171-index.htm"
-              ],
-              "as_of": "2026-12-04",
-              "as_of_kind": "quote_date"
-            },
-            "eps_cagr_3y": {
-              "value": null,
-              "state": "data_missing",
-              "source": "derived",
-              "name": "EPS 3-year CAGR",
-              "reason": "EPS not positive at both ends of the window",
-              "inputs": {
-                "first": {
-                  "value": -0.18,
-                  "unit": "USD/shares",
-                  "state": "ok",
-                  "source": "EDGAR",
-                  "concept": "us-gaap:EarningsPerShareDiluted",
-                  "form": "10-K",
-                  "filed": "2023-02-28",
-                  "period_start": "2022-01-01",
-                  "period_end": "2022-12-31",
-                  "fy": 2022,
-                  "source_url": "https://www.sec.gov/Archives/edgar/data/1662991/000166299123000009/0001662991-23-000009-index.htm",
-                  "facts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001662991.json",
-                  "as_of": "2022-12-31",
-                  "as_of_kind": "period_end"
-                },
-                "last": {
-                  "value": 3.72,
-                  "unit": "USD/shares",
-                  "state": "ok",
-                  "source": "EDGAR",
-                  "concept": "us-gaap:EarningsPerShareDiluted",
-                  "form": "10-K",
-                  "filed": "2026-02-26",
-                  "period_start": "2025-01-01",
-                  "period_end": "2025-12-31",
-                  "fy": 2025,
-                  "source_url": "https://www.sec.gov/Archives/edgar/data/1662991/000166299126000016/0001662991-26-000016-index.htm",
-                  "facts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001662991.json",
-                  "as_of": "2025-12-31",
-                  "as_of_kind": "period_end"
-                }
-              }
-            }
-          }
-        },
-        "roic": {
-          "fy": 2025,
-          "period_end": "2025-12-31",
-          "value": 136.6233591376691,
-          "unit": "%",
-          "state": "ok",
-          "source": "derived",
-          "name": "ROIC",
-          "formula": "operating income × (1 − tax rate) ÷ (total debt + equity − cash) × 100",
-          "inputs": {
-            "operating_income": {
-              "value": 176789000,
-              "unit": "USD",
-              "state": "ok",
-              "source": "EDGAR",
-              "concept": "us-gaap:OperatingIncomeLoss",
-              "form": "10-K",
-              "filed": "2026-02-26",
-              "period_start": "2025-01-01",
-              "period_end": "2025-12-31",
-              "fy": 2025,
-              "source_url": "https://www.sec.gov/Archives/edgar/data/1662991/000166299126000016/0001662991-26-000016-index.htm",
-              "facts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001662991.json",
-              "as_of": "2025-12-31",
-              "as_of_kind": "period_end"
-            },
-            "pretax_income": {
-              "value": 162891000,
-              "unit": "USD",
-              "state": "ok",
-              "source": "EDGAR",
-              "concept": "us-gaap:IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
-              "form": "10-K",
-              "filed": "2026-02-26",
-              "period_start": "2025-01-01",
-              "period_end": "2025-12-31",
-              "fy": 2025,
-              "source_url": "https://www.sec.gov/Archives/edgar/data/1662991/000166299126000016/0001662991-26-000016-index.htm",
-              "facts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001662991.json",
-              "as_of": "2025-12-31",
-              "as_of_kind": "period_end"
-            },
-            "income_tax": {
-              "value": 29761000,
-              "unit": "USD",
-              "state": "ok",
-              "source": "EDGAR",
-              "concept": "us-gaap:IncomeTaxExpenseBenefit",
-              "form": "10-K",
-              "filed": "2026-02-26",
-              "period_start": "2025-01-01",
-              "period_end": "2025-12-31",
-              "fy": 2025,
-              "source_url": "https://www.sec.gov/Archives/edgar/data/1662991/000166299126000016/0001662991-26-000016-index.htm",
-              "facts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001662991.json",
-              "as_of": "2025-12-31",
-              "as_of_kind": "period_end"
-            },
-            "total_debt": {
-              "value": 0,
-              "unit": "USD",
-              "state": "ok",
-              "source": "EDGAR",
-              "period_end": "2025-12-31",
-              "as_of": "2025-12-31",
-              "as_of_kind": "period_end",
-              "source_url": "https://www.sec.gov/Archives/edgar/data/1662991/000166299126000016/0001662991-26-000016-index.htm",
-              "inputs": {},
-              "note": "no debt concepts reported at this period end; treated as zero debt; cited filing is the 10-K for 2025-12-31"
-            },
-            "equity": {
-              "value": 169811000,
-              "unit": "USD",
-              "state": "ok",
-              "source": "EDGAR",
-              "concept": "us-gaap:StockholdersEquity",
-              "form": "10-K",
-              "filed": "2026-02-26",
-              "period_start": null,
-              "period_end": "2025-12-31",
-              "fy": 2025,
-              "source_url": "https://www.sec.gov/Archives/edgar/data/1662991/000166299126000016/0001662991-26-000016-index.htm",
-              "facts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001662991.json",
-              "as_of": "2025-12-31",
-              "as_of_kind": "period_end"
-            },
-            "cash": {
-              "value": 64054000,
-              "unit": "USD",
-              "state": "ok",
-              "source": "EDGAR",
-              "concept": "us-gaap:CashAndCashEquivalentsAtCarryingValue",
-              "form": "10-K",
-              "filed": "2026-02-26",
-              "period_start": null,
-              "period_end": "2025-12-31",
-              "fy": 2025,
-              "source_url": "https://www.sec.gov/Archives/edgar/data/1662991/000166299126000016/0001662991-26-000016-index.htm",
-              "facts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001662991.json",
-              "as_of": "2025-12-31",
-              "as_of_kind": "period_end"
-            }
-          },
-          "source_urls": [
-            "https://www.sec.gov/Archives/edgar/data/1662991/000166299126000016/0001662991-26-000016-index.htm"
-          ],
-          "as_of": "2025-12-31",
-          "as_of_kind": "period_end",
-          "parts": {
-            "tax_rate": 0.18270499904844345,
-            "invested_capital": 105757000
-          }
-        },
-        "net_debt_ebitda": {
-          "value": -0.2858493526393649,
-          "unit": "x",
-          "state": "ok",
-          "source": "derived",
-          "name": "Net debt/EBITDA",
-          "formula": "(total debt − cash) ÷ EBITDA (operating income + D&A)",
-          "inputs": {
-            "total_debt": {
-              "value": 0,
-              "unit": "USD",
-              "state": "ok",
-              "source": "EDGAR",
-              "period_end": "2026-09-30",
-              "as_of": "2026-09-30",
-              "as_of_kind": "period_end",
-              "source_url": "https://www.sec.gov/Archives/edgar/data/1662991/000166299126000171/0001662991-26-000171-index.htm",
-              "inputs": {},
-              "note": "no debt concepts reported at this period end; treated as zero debt; cited filing is the 10-Q for 2026-09-30"
-            },
-            "cash": {
-              "value": 70142000,
-              "unit": "USD",
-              "state": "ok",
-              "source": "EDGAR",
-              "concept": "us-gaap:CashAndCashEquivalentsAtCarryingValue",
-              "form": "10-Q",
-              "filed": "2026-11-05",
-              "period_start": null,
-              "period_end": "2026-09-30",
-              "fy": 2026,
-              "source_url": "https://www.sec.gov/Archives/edgar/data/1662991/000166299126000171/0001662991-26-000171-index.htm",
-              "facts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001662991.json",
-              "as_of": "2026-09-30",
-              "as_of_kind": "period_end"
-            },
-            "ttm_operating_income": {
-              "value": 243495000,
-              "unit": "USD",
-              "state": "ok",
-              "source": "derived",
-              "name": "TTM operating income",
-              "formula": "sum of the last four quarters",
-              "inputs": {
-                "2025-12-31": {
-                  "value": 55247000,
-                  "unit": "USD",
-                  "state": "ok",
-                  "source": "EDGAR",
-                  "concept": "us-gaap:OperatingIncomeLoss",
-                  "form": "10-K",
-                  "filed": "2026-02-26",
-                  "period_start": "2025-09-30",
-                  "period_end": "2025-12-31",
-                  "fy": 2025,
-                  "source_url": "https://www.sec.gov/Archives/edgar/data/1662991/000166299126000016/0001662991-26-000016-index.htm",
-                  "facts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001662991.json",
-                  "as_of": "2025-12-31",
-                  "as_of_kind": "period_end",
-                  "derived_from_ytd": true,
-                  "formula": "us-gaap:OperatingIncomeLoss 10-K YTD to 2025-12-31 (176789000) − YTD to 2025-09-30 (121542000)",
-                  "source_urls": [
-                    "https://www.sec.gov/Archives/edgar/data/1662991/000166299126000016/0001662991-26-000016-index.htm",
-                    "https://www.sec.gov/Archives/edgar/data/1662991/000166299125000257/0001662991-25-000257-index.htm"
-                  ]
-                },
-                "2026-03-31": {
-                  "value": 69036000,
-                  "unit": "USD",
-                  "state": "ok",
-                  "source": "EDGAR",
-                  "concept": "us-gaap:OperatingIncomeLoss",
-                  "form": "10-Q",
-                  "filed": "2026-05-07",
-                  "period_start": "2026-01-01",
-                  "period_end": "2026-03-31",
-                  "fy": 2026,
-                  "source_url": "https://www.sec.gov/Archives/edgar/data/1662991/000166299126000065/0001662991-26-000065-index.htm",
-                  "facts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001662991.json",
-                  "as_of": "2026-03-31",
-                  "as_of_kind": "period_end"
-                },
-                "2026-06-30": {
-                  "value": 54961000,
-                  "unit": "USD",
-                  "state": "ok",
-                  "source": "EDGAR",
-                  "concept": "us-gaap:OperatingIncomeLoss",
-                  "form": "10-Q",
-                  "filed": "2026-08-07",
-                  "period_start": "2026-04-01",
-                  "period_end": "2026-06-30",
-                  "fy": 2026,
-                  "source_url": "https://www.sec.gov/Archives/edgar/data/1662991/000166299126000126/0001662991-26-000126-index.htm",
-                  "facts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001662991.json",
-                  "as_of": "2026-06-30",
-                  "as_of_kind": "period_end"
-                },
-                "2026-09-30": {
-                  "value": 64251000,
-                  "unit": "USD",
-                  "state": "ok",
-                  "source": "EDGAR",
-                  "concept": "us-gaap:OperatingIncomeLoss",
-                  "form": "10-Q",
-                  "filed": "2026-11-05",
-                  "period_start": "2026-07-01",
-                  "period_end": "2026-09-30",
-                  "fy": 2026,
-                  "source_url": "https://www.sec.gov/Archives/edgar/data/1662991/000166299126000171/0001662991-26-000171-index.htm",
-                  "facts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001662991.json",
-                  "as_of": "2026-09-30",
-                  "as_of_kind": "period_end"
-                }
-              },
-              "source_urls": [
-                "https://www.sec.gov/Archives/edgar/data/1662991/000166299126000016/0001662991-26-000016-index.htm",
-                "https://www.sec.gov/Archives/edgar/data/1662991/000166299125000257/0001662991-25-000257-index.htm",
-                "https://www.sec.gov/Archives/edgar/data/1662991/000166299126000065/0001662991-26-000065-index.htm",
-                "https://www.sec.gov/Archives/edgar/data/1662991/000166299126000126/0001662991-26-000126-index.htm",
-                "https://www.sec.gov/Archives/edgar/data/1662991/000166299126000171/0001662991-26-000171-index.htm"
-              ],
-              "as_of": "2026-09-30",
-              "as_of_kind": "period_end"
-            },
-            "ttm_dna": {
-              "value": 1886000,
-              "unit": "USD",
-              "state": "ok",
-              "source": "derived",
-              "name": "TTM D&A",
-              "formula": "sum of the last four quarters",
-              "inputs": {
-                "2025-12-31": {
-                  "value": 389000,
-                  "unit": "USD",
-                  "state": "ok",
-                  "source": "EDGAR",
-                  "concept": "us-gaap:DepreciationDepletionAndAmortization",
-                  "form": "10-K",
-                  "filed": "2026-02-26",
-                  "period_start": "2025-09-30",
-                  "period_end": "2025-12-31",
-                  "fy": 2025,
-                  "source_url": "https://www.sec.gov/Archives/edgar/data/1662991/000166299126000016/0001662991-26-000016-index.htm",
-                  "facts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001662991.json",
-                  "as_of": "2025-12-31",
-                  "as_of_kind": "period_end",
-                  "derived_from_ytd": true,
-                  "formula": "us-gaap:DepreciationDepletionAndAmortization 10-K YTD to 2025-12-31 (1356000) − YTD to 2025-09-30 (967000)",
-                  "source_urls": [
-                    "https://www.sec.gov/Archives/edgar/data/1662991/000166299126000016/0001662991-26-000016-index.htm",
-                    "https://www.sec.gov/Archives/edgar/data/1662991/000166299125000257/0001662991-25-000257-index.htm"
-                  ]
-                },
-                "2026-03-31": {
-                  "value": 436000,
-                  "unit": "USD",
-                  "state": "ok",
-                  "source": "EDGAR",
-                  "concept": "us-gaap:DepreciationDepletionAndAmortization",
-                  "form": "10-Q",
-                  "filed": "2026-05-07",
-                  "period_start": "2026-01-01",
-                  "period_end": "2026-03-31",
-                  "fy": 2026,
-                  "source_url": "https://www.sec.gov/Archives/edgar/data/1662991/000166299126000065/0001662991-26-000065-index.htm",
-                  "facts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001662991.json",
-                  "as_of": "2026-03-31",
-                  "as_of_kind": "period_end"
-                },
-                "2026-06-30": {
-                  "value": 502000,
-                  "unit": "USD",
-                  "state": "ok",
-                  "source": "EDGAR",
-                  "concept": "us-gaap:DepreciationDepletionAndAmortization",
-                  "form": "10-Q",
-                  "filed": "2026-08-07",
-                  "period_start": "2026-03-31",
-                  "period_end": "2026-06-30",
-                  "fy": 2026,
-                  "source_url": "https://www.sec.gov/Archives/edgar/data/1662991/000166299126000126/0001662991-26-000126-index.htm",
-                  "facts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001662991.json",
-                  "as_of": "2026-06-30",
-                  "as_of_kind": "period_end",
-                  "derived_from_ytd": true,
-                  "formula": "us-gaap:DepreciationDepletionAndAmortization 10-Q YTD to 2026-06-30 (938000) − YTD to 2026-03-31 (436000)",
-                  "source_urls": [
-                    "https://www.sec.gov/Archives/edgar/data/1662991/000166299126000126/0001662991-26-000126-index.htm",
-                    "https://www.sec.gov/Archives/edgar/data/1662991/000166299126000065/0001662991-26-000065-index.htm"
-                  ]
-                },
-                "2026-09-30": {
-                  "value": 559000,
-                  "unit": "USD",
-                  "state": "ok",
-                  "source": "EDGAR",
-                  "concept": "us-gaap:DepreciationDepletionAndAmortization",
-                  "form": "10-Q",
-                  "filed": "2026-11-05",
-                  "period_start": "2026-06-30",
-                  "period_end": "2026-09-30",
-                  "fy": 2026,
-                  "source_url": "https://www.sec.gov/Archives/edgar/data/1662991/000166299126000171/0001662991-26-000171-index.htm",
-                  "facts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001662991.json",
-                  "as_of": "2026-09-30",
-                  "as_of_kind": "period_end",
-                  "derived_from_ytd": true,
-                  "formula": "us-gaap:DepreciationDepletionAndAmortization 10-Q YTD to 2026-09-30 (1497000) − YTD to 2026-06-30 (938000)",
-                  "source_urls": [
-                    "https://www.sec.gov/Archives/edgar/data/1662991/000166299126000171/0001662991-26-000171-index.htm",
-                    "https://www.sec.gov/Archives/edgar/data/1662991/000166299126000126/0001662991-26-000126-index.htm"
-                  ]
-                }
-              },
-              "source_urls": [
-                "https://www.sec.gov/Archives/edgar/data/1662991/000166299126000016/0001662991-26-000016-index.htm",
-                "https://www.sec.gov/Archives/edgar/data/1662991/000166299125000257/0001662991-25-000257-index.htm",
-                "https://www.sec.gov/Archives/edgar/data/1662991/000166299126000065/0001662991-26-000065-index.htm",
-                "https://www.sec.gov/Archives/edgar/data/1662991/000166299126000126/0001662991-26-000126-index.htm",
-                "https://www.sec.gov/Archives/edgar/data/1662991/000166299126000171/0001662991-26-000171-index.htm"
-              ],
-              "as_of": "2026-09-30",
-              "as_of_kind": "period_end"
-            }
-          },
-          "source_urls": [
-            "https://www.sec.gov/Archives/edgar/data/1662991/000166299126000171/0001662991-26-000171-index.htm",
-            "https://www.sec.gov/Archives/edgar/data/1662991/000166299126000016/0001662991-26-000016-index.htm",
-            "https://www.sec.gov/Archives/edgar/data/1662991/000166299125000257/0001662991-25-000257-index.htm",
-            "https://www.sec.gov/Archives/edgar/data/1662991/000166299126000065/0001662991-26-000065-index.htm",
-            "https://www.sec.gov/Archives/edgar/data/1662991/000166299126000126/0001662991-26-000126-index.htm"
-          ],
-          "as_of": "2026-09-30",
-          "as_of_kind": "period_end",
-          "parts": {
-            "net_debt": -70142000,
-            "ebitda": 245381000
-          }
-        },
-        "rule_of_40": {
-          "value": 174.45621241855213,
-          "unit": "%",
-          "state": "ok",
-          "source": "derived",
-          "name": "Rule of 40",
-          "formula": "revenue growth % + FCF margin % (FCF = operating cash flow − capex)",
-          "inputs": {
-            "revenue": {
-              "value": 320366000,
-              "unit": "USD",
-              "state": "ok",
-              "source": "derived",
-              "name": "TTM revenue",
-              "formula": "sum of the last four quarters",
-              "inputs": {
-                "2025-12-31": {
-                  "value": 69389000,
-                  "unit": "USD",
-                  "state": "ok",
-                  "source": "EDGAR",
-                  "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
-                  "form": "10-K",
-                  "filed": "2026-02-26",
-                  "period_start": "2025-09-30",
-                  "period_end": "2025-12-31",
-                  "fy": 2025,
-                  "source_url": "https://www.sec.gov/Archives/edgar/data/1662991/000166299126000016/0001662991-26-000016-index.htm",
-                  "facts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001662991.json",
-                  "as_of": "2025-12-31",
-                  "as_of_kind": "period_end",
-                  "derived_from_ytd": true,
-                  "formula": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax 10-K YTD to 2025-12-31 (235878000) − YTD to 2025-09-30 (166489000)",
-                  "source_urls": [
-                    "https://www.sec.gov/Archives/edgar/data/1662991/000166299126000016/0001662991-26-000016-index.htm",
-                    "https://www.sec.gov/Archives/edgar/data/1662991/000166299125000257/0001662991-25-000257-index.htm"
-                  ]
-                },
-                "2026-03-31": {
-                  "value": 73285000,
-                  "unit": "USD",
-                  "state": "ok",
-                  "source": "EDGAR",
-                  "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
-                  "form": "10-Q",
-                  "filed": "2026-05-07",
-                  "period_start": "2026-01-01",
-                  "period_end": "2026-03-31",
-                  "fy": 2026,
-                  "source_url": "https://www.sec.gov/Archives/edgar/data/1662991/000166299126000065/0001662991-26-000065-index.htm",
-                  "facts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001662991.json",
-                  "as_of": "2026-03-31",
-                  "as_of_kind": "period_end"
-                },
-                "2026-06-30": {
-                  "value": 84721000,
-                  "unit": "USD",
-                  "state": "ok",
-                  "source": "EDGAR",
-                  "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
-                  "form": "10-Q",
-                  "filed": "2026-08-07",
-                  "period_start": "2026-04-01",
-                  "period_end": "2026-06-30",
-                  "fy": 2026,
-                  "source_url": "https://www.sec.gov/Archives/edgar/data/1662991/000166299126000126/0001662991-26-000126-index.htm",
-                  "facts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001662991.json",
-                  "as_of": "2026-06-30",
-                  "as_of_kind": "period_end"
-                },
-                "2026-09-30": {
-                  "value": 92971000,
-                  "unit": "USD",
-                  "state": "ok",
-                  "source": "EDGAR",
-                  "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
-                  "form": "10-Q",
-                  "filed": "2026-11-05",
-                  "period_start": "2026-07-01",
-                  "period_end": "2026-09-30",
-                  "fy": 2026,
-                  "source_url": "https://www.sec.gov/Archives/edgar/data/1662991/000166299126000171/0001662991-26-000171-index.htm",
-                  "facts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001662991.json",
-                  "as_of": "2026-09-30",
-                  "as_of_kind": "period_end"
-                }
-              },
-              "source_urls": [
-                "https://www.sec.gov/Archives/edgar/data/1662991/000166299126000016/0001662991-26-000016-index.htm",
-                "https://www.sec.gov/Archives/edgar/data/1662991/000166299125000257/0001662991-25-000257-index.htm",
-                "https://www.sec.gov/Archives/edgar/data/1662991/000166299126000065/0001662991-26-000065-index.htm",
-                "https://www.sec.gov/Archives/edgar/data/1662991/000166299126000126/0001662991-26-000126-index.htm",
-                "https://www.sec.gov/Archives/edgar/data/1662991/000166299126000171/0001662991-26-000171-index.htm"
-              ],
-              "as_of": "2026-09-30",
-              "as_of_kind": "period_end"
-            },
-            "prior_revenue": {
-              "value": 206072683,
-              "unit": "USD",
-              "state": "ok",
-              "source": "derived",
-              "name": "prior TTM revenue",
-              "formula": "sum of the last four quarters",
-              "inputs": {
-                "2024-12-31": {
-                  "value": 48405683,
-                  "unit": "USD",
-                  "state": "ok",
-                  "source": "EDGAR",
-                  "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
-                  "form": "10-K",
-                  "filed": "2025-02-27",
-                  "period_start": "2024-09-30",
-                  "period_end": "2024-12-31",
-                  "fy": 2024,
-                  "source_url": "https://www.sec.gov/Archives/edgar/data/1662991/000166299125000041/0001662991-25-000041-index.htm",
-                  "facts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001662991.json",
-                  "as_of": "2024-12-31",
-                  "as_of_kind": "period_end",
-                  "derived_from_ytd": true,
-                  "formula": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax 10-K YTD to 2024-12-31 (139395617) − YTD to 2024-09-30 (90989934)",
-                  "source_urls": [
-                    "https://www.sec.gov/Archives/edgar/data/1662991/000166299125000041/0001662991-25-000041-index.htm",
-                    "https://www.sec.gov/Archives/edgar/data/1662991/000166299124000294/0001662991-24-000294-index.htm"
-                  ]
-                },
-                "2025-03-31": {
-                  "value": 48170000,
-                  "unit": "USD",
-                  "state": "ok",
-                  "source": "EDGAR",
-                  "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
-                  "form": "10-Q",
-                  "filed": "2025-05-08",
-                  "period_start": "2025-01-01",
-                  "period_end": "2025-03-31",
-                  "fy": 2025,
-                  "source_url": "https://www.sec.gov/Archives/edgar/data/1662991/000166299125000085/0001662991-25-000085-index.htm",
-                  "facts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001662991.json",
-                  "as_of": "2025-03-31",
-                  "as_of_kind": "period_end"
-                },
-                "2025-06-30": {
-                  "value": 52016000,
-                  "unit": "USD",
-                  "state": "ok",
-                  "source": "EDGAR",
-                  "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
-                  "form": "10-Q",
-                  "filed": "2025-08-08",
-                  "period_start": "2025-04-01",
-                  "period_end": "2025-06-30",
-                  "fy": 2025,
-                  "source_url": "https://www.sec.gov/Archives/edgar/data/1662991/000166299125000215/0001662991-25-000215-index.htm",
-                  "facts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001662991.json",
-                  "as_of": "2025-06-30",
-                  "as_of_kind": "period_end"
-                },
-                "2025-09-30": {
-                  "value": 57481000,
-                  "unit": "USD",
-                  "state": "ok",
-                  "source": "EDGAR",
-                  "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
-                  "form": "10-Q",
-                  "filed": "2025-11-06",
-                  "period_start": "2025-07-01",
-                  "period_end": "2025-09-30",
-                  "fy": 2025,
-                  "source_url": "https://www.sec.gov/Archives/edgar/data/1662991/000166299125000257/0001662991-25-000257-index.htm",
-                  "facts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001662991.json",
-                  "as_of": "2025-09-30",
-                  "as_of_kind": "period_end"
-                }
-              },
-              "source_urls": [
-                "https://www.sec.gov/Archives/edgar/data/1662991/000166299125000041/0001662991-25-000041-index.htm",
-                "https://www.sec.gov/Archives/edgar/data/1662991/000166299124000294/0001662991-24-000294-index.htm",
-                "https://www.sec.gov/Archives/edgar/data/1662991/000166299125000085/0001662991-25-000085-index.htm",
-                "https://www.sec.gov/Archives/edgar/data/1662991/000166299125000215/0001662991-25-000215-index.htm",
-                "https://www.sec.gov/Archives/edgar/data/1662991/000166299125000257/0001662991-25-000257-index.htm"
-              ],
-              "as_of": "2025-09-30",
-              "as_of_kind": "period_end"
-            },
-            "operating_cash_flow": {
-              "value": 382219000,
-              "unit": "USD",
-              "state": "ok",
-              "source": "derived",
-              "name": "TTM operating cash flow",
-              "formula": "sum of the last four quarters",
-              "inputs": {
-                "2025-12-31": {
-                  "value": 154289000,
-                  "unit": "USD",
-                  "state": "ok",
-                  "source": "EDGAR",
-                  "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
-                  "form": "10-K",
-                  "filed": "2026-02-26",
-                  "period_start": "2025-09-30",
-                  "period_end": "2025-12-31",
-                  "fy": 2025,
-                  "source_url": "https://www.sec.gov/Archives/edgar/data/1662991/000166299126000016/0001662991-26-000016-index.htm",
-                  "facts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001662991.json",
-                  "as_of": "2025-12-31",
-                  "as_of_kind": "period_end",
-                  "derived_from_ytd": true,
-                  "formula": "us-gaap:NetCashProvidedByUsedInOperatingActivities 10-K YTD to 2025-12-31 (209907000) − YTD to 2025-09-30 (55618000)",
-                  "source_urls": [
-                    "https://www.sec.gov/Archives/edgar/data/1662991/000166299126000016/0001662991-26-000016-index.htm",
-                    "https://www.sec.gov/Archives/edgar/data/1662991/000166299125000257/0001662991-25-000257-index.htm"
-                  ]
-                },
-                "2026-03-31": {
-                  "value": 88978000,
-                  "unit": "USD",
-                  "state": "ok",
-                  "source": "EDGAR",
-                  "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
-                  "form": "10-Q",
-                  "filed": "2026-05-07",
-                  "period_start": "2026-01-01",
-                  "period_end": "2026-03-31",
-                  "fy": 2026,
-                  "source_url": "https://www.sec.gov/Archives/edgar/data/1662991/000166299126000065/0001662991-26-000065-index.htm",
-                  "facts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001662991.json",
-                  "as_of": "2026-03-31",
-                  "as_of_kind": "period_end"
-                },
-                "2026-06-30": {
-                  "value": 52248000,
-                  "unit": "USD",
-                  "state": "ok",
-                  "source": "EDGAR",
-                  "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
-                  "form": "10-Q",
-                  "filed": "2026-08-07",
-                  "period_start": "2026-03-31",
-                  "period_end": "2026-06-30",
-                  "fy": 2026,
-                  "source_url": "https://www.sec.gov/Archives/edgar/data/1662991/000166299126000126/0001662991-26-000126-index.htm",
-                  "facts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001662991.json",
-                  "as_of": "2026-06-30",
-                  "as_of_kind": "period_end",
-                  "derived_from_ytd": true,
-                  "formula": "us-gaap:NetCashProvidedByUsedInOperatingActivities 10-Q YTD to 2026-06-30 (141226000) − YTD to 2026-03-31 (88978000)",
-                  "source_urls": [
-                    "https://www.sec.gov/Archives/edgar/data/1662991/000166299126000126/0001662991-26-000126-index.htm",
-                    "https://www.sec.gov/Archives/edgar/data/1662991/000166299126000065/0001662991-26-000065-index.htm"
-                  ]
-                },
-                "2026-09-30": {
-                  "value": 86704000,
-                  "unit": "USD",
-                  "state": "ok",
-                  "source": "EDGAR",
-                  "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
-                  "form": "10-Q",
-                  "filed": "2026-11-05",
-                  "period_start": "2026-06-30",
-                  "period_end": "2026-09-30",
-                  "fy": 2026,
-                  "source_url": "https://www.sec.gov/Archives/edgar/data/1662991/000166299126000171/0001662991-26-000171-index.htm",
-                  "facts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001662991.json",
-                  "as_of": "2026-09-30",
-                  "as_of_kind": "period_end",
-                  "derived_from_ytd": true,
-                  "formula": "us-gaap:NetCashProvidedByUsedInOperatingActivities 10-Q YTD to 2026-09-30 (227930000) − YTD to 2026-06-30 (141226000)",
-                  "source_urls": [
-                    "https://www.sec.gov/Archives/edgar/data/1662991/000166299126000171/0001662991-26-000171-index.htm",
-                    "https://www.sec.gov/Archives/edgar/data/1662991/000166299126000126/0001662991-26-000126-index.htm"
-                  ]
-                }
-              },
-              "source_urls": [
-                "https://www.sec.gov/Archives/edgar/data/1662991/000166299126000016/0001662991-26-000016-index.htm",
-                "https://www.sec.gov/Archives/edgar/data/1662991/000166299125000257/0001662991-25-000257-index.htm",
-                "https://www.sec.gov/Archives/edgar/data/1662991/000166299126000065/0001662991-26-000065-index.htm",
-                "https://www.sec.gov/Archives/edgar/data/1662991/000166299126000126/0001662991-26-000126-index.htm",
-                "https://www.sec.gov/Archives/edgar/data/1662991/000166299126000171/0001662991-26-000171-index.htm"
-              ],
-              "as_of": "2026-09-30",
-              "as_of_kind": "period_end"
-            },
-            "capex": {
-              "value": 1004000,
-              "unit": "USD",
-              "state": "ok",
-              "source": "derived",
-              "name": "TTM capex",
-              "formula": "sum of the last four quarters",
-              "inputs": {
-                "2025-12-31": {
-                  "value": 61000,
-                  "unit": "USD",
-                  "state": "ok",
-                  "source": "EDGAR",
-                  "concept": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
-                  "form": "10-K",
-                  "filed": "2026-02-26",
-                  "period_start": "2025-09-30",
-                  "period_end": "2025-12-31",
-                  "fy": 2025,
-                  "source_url": "https://www.sec.gov/Archives/edgar/data/1662991/000166299126000016/0001662991-26-000016-index.htm",
-                  "facts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001662991.json",
-                  "as_of": "2025-12-31",
-                  "as_of_kind": "period_end",
-                  "derived_from_ytd": true,
-                  "formula": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment 10-K YTD to 2025-12-31 (655000) − YTD to 2025-09-30 (594000)",
-                  "source_urls": [
-                    "https://www.sec.gov/Archives/edgar/data/1662991/000166299126000016/0001662991-26-000016-index.htm",
-                    "https://www.sec.gov/Archives/edgar/data/1662991/000166299125000257/0001662991-25-000257-index.htm"
-                  ]
-                },
-                "2026-03-31": {
-                  "value": 351000,
-                  "unit": "USD",
-                  "state": "ok",
-                  "source": "EDGAR",
-                  "concept": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
-                  "form": "10-Q",
-                  "filed": "2026-05-07",
-                  "period_start": "2026-01-01",
-                  "period_end": "2026-03-31",
-                  "fy": 2026,
-                  "source_url": "https://www.sec.gov/Archives/edgar/data/1662991/000166299126000065/0001662991-26-000065-index.htm",
-                  "facts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001662991.json",
-                  "as_of": "2026-03-31",
-                  "as_of_kind": "period_end"
-                },
-                "2026-06-30": {
-                  "value": 414000,
-                  "unit": "USD",
-                  "state": "ok",
-                  "source": "EDGAR",
-                  "concept": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
-                  "form": "10-Q",
-                  "filed": "2026-08-07",
-                  "period_start": "2026-03-31",
-                  "period_end": "2026-06-30",
-                  "fy": 2026,
-                  "source_url": "https://www.sec.gov/Archives/edgar/data/1662991/000166299126000126/0001662991-26-000126-index.htm",
-                  "facts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001662991.json",
-                  "as_of": "2026-06-30",
-                  "as_of_kind": "period_end",
-                  "derived_from_ytd": true,
-                  "formula": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment 10-Q YTD to 2026-06-30 (765000) − YTD to 2026-03-31 (351000)",
-                  "source_urls": [
-                    "https://www.sec.gov/Archives/edgar/data/1662991/000166299126000126/0001662991-26-000126-index.htm",
-                    "https://www.sec.gov/Archives/edgar/data/1662991/000166299126000065/0001662991-26-000065-index.htm"
-                  ]
-                },
-                "2026-09-30": {
-                  "value": 178000,
-                  "unit": "USD",
-                  "state": "ok",
-                  "source": "EDGAR",
-                  "concept": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
-                  "form": "10-Q",
-                  "filed": "2026-11-05",
-                  "period_start": "2026-06-30",
-                  "period_end": "2026-09-30",
-                  "fy": 2026,
-                  "source_url": "https://www.sec.gov/Archives/edgar/data/1662991/000166299126000171/0001662991-26-000171-index.htm",
-                  "facts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001662991.json",
-                  "as_of": "2026-09-30",
-                  "as_of_kind": "period_end",
-                  "derived_from_ytd": true,
-                  "formula": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment 10-Q YTD to 2026-09-30 (943000) − YTD to 2026-06-30 (765000)",
-                  "source_urls": [
-                    "https://www.sec.gov/Archives/edgar/data/1662991/000166299126000171/0001662991-26-000171-index.htm",
-                    "https://www.sec.gov/Archives/edgar/data/1662991/000166299126000126/0001662991-26-000126-index.htm"
-                  ]
-                }
-              },
-              "source_urls": [
-                "https://www.sec.gov/Archives/edgar/data/1662991/000166299126000016/0001662991-26-000016-index.htm",
-                "https://www.sec.gov/Archives/edgar/data/1662991/000166299125000257/0001662991-25-000257-index.htm",
-                "https://www.sec.gov/Archives/edgar/data/1662991/000166299126000065/0001662991-26-000065-index.htm",
-                "https://www.sec.gov/Archives/edgar/data/1662991/000166299126000126/0001662991-26-000126-index.htm",
-                "https://www.sec.gov/Archives/edgar/data/1662991/000166299126000171/0001662991-26-000171-index.htm"
-              ],
-              "as_of": "2026-09-30",
-              "as_of_kind": "period_end"
-            }
-          },
-          "source_urls": [
-            "https://www.sec.gov/Archives/edgar/data/1662991/000166299126000016/0001662991-26-000016-index.htm",
-            "https://www.sec.gov/Archives/edgar/data/1662991/000166299125000257/0001662991-25-000257-index.htm",
-            "https://www.sec.gov/Archives/edgar/data/1662991/000166299126000065/0001662991-26-000065-index.htm",
-            "https://www.sec.gov/Archives/edgar/data/1662991/000166299126000126/0001662991-26-000126-index.htm",
-            "https://www.sec.gov/Archives/edgar/data/1662991/000166299126000171/0001662991-26-000171-index.htm",
-            "https://www.sec.gov/Archives/edgar/data/1662991/000166299125000041/0001662991-25-000041-index.htm",
-            "https://www.sec.gov/Archives/edgar/data/1662991/000166299124000294/0001662991-24-000294-index.htm",
-            "https://www.sec.gov/Archives/edgar/data/1662991/000166299125000085/0001662991-25-000085-index.htm",
-            "https://www.sec.gov/Archives/edgar/data/1662991/000166299125000215/0001662991-25-000215-index.htm"
-          ],
-          "as_of": "2026-09-30",
-          "as_of_kind": "period_end",
-          "parts": {
-            "revenue_growth_pct": 55.46262383549401,
-            "fcf_margin_pct": 118.99358858305813
-          }
-        },
-        "adv": {
-          "value": null,
-          "unit": "USD",
-          "state": "data_missing",
-          "source": "derived",
-          "reason": "ADV is computed only from quote pages (3-month average volume times price) and has no EDGAR input, so it cannot carry the EDGAR link validate-run.mjs requires of a derived ratio; Step 1 recorded 83.2 million USD for 1b-LIQ-ADV"
-        }
-      },
-      "financials": [
-        {
-          "fy": 2021,
-          "period_end": "2021-12-31",
-          "filed": "2022-03-30",
-          "filing_url": "https://www.sec.gov/Archives/edgar/data/1662991/000166299122000006/0001662991-22-000006-index.htm",
-          "revenue": {
-            "value": 114816635,
-            "unit": "USD",
-            "state": "ok",
-            "source": "EDGAR",
-            "concept": "us-gaap:Revenues",
-            "form": "10-K",
-            "filed": "2022-03-30",
-            "period_start": "2021-01-01",
-            "period_end": "2021-12-31",
-            "fy": 2021,
-            "source_url": "https://www.sec.gov/Archives/edgar/data/1662991/000166299122000006/0001662991-22-000006-index.htm",
-            "facts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001662991.json",
-            "as_of": "2021-12-31",
-            "as_of_kind": "period_end"
-          },
-          "gross_margin": {
-            "value": null,
-            "state": "data_missing",
-            "reason": "gross profit or revenue absent for this fiscal year"
-          },
-          "operating_margin": {
-            "value": -59.81958886009854,
-            "unit": "%",
-            "state": "ok",
-            "source": "derived",
-            "formula": "operating income ÷ revenue × 100",
-            "inputs": {
-              "operating income": {
-                "value": -68682839,
-                "unit": "USD",
-                "state": "ok",
-                "source": "EDGAR",
-                "concept": "us-gaap:OperatingIncomeLoss",
-                "form": "10-K",
-                "filed": "2022-03-30",
-                "period_start": "2021-01-01",
-                "period_end": "2021-12-31",
-                "fy": 2021,
-                "source_url": "https://www.sec.gov/Archives/edgar/data/1662991/000166299122000006/0001662991-22-000006-index.htm",
-                "facts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001662991.json",
-                "as_of": "2021-12-31",
-                "as_of_kind": "period_end"
-              },
-              "revenue": {
-                "value": 114816635,
-                "unit": "USD",
-                "state": "ok",
-                "source": "EDGAR",
-                "concept": "us-gaap:Revenues",
-                "form": "10-K",
-                "filed": "2022-03-30",
-                "period_start": "2021-01-01",
-                "period_end": "2021-12-31",
-                "fy": 2021,
-                "source_url": "https://www.sec.gov/Archives/edgar/data/1662991/000166299122000006/0001662991-22-000006-index.htm",
-                "facts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001662991.json",
-                "as_of": "2021-12-31",
-                "as_of_kind": "period_end"
-              }
-            },
-            "source_urls": [
-              "https://www.sec.gov/Archives/edgar/data/1662991/000166299122000006/0001662991-22-000006-index.htm"
-            ],
-            "as_of": "2021-12-31",
-            "as_of_kind": "period_end"
-          },
-          "net_margin": {
-            "value": -65.46818150523224,
-            "unit": "%",
-            "state": "ok",
-            "source": "derived",
-            "formula": "net income ÷ revenue × 100",
-            "inputs": {
-              "net income": {
-                "value": -75168363,
-                "unit": "USD",
-                "state": "ok",
-                "source": "EDGAR",
-                "concept": "us-gaap:NetIncomeLoss",
-                "form": "10-K",
-                "filed": "2022-03-30",
-                "period_start": "2021-01-01",
-                "period_end": "2021-12-31",
-                "fy": 2021,
-                "source_url": "https://www.sec.gov/Archives/edgar/data/1662991/000166299122000006/0001662991-22-000006-index.htm",
-                "facts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001662991.json",
-                "as_of": "2021-12-31",
-                "as_of_kind": "period_end"
-              },
-              "revenue": {
-                "value": 114816635,
-                "unit": "USD",
-                "state": "ok",
-                "source": "EDGAR",
-                "concept": "us-gaap:Revenues",
-                "form": "10-K",
-                "filed": "2022-03-30",
-                "period_start": "2021-01-01",
-                "period_end": "2021-12-31",
-                "fy": 2021,
-                "source_url": "https://www.sec.gov/Archives/edgar/data/1662991/000166299122000006/0001662991-22-000006-index.htm",
-                "facts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001662991.json",
-                "as_of": "2021-12-31",
-                "as_of_kind": "period_end"
-              }
-            },
-            "source_urls": [
-              "https://www.sec.gov/Archives/edgar/data/1662991/000166299122000006/0001662991-22-000006-index.htm"
-            ],
-            "as_of": "2021-12-31",
-            "as_of_kind": "period_end"
-          }
-        },
-        {
-          "fy": 2022,
-          "period_end": "2022-12-31",
-          "filed": "2024-02-29",
-          "filing_url": "https://www.sec.gov/Archives/edgar/data/1662991/000166299124000052/0001662991-24-000052-index.htm",
-          "revenue": {
-            "value": 11959044,
-            "unit": "USD",
-            "state": "ok",
-            "source": "EDGAR",
-            "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
-            "form": "10-K",
-            "filed": "2024-02-29",
-            "period_start": "2022-01-01",
-            "period_end": "2022-12-31",
-            "fy": 2022,
-            "source_url": "https://www.sec.gov/Archives/edgar/data/1662991/000166299124000052/0001662991-24-000052-index.htm",
-            "facts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001662991.json",
-            "as_of": "2022-12-31",
-            "as_of_kind": "period_end"
-          },
-          "gross_margin": {
-            "value": null,
-            "state": "data_missing",
-            "reason": "gross profit or revenue absent for this fiscal year"
-          },
-          "operating_margin": {
-            "value": -237.76653886380885,
-            "unit": "%",
-            "state": "ok",
-            "source": "derived",
-            "formula": "operating income ÷ revenue × 100",
-            "inputs": {
-              "operating income": {
-                "value": -28434605,
-                "unit": "USD",
-                "state": "ok",
-                "source": "EDGAR",
-                "concept": "us-gaap:OperatingIncomeLoss",
-                "form": "10-K",
-                "filed": "2023-02-28",
-                "period_start": "2022-01-01",
-                "period_end": "2022-12-31",
-                "fy": 2022,
-                "source_url": "https://www.sec.gov/Archives/edgar/data/1662991/000166299123000009/0001662991-23-000009-index.htm",
-                "facts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001662991.json",
-                "as_of": "2022-12-31",
-                "as_of_kind": "period_end"
-              },
-              "revenue": {
-                "value": 11959044,
-                "unit": "USD",
-                "state": "ok",
-                "source": "EDGAR",
-                "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
-                "form": "10-K",
-                "filed": "2024-02-29",
-                "period_start": "2022-01-01",
-                "period_end": "2022-12-31",
-                "fy": 2022,
-                "source_url": "https://www.sec.gov/Archives/edgar/data/1662991/000166299124000052/0001662991-24-000052-index.htm",
-                "facts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001662991.json",
-                "as_of": "2022-12-31",
-                "as_of_kind": "period_end"
-              }
-            },
-            "source_urls": [
-              "https://www.sec.gov/Archives/edgar/data/1662991/000166299123000009/0001662991-23-000009-index.htm",
-              "https://www.sec.gov/Archives/edgar/data/1662991/000166299124000052/0001662991-24-000052-index.htm"
-            ],
-            "as_of": "2022-12-31",
-            "as_of_kind": "period_end"
-          },
-          "net_margin": {
-            "value": -318.5351270553064,
-            "unit": "%",
-            "state": "ok",
-            "source": "derived",
-            "formula": "net income ÷ revenue × 100",
-            "inputs": {
-              "net income": {
-                "value": -38093756,
-                "unit": "USD",
-                "state": "ok",
-                "source": "EDGAR",
-                "concept": "us-gaap:NetIncomeLoss",
-                "form": "10-K",
-                "filed": "2023-02-28",
-                "period_start": "2022-01-01",
-                "period_end": "2022-12-31",
-                "fy": 2022,
-                "source_url": "https://www.sec.gov/Archives/edgar/data/1662991/000166299123000009/0001662991-23-000009-index.htm",
-                "facts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001662991.json",
-                "as_of": "2022-12-31",
-                "as_of_kind": "period_end"
-              },
-              "revenue": {
-                "value": 11959044,
-                "unit": "USD",
-                "state": "ok",
-                "source": "EDGAR",
-                "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
-                "form": "10-K",
-                "filed": "2024-02-29",
-                "period_start": "2022-01-01",
-                "period_end": "2022-12-31",
-                "fy": 2022,
-                "source_url": "https://www.sec.gov/Archives/edgar/data/1662991/000166299124000052/0001662991-24-000052-index.htm",
-                "facts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001662991.json",
-                "as_of": "2022-12-31",
-                "as_of_kind": "period_end"
-              }
-            },
-            "source_urls": [
-              "https://www.sec.gov/Archives/edgar/data/1662991/000166299123000009/0001662991-23-000009-index.htm",
-              "https://www.sec.gov/Archives/edgar/data/1662991/000166299124000052/0001662991-24-000052-index.htm"
-            ],
-            "as_of": "2022-12-31",
-            "as_of_kind": "period_end"
-          }
-        },
-        {
-          "fy": 2023,
-          "period_end": "2023-12-31",
-          "filed": "2024-02-29",
-          "filing_url": "https://www.sec.gov/Archives/edgar/data/1662991/000166299124000052/0001662991-24-000052-index.htm",
-          "revenue": {
-            "value": 60626162,
-            "unit": "USD",
-            "state": "ok",
-            "source": "EDGAR",
-            "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
-            "form": "10-K",
-            "filed": "2024-02-29",
-            "period_start": "2023-01-01",
-            "period_end": "2023-12-31",
-            "fy": 2023,
-            "source_url": "https://www.sec.gov/Archives/edgar/data/1662991/000166299124000052/0001662991-24-000052-index.htm",
-            "facts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001662991.json",
-            "as_of": "2023-12-31",
-            "as_of_kind": "period_end"
-          },
-          "gross_margin": {
-            "value": null,
-            "state": "data_missing",
-            "reason": "gross profit or revenue absent for this fiscal year"
-          },
-          "operating_margin": {
-            "value": 36.618516276850904,
-            "unit": "%",
-            "state": "ok",
-            "source": "derived",
-            "formula": "operating income ÷ revenue × 100",
-            "inputs": {
-              "operating income": {
-                "value": 22200401,
-                "unit": "USD",
-                "state": "ok",
-                "source": "EDGAR",
-                "concept": "us-gaap:OperatingIncomeLoss",
-                "form": "10-K",
-                "filed": "2024-02-29",
-                "period_start": "2023-01-01",
-                "period_end": "2023-12-31",
-                "fy": 2023,
-                "source_url": "https://www.sec.gov/Archives/edgar/data/1662991/000166299124000052/0001662991-24-000052-index.htm",
-                "facts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001662991.json",
-                "as_of": "2023-12-31",
-                "as_of_kind": "period_end"
-              },
-              "revenue": {
-                "value": 60626162,
-                "unit": "USD",
-                "state": "ok",
-                "source": "EDGAR",
-                "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
-                "form": "10-K",
-                "filed": "2024-02-29",
-                "period_start": "2023-01-01",
-                "period_end": "2023-12-31",
-                "fy": 2023,
-                "source_url": "https://www.sec.gov/Archives/edgar/data/1662991/000166299124000052/0001662991-24-000052-index.htm",
-                "facts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001662991.json",
-                "as_of": "2023-12-31",
-                "as_of_kind": "period_end"
-              }
-            },
-            "source_urls": [
-              "https://www.sec.gov/Archives/edgar/data/1662991/000166299124000052/0001662991-24-000052-index.htm"
-            ],
-            "as_of": "2023-12-31",
-            "as_of_kind": "period_end"
-          },
-          "net_margin": {
-            "value": 11.707853121231722,
-            "unit": "%",
-            "state": "ok",
-            "source": "derived",
-            "formula": "net income ÷ revenue × 100",
-            "inputs": {
-              "net income": {
-                "value": 7098022,
-                "unit": "USD",
-                "state": "ok",
-                "source": "EDGAR",
-                "concept": "us-gaap:NetIncomeLoss",
-                "form": "10-K",
-                "filed": "2024-02-29",
-                "period_start": "2023-01-01",
-                "period_end": "2023-12-31",
-                "fy": 2023,
-                "source_url": "https://www.sec.gov/Archives/edgar/data/1662991/000166299124000052/0001662991-24-000052-index.htm",
-                "facts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001662991.json",
-                "as_of": "2023-12-31",
-                "as_of_kind": "period_end"
-              },
-              "revenue": {
-                "value": 60626162,
-                "unit": "USD",
-                "state": "ok",
-                "source": "EDGAR",
-                "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
-                "form": "10-K",
-                "filed": "2024-02-29",
-                "period_start": "2023-01-01",
-                "period_end": "2023-12-31",
-                "fy": 2023,
-                "source_url": "https://www.sec.gov/Archives/edgar/data/1662991/000166299124000052/0001662991-24-000052-index.htm",
-                "facts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001662991.json",
-                "as_of": "2023-12-31",
-                "as_of_kind": "period_end"
-              }
-            },
-            "source_urls": [
-              "https://www.sec.gov/Archives/edgar/data/1662991/000166299124000052/0001662991-24-000052-index.htm"
-            ],
-            "as_of": "2023-12-31",
-            "as_of_kind": "period_end"
-          }
-        },
-        {
-          "fy": 2024,
-          "period_end": "2024-12-31",
-          "filed": "2025-02-27",
-          "filing_url": "https://www.sec.gov/Archives/edgar/data/1662991/000166299125000041/0001662991-25-000041-index.htm",
-          "revenue": {
-            "value": 139395617,
-            "unit": "USD",
-            "state": "ok",
-            "source": "EDGAR",
-            "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
-            "form": "10-K",
-            "filed": "2025-02-27",
-            "period_start": "2024-01-01",
-            "period_end": "2024-12-31",
-            "fy": 2024,
-            "source_url": "https://www.sec.gov/Archives/edgar/data/1662991/000166299125000041/0001662991-25-000041-index.htm",
-            "facts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001662991.json",
-            "as_of": "2024-12-31",
-            "as_of_kind": "period_end"
-          },
-          "gross_margin": {
-            "value": null,
-            "state": "data_missing",
-            "reason": "gross profit or revenue absent for this fiscal year"
-          },
-          "operating_margin": {
-            "value": 59.00154378598575,
-            "unit": "%",
-            "state": "ok",
-            "source": "derived",
-            "formula": "operating income ÷ revenue × 100",
-            "inputs": {
-              "operating income": {
-                "value": 82245566,
-                "unit": "USD",
-                "state": "ok",
-                "source": "EDGAR",
-                "concept": "us-gaap:OperatingIncomeLoss",
-                "form": "10-K",
-                "filed": "2025-02-27",
-                "period_start": "2024-01-01",
-                "period_end": "2024-12-31",
-                "fy": 2024,
-                "source_url": "https://www.sec.gov/Archives/edgar/data/1662991/000166299125000041/0001662991-25-000041-index.htm",
-                "facts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001662991.json",
-                "as_of": "2024-12-31",
-                "as_of_kind": "period_end"
-              },
-              "revenue": {
-                "value": 139395617,
-                "unit": "USD",
-                "state": "ok",
-                "source": "EDGAR",
-                "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
-                "form": "10-K",
-                "filed": "2025-02-27",
-                "period_start": "2024-01-01",
-                "period_end": "2024-12-31",
-                "fy": 2024,
-                "source_url": "https://www.sec.gov/Archives/edgar/data/1662991/000166299125000041/0001662991-25-000041-index.htm",
-                "facts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001662991.json",
-                "as_of": "2024-12-31",
-                "as_of_kind": "period_end"
-              }
-            },
-            "source_urls": [
-              "https://www.sec.gov/Archives/edgar/data/1662991/000166299125000041/0001662991-25-000041-index.htm"
-            ],
-            "as_of": "2024-12-31",
-            "as_of_kind": "period_end"
-          },
-          "net_margin": {
-            "value": 56.33054517058452,
-            "unit": "%",
-            "state": "ok",
-            "source": "derived",
-            "formula": "net income ÷ revenue × 100",
-            "inputs": {
-              "net income": {
-                "value": 78522311,
-                "unit": "USD",
-                "state": "ok",
-                "source": "EDGAR",
-                "concept": "us-gaap:NetIncomeLoss",
-                "form": "10-K",
-                "filed": "2025-02-27",
-                "period_start": "2024-01-01",
-                "period_end": "2024-12-31",
-                "fy": 2024,
-                "source_url": "https://www.sec.gov/Archives/edgar/data/1662991/000166299125000041/0001662991-25-000041-index.htm",
-                "facts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001662991.json",
-                "as_of": "2024-12-31",
-                "as_of_kind": "period_end"
-              },
-              "revenue": {
-                "value": 139395617,
-                "unit": "USD",
-                "state": "ok",
-                "source": "EDGAR",
-                "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
-                "form": "10-K",
-                "filed": "2025-02-27",
-                "period_start": "2024-01-01",
-                "period_end": "2024-12-31",
-                "fy": 2024,
-                "source_url": "https://www.sec.gov/Archives/edgar/data/1662991/000166299125000041/0001662991-25-000041-index.htm",
-                "facts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001662991.json",
-                "as_of": "2024-12-31",
-                "as_of_kind": "period_end"
-              }
-            },
-            "source_urls": [
-              "https://www.sec.gov/Archives/edgar/data/1662991/000166299125000041/0001662991-25-000041-index.htm"
-            ],
-            "as_of": "2024-12-31",
-            "as_of_kind": "period_end"
-          }
-        },
-        {
-          "fy": 2025,
-          "period_end": "2025-12-31",
-          "filed": "2026-02-26",
-          "filing_url": "https://www.sec.gov/Archives/edgar/data/1662991/000166299126000016/0001662991-26-000016-index.htm",
-          "revenue": {
-            "value": 235878000,
-            "unit": "USD",
-            "state": "ok",
-            "source": "EDGAR",
-            "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
-            "form": "10-K",
-            "filed": "2026-02-26",
-            "period_start": "2025-01-01",
-            "period_end": "2025-12-31",
-            "fy": 2025,
-            "source_url": "https://www.sec.gov/Archives/edgar/data/1662991/000166299126000016/0001662991-26-000016-index.htm",
-            "facts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001662991.json",
-            "as_of": "2025-12-31",
-            "as_of_kind": "period_end"
-          },
-          "gross_margin": {
-            "value": null,
-            "state": "data_missing",
-            "reason": "gross profit or revenue absent for this fiscal year"
-          },
-          "operating_margin": {
-            "value": 74.94933821721398,
-            "unit": "%",
-            "state": "ok",
-            "source": "derived",
-            "formula": "operating income ÷ revenue × 100",
-            "inputs": {
-              "operating income": {
-                "value": 176789000,
-                "unit": "USD",
-                "state": "ok",
-                "source": "EDGAR",
-                "concept": "us-gaap:OperatingIncomeLoss",
-                "form": "10-K",
-                "filed": "2026-02-26",
-                "period_start": "2025-01-01",
-                "period_end": "2025-12-31",
-                "fy": 2025,
-                "source_url": "https://www.sec.gov/Archives/edgar/data/1662991/000166299126000016/0001662991-26-000016-index.htm",
-                "facts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001662991.json",
-                "as_of": "2025-12-31",
-                "as_of_kind": "period_end"
-              },
-              "revenue": {
-                "value": 235878000,
-                "unit": "USD",
-                "state": "ok",
-                "source": "EDGAR",
-                "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
-                "form": "10-K",
-                "filed": "2026-02-26",
-                "period_start": "2025-01-01",
-                "period_end": "2025-12-31",
-                "fy": 2025,
-                "source_url": "https://www.sec.gov/Archives/edgar/data/1662991/000166299126000016/0001662991-26-000016-index.htm",
-                "facts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001662991.json",
-                "as_of": "2025-12-31",
-                "as_of_kind": "period_end"
-              }
-            },
-            "source_urls": [
-              "https://www.sec.gov/Archives/edgar/data/1662991/000166299126000016/0001662991-26-000016-index.htm"
-            ],
-            "as_of": "2025-12-31",
-            "as_of_kind": "period_end"
-          },
-          "net_margin": {
-            "value": 56.440193659434115,
-            "unit": "%",
-            "state": "ok",
-            "source": "derived",
-            "formula": "net income ÷ revenue × 100",
-            "inputs": {
-              "net income": {
-                "value": 133130000,
-                "unit": "USD",
-                "state": "ok",
-                "source": "EDGAR",
-                "concept": "us-gaap:NetIncomeLoss",
-                "form": "10-K",
-                "filed": "2026-02-26",
-                "period_start": "2025-01-01",
-                "period_end": "2025-12-31",
-                "fy": 2025,
-                "source_url": "https://www.sec.gov/Archives/edgar/data/1662991/000166299126000016/0001662991-26-000016-index.htm",
-                "facts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001662991.json",
-                "as_of": "2025-12-31",
-                "as_of_kind": "period_end"
-              },
-              "revenue": {
-                "value": 235878000,
-                "unit": "USD",
-                "state": "ok",
-                "source": "EDGAR",
-                "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
-                "form": "10-K",
-                "filed": "2026-02-26",
-                "period_start": "2025-01-01",
-                "period_end": "2025-12-31",
-                "fy": 2025,
-                "source_url": "https://www.sec.gov/Archives/edgar/data/1662991/000166299126000016/0001662991-26-000016-index.htm",
-                "facts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001662991.json",
-                "as_of": "2025-12-31",
-                "as_of_kind": "period_end"
-              }
-            },
-            "source_urls": [
-              "https://www.sec.gov/Archives/edgar/data/1662991/000166299126000016/0001662991-26-000016-index.htm"
-            ],
-            "as_of": "2025-12-31",
-            "as_of_kind": "period_end"
-          }
-        }
-      ],
-      "risks": [
-        {
-          "text": "Credit quality across a non-prime borrower base is the central risk.",
-          "source_url": "https://tickeron.com/blogs/sezzle-sezl-shows-strong-growth-in-q3-2026-despite-market-swings-43333",
-          "as_of": "2026-11-24",
-          "as_of_kind": "published"
-        },
-        {
-          "text": "Larger rivals Affirm and PayPal compete in the same market.",
-          "source_url": "https://tickeron.com/blogs/sezzle-sezl-shows-strong-growth-in-q3-2026-despite-market-swings-43333",
-          "as_of": "2026-11-24",
-          "as_of_kind": "published"
-        }
-      ],
-      "catalysts": [
-        {
-          "window": "0-12m",
-          "text": "Ramp of SezzleCash and Sezzle Send beyond point-of-sale financing.",
-          "source_url": "https://tickeron.com/blogs/sezzle-sezl-shows-strong-growth-in-q3-2026-despite-market-swings-43333",
-          "as_of": "2026-11-24",
-          "as_of_kind": "published"
-        }
-      ]
-    },
-    {
       "ticker": "HOOD",
       "name": "Robinhood Markets, Inc.",
-      "rank": 8,
+      "rank": 7,
       "category": "Growth",
       "scores": {
         "criteria": [
@@ -31075,7 +28967,7 @@
           }
         ],
         "mean": 6.778,
-        "rank": 8
+        "rank": 7
       },
       "thesis": {
         "text": "Robinhood reports market-share gains in equities and options and an adjusted EBITDA margin of 56%. Prediction markets and Robinhood Chain add revenue lines beyond equity trading.",
@@ -32523,7 +30415,7 @@
     {
       "ticker": "PTCT",
       "name": "PTC THERAPEUTICS, INC.",
-      "rank": 9,
+      "rank": 8,
       "category": "Biotech/Pharma",
       "scores": {
         "criteria": [
@@ -32614,7 +30506,7 @@
           }
         ],
         "mean": 6.778,
-        "rank": 9
+        "rank": 8
       },
       "thesis": {
         "text": "PTC Therapeutics has a strong Sephience launch, with 151 million USD of Q2 2026 sales and raised guidance. The 1 billion USD Novartis votoplam deal funds the company while it keeps milestones and royalties.",
@@ -34491,7 +32383,7 @@
     {
       "ticker": "BMRN",
       "name": "BIOMARIN PHARMACEUTICAL INC",
-      "rank": 10,
+      "rank": 9,
       "category": "Biotech/Pharma",
       "scores": {
         "criteria": [
@@ -34582,7 +32474,7 @@
           }
         ],
         "mean": 6.556,
-        "rank": 10
+        "rank": 9
       },
       "thesis": {
         "text": "BioMarin sells six approved rare-disease medicines, and Voxzogo sold 927 million USD in 2025. Operating margin improved from about -4% to about 13% over five 10-K years as the company cut Roctavian and consolidated sites.",
@@ -36683,7 +34575,7 @@
     {
       "ticker": "ZTS",
       "name": "Zoetis Inc.",
-      "rank": 11,
+      "rank": 10,
       "category": "Biotech/Pharma",
       "scores": {
         "criteria": [
@@ -36769,7 +34661,7 @@
           }
         ],
         "mean": 6.333,
-        "rank": 11
+        "rank": 10
       },
       "thesis": {
         "text": "Zoetis remains the animal-health leader with a wide moat, and its P/E is near 14 on EDGAR earnings. It trades well below its 52-week high after US companion animal sales fell.",
@@ -38639,7 +36531,7 @@
     {
       "ticker": "ADMA",
       "name": "ADMA BIOLOGICS, INC.",
-      "rank": 12,
+      "rank": 11,
       "category": "Biotech/Pharma",
       "scores": {
         "criteria": [
@@ -38730,7 +36622,7 @@
           }
         ],
         "mean": 5.444,
-        "rank": 12
+        "rank": 11
       },
       "thesis": {
         "text": "ADMA sells three approved immune globulin products from its own FDA-licensed plant. ROIC was about 33% in the latest fiscal year, and the Asceniv label expanded to children in May 2026.",

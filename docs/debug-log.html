@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Debug log · Hedge Fund Stock Picker v2</title>
+<style>
+:root{--paper:#f4efe4;--ink:#16140f;--mute:#6b6457;--rule:#cfc6b4;--sig:#0b7a4b;--warn:#b5491b;--card:#fbf8f1}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 Georgia,serif}
+header{border-bottom:3px double var(--ink);padding:22px 5vw 14px}
+.strip{display:flex;gap:6px;flex-wrap:wrap;font:12px ui-monospace,monospace}
+.strip span{padding:3px 8px;border:1px solid var(--rule);color:var(--mute)}
+.strip span.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.strip i{font-style:normal;color:var(--rule);align-self:center}
+h1{font-size:clamp(28px,4vw,44px);margin:14px 0 4px}
+.meta{font:12px ui-monospace,monospace;color:var(--mute)}
+main{max-width:1000px;margin:0 auto;padding:24px 5vw 80px}
+article{border-top:1px solid var(--ink);padding:16px 0 8px}
+article h2{font:600 14px ui-monospace,monospace;margin:0 0 10px}
+article h2 .st{font-weight:400;font-size:11px;padding:1px 6px;border:1px solid var(--sig);color:var(--sig);margin-left:8px}
+article h2 .st.o{border-color:var(--warn);color:var(--warn)}
+dl{display:grid;grid-template-columns:150px 1fr;gap:6px 16px;margin:0}
+dt{font:600 12px ui-monospace,monospace;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+dd{margin:0}
+code{font:13px ui-monospace,monospace;background:var(--card);padding:0 3px}
+@media(max-width:640px){dl{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<nav class="strip"><span>S1 spec</span><i>→</i><span>S2 build</span><i>→</i><span>S3 eval</span><i>→</i><span class="on">S4 debug</span><i>→</i><span>S5 strip</span></nav>
+<h1>Debug log</h1>
+<div class="meta">One receipt per fixed check from the independent S3 judge · one change per ID · every check re-run after each change</div>
+</header>
+<main>
+
+<article id="E7">
+<h2>E7 · data accuracy <span class="st">closed</span></h2>
+<dl>
+<dt>Expected</dt><dd>Every EDGAR-sourced figure matches companyfacts for the same period within 1%.</dd>
+<dt>Seen</dt><dd>SEZL revenue mixed two tags: FY2021 used <code>Revenues</code>, FY2022 to FY2025 used <code>RevenueFromContractWithCustomerExcludingAssessedTax</code> (11.96M, 60.63M, 139.40M, 235.88M) while total <code>Revenues</code> was 125.57M, 159.36M, 271.13M and 450.28M. Margins, the Growth CAGR and the Rule of 40 all rested on the smaller sub-line.</dd>
+<dt>Layer</dt><dd>Data. <code>scripts/edgar.mjs</code> merged revenue tags per period in a fixed preference order, so a company that reports both a sub-line and a total got the sub-line in some years.</dd>
+<dt>The one change</dt><dd><code>scripts/edgar.mjs</code>: revenue now uses one measure per company. The primary tag is the one that reports the latest fiscal year, and of those the largest value (the total-revenue tag). Another tag may fill a missing year only when it agrees with the primary within 0.5% on every year both report (a renamed tag, as at INOD and MDGL). Annual and quarterly revenue both use this choice. The run file's revenue figures were then regenerated from the helper: only SEZL and TMDX changed among the 35 Universe stocks.</dd>
+<dt>Rule outcome changed</dt><dd>SEZL is now cut at Step 1 on 1b-GRO-R40: its Rule of 40 score in FY2023 is 10.73 (26.91% revenue growth plus a negative free-cash-flow margin), below 40. It was pick 7. The run now has 11 picks (35, 11, 11, 11, 11), and HOOD, PTCT, BMRN, ZTS and ADMA each move up one rank. SEZL's other recomputed figures: 3-year revenue CAGR 53.06% (was 170.19%, still Growth); revenue growth FY2023 to FY2025 26.91%, 70.14%, 66.08% (still pass); operating margin FY2022 to FY2025 -22.64%, 13.93%, 30.33%, 39.26%. TMDX changed only in its FY2021 operating margin (-130.29%, was -125.63%); none of its rule results changed.</dd>
+<dt>Re-run</dt><dd><code>validate-run.mjs</code> passes (Universe 35, 11 picks). A direct check of 54 fiscal-year revenue figures across all 11 picks against companyfacts found each pick on one tag and none below the largest revenue tag for its period. <code>checks/quick.mjs</code>: 42 pass, 1 fail (E11, open at this point and fixed next), 9 skipped. No check flipped to fail.</dd>
+<dt>Cost</dt><dd>Plain code and data edit: <code>scripts/edgar.mjs</code> (+29 lines), <code>runs/2026-12-05.json</code> (SEZL cut and removed from Steps 2 to 4 and the picks; SEZL and TMDX figures regenerated).</dd>
+</dl>
+</article>
+
+<!-- next receipt -->
+</main>
+</body>
+</html>

@@ -235,9 +235,33 @@ export const CONCEPTS = {
 };
 const unitOf = (k) => (k === 'eps_diluted' ? 'USD/shares' : k === 'shares_outstanding' || k === 'buyback_shares' ? 'shares' : 'USD');
 
+/** One revenue measure per company. Merging revenue tags per period mixed a sub-line with the total (SEZL: contract
+ *  revenue 12.0M beside total Revenues 125.6M for FY2022). The primary tag is the one that reports the latest fiscal year,
+ *  and of those the largest value there: the total-revenue tag. Another tag may fill a year the primary lacks only when it
+ *  is the same measure under a renamed tag: it shares at least one fiscal year with the primary and agrees within 0.5% on
+ *  every shared year (INOD, MDGL moved tags in 2023). A tag that disagrees is never used, so all years show one measure. */
+const revenueChoice = new Map();
+export function revenueConcepts(cf, before) {
+  const k = `${cf.cik}|${before || ''}`;
+  if (revenueChoice.has(k)) return revenueChoice.get(k);
+  const fy = Object.fromEntries(CONCEPTS.revenue.map((c) => [c, new Map(byPeriod(cf, [c], 'USD', before, isFY).map((r) => [r.end, r.val]))]));
+  const latest = (c) => [...fy[c].keys()].sort().at(-1) || '';
+  const ranked = CONCEPTS.revenue.filter((c) => fy[c].size)
+    .sort((x, y) => latest(y).localeCompare(latest(x)) || (fy[y].get(latest(y)) - fy[x].get(latest(x))));
+  const primary = ranked[0] || CONCEPTS.revenue[0];
+  const sameMeasure = (c) => {
+    const shared = [...fy[c].keys()].filter((e) => fy[primary].has(e));
+    return shared.length > 0 && shared.every((e) => Math.abs(fy[c].get(e) - fy[primary].get(e)) <= 0.005 * Math.max(Math.abs(fy[primary].get(e)), 1));
+  };
+  const list = [primary, ...ranked.slice(1).filter(sameMeasure)];
+  revenueChoice.set(k, list);
+  return list;
+}
+const conceptsFor = (cf, key, before) => (key === 'revenue' ? revenueConcepts(cf, before) : CONCEPTS[key]);
+
 /** Annual (10-K, ~12-month) values, last `n` fiscal years before `before`. */
 export function annual(cf, key, before, n = 5) {
-  return byPeriod(cf, CONCEPTS[key], unitOf(key), before, isFY).slice(-n).map((r) => cited(cf, r));
+  return byPeriod(cf, conceptsFor(cf, key, before), unitOf(key), before, isFY).slice(-n).map((r) => cited(cf, r));
 }
 
 /** Discrete quarters: reported 3-month values; where a filer reports only year-to-date (cash flow, D&A, Q4),
@@ -245,7 +269,7 @@ export function annual(cf, key, before, n = 5) {
 export function quarters(cf, key, before) {
   const unit = unitOf(key);
   const isDur = (r) => r.start && /^10-[QK]/.test(r.form) && days(r.start, r.end) > 80 && days(r.start, r.end) < 380;
-  const all = byPeriod(cf, CONCEPTS[key], unit, before, isDur);
+  const all = byPeriod(cf, conceptsFor(cf, key, before), unit, before, isDur);
   const round = (v) => (unit === 'USD/shares' ? Math.round(v * 1e4) / 1e4 : v);
   const out = new Map(all.filter(isQ).map((r) => [r.end, cited(cf, r)]));
   const byStart = new Map();
@@ -314,6 +338,7 @@ export async function financials(ticker, before) {
   });
   return {
     ...p, facts_url: cf.source_url, run_date: before || null,
+    revenue_concepts: revenueConcepts(cf, before),
     financials: fyRows,
     ttm_inputs: {
       revenue_q: quarters(cf, 'revenue', before).slice(-8),
