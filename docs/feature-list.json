@@ -69,7 +69,7 @@
     "in": "Newest run via F6",
     "out": "One static page per pick: 2-3 sentence thesis, nine Step 3 scores (1-10) each with its sentence and citation, Recharts seismograph-style charts of annual revenue and gross/operating/net margin for the last five 10-K fiscal years with filing dates as events, risks, catalysts tagged 0-12 months / 1-3 years / 3+ years; every figure and claim shows source link and as-of date; derived ratios show both EDGAR and price links",
     "done_when": "Every pick in the run has a page; a DOM scan finds no figure without a link and as-of date; charts have five fiscal years and stay still under reduced motion",
-    "status": "todo"
+    "status": "done"
   },
   {
     "name": "F10 method page with staged timeline",

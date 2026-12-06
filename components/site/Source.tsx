@@ -5,11 +5,19 @@ import type { Citation, Figure } from '@/lib/types';
 export function SourceLinks({ of, compact = false }: { of: Figure | Citation | null | undefined; compact?: boolean }) {
   const c = citeOf(of);
   if (!c.urls.length && !c.asOf) return null;
+  // When several links share a host (for example four quarterly SEC filings), number them so each stays distinct.
+  const hosts = c.urls.map(host);
+  const seen: Record<string, number> = {};
+  const labels = hosts.map((h) => {
+    if (hosts.filter((x) => x === h).length < 2) return h;
+    seen[h] = (seen[h] || 0) + 1;
+    return `${h} ${seen[h]}`;
+  });
   return (
     <span className="src">
       {c.urls.map((u, i) => (
         <a key={u + i} href={u} target="_blank" rel="noopener noreferrer" className="src-link">
-          {host(u)}
+          {labels[i]}
         </a>
       ))}
       {c.asOf && (

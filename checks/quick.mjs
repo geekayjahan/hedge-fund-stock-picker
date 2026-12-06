@@ -331,8 +331,9 @@ if (pw) {
     const tile = page.locator('[data-testid="board"] a[href*="/pick/"]').first();
     if (!(await tile.count())) { p8.push('no pick tile on the board'); check('E8', p8, ''); }
     else {
-      await tile.click();
+      await Promise.all([page.waitForURL(/\/pick\//, { timeout: 8000 }).catch(() => {}), tile.click()]);
       await page.waitForLoadState('networkidle');
+      await page.locator('[data-figure] a[href^="http"]').first().waitFor({ timeout: 8000 }).catch(() => {});
       const url = page.url();
       const evid = await page.locator('[data-figure] a[href^="http"]').count();
       if (!/\/pick\//.test(url)) p8.push(`tile opened ${url}`);
