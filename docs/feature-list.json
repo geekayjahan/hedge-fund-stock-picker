@@ -61,7 +61,7 @@
     "in": "Newest run via F6, rules.json",
     "out": "One page per step listing survivors and every cut with rule id, one-sentence reason and source link (3-RANK cuts show mean score); per-rule states including 'not checked' and 'data missing'; Step 1 shows each stock's category and the test met; judgement passes show 'no evidence of failure found' with the query",
     "done_when": "Every cut in the run file appears with id, reason and source; not-checked and data-missing rows are labelled and never shown as pass or cut; category shown for every Step 1 stock",
-    "status": "todo"
+    "status": "done"
   },
   {
     "name": "F9 pick pages with seismograph charts",

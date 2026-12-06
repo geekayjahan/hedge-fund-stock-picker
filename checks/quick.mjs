@@ -52,7 +52,8 @@ const outFiles = haveOut ? walk(OUT) : [];
 const htmlFiles = outFiles.filter((f) => f.endsWith('.html') && !/\/(404|_not-found)/.test(f));
 const routes = htmlFiles.map((f) => '/' + relative(OUT, f).replace(/index\.html$/, '').replace(/\.html$/, '/')).sort();
 const pickRoutes = routes.filter((r) => r.startsWith('/pick/'));
-const stepRoutes = routes.filter((r) => r.startsWith('/step/'));
+const stepRoutes = routes.filter((r) => /^\/step\/\d\/$/.test(r));
+const stockStepRoutes = routes.filter((r) => /^\/step\/\d\/[^/]+\/$/.test(r));
 
 console.log(`quick check · run ${newestFile} · ${routes.length} exported page(s)\n`);
 
@@ -359,7 +360,7 @@ if (pw) {
     await page.goto(base + route, { waitUntil: 'networkidle' });
     const sw = await page.evaluate(() => ({ sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth }));
     if (sw.sw > sw.cw) p15.push(`${route} scrollWidth ${sw.sw} > ${sw.cw}`);
-    await page.waitForTimeout(2300);
+    if (await page.locator('[data-hero]').count()) await page.waitForTimeout(2300);
     const m = await page.evaluate(() => {
       const heroes = [...document.querySelectorAll('[data-hero]')];
       const running = document.getAnimations().filter((a) => a.playState === 'running').length;
@@ -426,8 +427,10 @@ if (pw) {
         if (!shown.reason) p3.push(`${r}: ${c.ticker} without reason`);
         if (c.rule_id === '3-RANK' ? !shown.mean : !shown.link) p3.push(`${r}: ${c.ticker} without ${c.rule_id === '3-RANK' ? 'mean score' : 'source link'}`);
       }
+      // rule states may sit on the step page or on its per-stock pages /step/N/TICKER/
+      const allStates = [...d.states, ...stockStepRoutes.filter((x) => x.startsWith(r)).flatMap((x) => dom[x].states)];
       for (const [t, rs] of Object.entries(s.rule_states || {})) for (const [id, st] of Object.entries(rs)) {
-        const shown = d.states.find((x) => x.ticker === t && x.rule === id);
+        const shown = allStates.find((x) => x.ticker === t && x.rule === id);
         if (!shown) { p10.push(`${r}: ${t} ${id} state not shown`); continue; }
         if (shown.state !== st.state) p10.push(`${r}: ${t} ${id} shows ${shown.state}, run says ${st.state}`);
         const want = { not_checked: /not checked/i, data_missing: /data missing/i, pass: /pass/i, fail: /fail/i }[st.state];
@@ -441,7 +444,7 @@ if (pw) {
       }
     }
     check('E3s', p3, `every cut appears on its step page with rule id, reason and source (or mean score)`);
-    check('E10s', p10, `every rule state appears on the step pages with its own label; none is shown as pass or cut`);
+    check('E10s', p10, `every rule state appears on the step pages or their per-stock pages with its own label; none is shown as pass or cut`);
     check('E19s', p19, `Step 1 page shows each stock's category and the test met`);
     check('E20s', p20, 'judgement passes show "no evidence of failure found" with the search query; judgement fails link a source');
   }
