@@ -53,7 +53,7 @@
     "in": "Newest run via F6",
     "out": "Landing showing run date, notice, funnel counts per step (Universe, Step 1-4), and a split-flap picks board whose tiles link to pick pages",
     "done_when": "At 1440x900 run date, notice, funnel and board are all above the fold; funnel counts equal the run file's; a pick's cited evidence is reached in <=2 clicks; the board does not animate under reduced motion",
-    "status": "todo"
+    "status": "done"
   },
   {
     "name": "F8 step views",
